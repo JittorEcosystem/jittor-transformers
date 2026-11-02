@@ -294,3 +294,12 @@ def test_example_task_grouping_keeps_semantic_boundaries_and_bounded_claims():
     assert 'run_a.py' not in text and 'run_b.py' not in text
     for row in rows:row['backends']['cpu']={'status':'bounded_pass'}
     assert '/tree/abc/examples/pytorch/summarization) | Partial' in '\n'.join(sections(scope,lock,True))
+
+
+def test_representative_configuration_does_not_require_all_models():
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    results=json.loads((ROOT/'support/results.json').read_text())
+    lock,catalog=upstream_inventory.check()
+    text=support_matrix.render(scope,results,lock,catalog,True)
+    assert 'Passing every script or model in a directory is not required' in text
+    assert 'not failure of the representative configuration' in text
