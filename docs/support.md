@@ -4,7 +4,7 @@
 
 ## 单测与当前验收
 
-Host：76 项通过、0 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。
+Host：77 项通过、0 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。
 
 官方候选端记录：0 份；记录内节点执行数：0。计数保留每份记录的原始范围，不等于 L2/L3 验收。
 
@@ -26,1065 +26,1022 @@ Host：76 项通过、0 项跳过。仅受控 fixtures、打包/导入边界与�
 
 `bounded_pass` 只表示记录中的节点通过其官方断言，不自动代表 L2/L3、完整模型族或所有配置支持。旧证据保持原有范围，不因补充上述标准而升级。
 
-## Adapter 与工具契约检查
+## 官方测试
 
-以下本仓场景不是上游能力全集。
+954 个原始测试模块。每行是可选择的测试目标，不表示其中每个参数化节点或设备均已通过。
 
-| 场景 | CPU | CUDA | ROCm | Ascend |
+| 测试 / 示例及原始路径 | CPU | CUDA | ROCm | Ascend |
 |---|---|---|---|---|
-| 模型输出对象契约 | 未验证 | 未验证 | 未验证 | 未验证 |
-| 生成与 logits 策略 | 未验证 | 未验证 | 未验证 | 未验证 |
-| 因果模型生成 | 未验证 | 未验证 | 未验证 | 未验证 |
-| 序列分类 | 未验证 | 未验证 | 未验证 | 未验证 |
-| 权重加载 | 未验证 | 未验证 | 未验证 | 未验证 |
-| 训练与反向传播 | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_chat — tests/cli/test_chat.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/cli/test_chat.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_download — tests/cli/test_download.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/cli/test_download.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_serve — tests/cli/test_serve.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/cli/test_serve.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_system — tests/cli/test_system.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/cli/test_system.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_candidate_generator — tests/generation/test_candidate_generator.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_candidate_generator.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_configuration_utils — tests/generation/test_configuration_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_configuration_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_continuous_batching — tests/generation/test_continuous_batching.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_continuous_batching.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_flash_attention_parity — tests/generation/test_flash_attention_parity.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_flash_attention_parity.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_logits_process — tests/generation/test_logits_process.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_logits_process.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_paged_attention — tests/generation/test_paged_attention.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_paged_attention.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_stopping_criteria — tests/generation/test_stopping_criteria.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_stopping_criteria.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_streamers — tests/generation/test_streamers.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_streamers.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_utils — tests/generation/test_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_kernels — tests/kernels/test_kernels.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/kernels/test_kernels.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_afmoe — tests/models/afmoe/test_modeling_afmoe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/afmoe/test_modeling_afmoe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_aimv2 — tests/models/aimv2/test_modeling_aimv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/aimv2/test_modeling_aimv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_albert — tests/models/albert/test_modeling_albert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/albert/test_modeling_albert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_albert — tests/models/albert/test_tokenization_albert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/albert/test_tokenization_albert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_align — tests/models/align/test_modeling_align.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/align/test_modeling_align.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_align — tests/models/align/test_processing_align.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/align/test_processing_align.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_altclip — tests/models/altclip/test_modeling_altclip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/altclip/test_modeling_altclip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_altclip — tests/models/altclip/test_processing_altclip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/altclip/test_processing_altclip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_apertus — tests/models/apertus/test_modeling_apertus.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/apertus/test_modeling_apertus.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_arcee — tests/models/arcee/test_modeling_arcee.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/arcee/test_modeling_arcee.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_aria — tests/models/aria/test_image_processing_aria.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/aria/test_image_processing_aria.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_aria — tests/models/aria/test_modeling_aria.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/aria/test_modeling_aria.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_aria — tests/models/aria/test_processing_aria.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/aria/test_processing_aria.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_audio_spectrogram_transformer — tests/models/audio_spectrogram_transformer/test_feature_extraction_audio_spectrogram_transformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/audio_spectrogram_transformer/test_feature_extraction_audio_spectrogram_transformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_audio_spectrogram_transformer — tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_audioflamingo3 — tests/models/audioflamingo3/test_modeling_audioflamingo3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/audioflamingo3/test_modeling_audioflamingo3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_audioflamingo3 — tests/models/audioflamingo3/test_processing_audioflamingo3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/audioflamingo3/test_processing_audioflamingo3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_configuration_auto — tests/models/auto/test_configuration_auto.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/auto/test_configuration_auto.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_auto — tests/models/auto/test_feature_extraction_auto.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/auto/test_feature_extraction_auto.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_auto — tests/models/auto/test_image_processing_auto.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/auto/test_image_processing_auto.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_auto — tests/models/auto/test_modeling_auto.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/auto/test_modeling_auto.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processor_auto — tests/models/auto/test_processor_auto.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/auto/test_processor_auto.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_auto — tests/models/auto/test_tokenization_auto.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/auto/test_tokenization_auto.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_auto — tests/models/auto/test_video_processing_auto.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/auto/test_video_processing_auto.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_autoformer — tests/models/autoformer/test_modeling_autoformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/autoformer/test_modeling_autoformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_aya_vision — tests/models/aya_vision/test_modeling_aya_vision.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/aya_vision/test_modeling_aya_vision.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_aya_vision — tests/models/aya_vision/test_processing_aya_vision.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/aya_vision/test_processing_aya_vision.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_bamba — tests/models/bamba/test_modeling_bamba.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bamba/test_modeling_bamba.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_bark — tests/models/bark/test_modeling_bark.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bark/test_modeling_bark.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_bark — tests/models/bark/test_processing_bark.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bark/test_processing_bark.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_bart — tests/models/bart/test_modeling_bart.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bart/test_modeling_bart.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_barthez — tests/models/barthez/test_tokenization_barthez.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/barthez/test_tokenization_barthez.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_bartpho — tests/models/bartpho/test_tokenization_bartpho.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bartpho/test_tokenization_bartpho.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_beit — tests/models/beit/test_image_processing_beit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/beit/test_image_processing_beit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_beit — tests/models/beit/test_modeling_beit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/beit/test_modeling_beit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_bert — tests/models/bert/test_modeling_bert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bert/test_modeling_bert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_bert — tests/models/bert/test_tokenization_bert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bert/test_tokenization_bert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_bert_generation — tests/models/bert_generation/test_modeling_bert_generation.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bert_generation/test_modeling_bert_generation.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_bert_generation — tests/models/bert_generation/test_tokenization_bert_generation.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bert_generation/test_tokenization_bert_generation.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_bert_japanese — tests/models/bert_japanese/test_tokenization_bert_japanese.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bert_japanese/test_tokenization_bert_japanese.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_bertweet — tests/models/bertweet/test_tokenization_bertweet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bertweet/test_tokenization_bertweet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_big_bird — tests/models/big_bird/test_modeling_big_bird.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/big_bird/test_modeling_big_bird.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_big_bird — tests/models/big_bird/test_tokenization_big_bird.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/big_bird/test_tokenization_big_bird.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_bigbird_pegasus — tests/models/bigbird_pegasus/test_modeling_bigbird_pegasus.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bigbird_pegasus/test_modeling_bigbird_pegasus.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_biogpt — tests/models/biogpt/test_modeling_biogpt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/biogpt/test_modeling_biogpt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_biogpt — tests/models/biogpt/test_tokenization_biogpt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/biogpt/test_tokenization_biogpt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_bit — tests/models/bit/test_image_processing_bit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bit/test_image_processing_bit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_bit — tests/models/bit/test_modeling_bit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bit/test_modeling_bit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_bitnet — tests/models/bitnet/test_modeling_bitnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bitnet/test_modeling_bitnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_blenderbot — tests/models/blenderbot/test_modeling_blenderbot.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/blenderbot/test_modeling_blenderbot.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_blenderbot — tests/models/blenderbot/test_tokenization_blenderbot.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/blenderbot/test_tokenization_blenderbot.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_blenderbot_small — tests/models/blenderbot_small/test_modeling_blenderbot_small.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/blenderbot_small/test_modeling_blenderbot_small.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_blenderbot_small — tests/models/blenderbot_small/test_tokenization_blenderbot_small.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/blenderbot_small/test_tokenization_blenderbot_small.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_blip — tests/models/blip/test_image_processing_blip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/blip/test_image_processing_blip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_blip — tests/models/blip/test_modeling_blip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/blip/test_modeling_blip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_blip_text — tests/models/blip/test_modeling_blip_text.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/blip/test_modeling_blip_text.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_blip — tests/models/blip/test_processing_blip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/blip/test_processing_blip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_blip_2 — tests/models/blip_2/test_modeling_blip_2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/blip_2/test_modeling_blip_2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_blip_2 — tests/models/blip_2/test_processing_blip_2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/blip_2/test_processing_blip_2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_bloom — tests/models/bloom/test_modeling_bloom.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bloom/test_modeling_bloom.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_bloom — tests/models/bloom/test_tokenization_bloom.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bloom/test_tokenization_bloom.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_blt — tests/models/blt/test_modeling_blt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/blt/test_modeling_blt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_bridgetower — tests/models/bridgetower/test_image_processing_bridgetower.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bridgetower/test_image_processing_bridgetower.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_bridgetower — tests/models/bridgetower/test_modeling_bridgetower.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bridgetower/test_modeling_bridgetower.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_bridgetower — tests/models/bridgetower/test_processing_bridgetower.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bridgetower/test_processing_bridgetower.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_bros — tests/models/bros/test_modeling_bros.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/bros/test_modeling_bros.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_byt5 — tests/models/byt5/test_tokenization_byt5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/byt5/test_tokenization_byt5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_camembert — tests/models/camembert/test_modeling_camembert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/camembert/test_modeling_camembert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_camembert — tests/models/camembert/test_tokenization_camembert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/camembert/test_tokenization_camembert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_canine — tests/models/canine/test_modeling_canine.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/canine/test_modeling_canine.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_canine — tests/models/canine/test_tokenization_canine.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/canine/test_tokenization_canine.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_chameleon — tests/models/chameleon/test_image_processing_chameleon.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/chameleon/test_image_processing_chameleon.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_chameleon — tests/models/chameleon/test_modeling_chameleon.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/chameleon/test_modeling_chameleon.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_chameleon — tests/models/chameleon/test_processing_chameleon.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/chameleon/test_processing_chameleon.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_chinese_clip — tests/models/chinese_clip/test_image_processing_chinese_clip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/chinese_clip/test_image_processing_chinese_clip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_chinese_clip — tests/models/chinese_clip/test_modeling_chinese_clip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/chinese_clip/test_modeling_chinese_clip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_chinese_clip — tests/models/chinese_clip/test_processing_chinese_clip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/chinese_clip/test_processing_chinese_clip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_chmv2 — tests/models/chmv2/test_image_processing_chmv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/chmv2/test_image_processing_chmv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_chmv2 — tests/models/chmv2/test_modeling_chmv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/chmv2/test_modeling_chmv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_clap — tests/models/clap/test_feature_extraction_clap.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/clap/test_feature_extraction_clap.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_clap — tests/models/clap/test_modeling_clap.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/clap/test_modeling_clap.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_clap — tests/models/clap/test_processing_clap.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/clap/test_processing_clap.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_clip — tests/models/clip/test_image_processing_clip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/clip/test_image_processing_clip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_clip — tests/models/clip/test_modeling_clip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/clip/test_modeling_clip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_clip — tests/models/clip/test_processing_clip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/clip/test_processing_clip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_clip — tests/models/clip/test_tokenization_clip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/clip/test_tokenization_clip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_clipseg — tests/models/clipseg/test_modeling_clipseg.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/clipseg/test_modeling_clipseg.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_clipseg — tests/models/clipseg/test_processing_clipseg.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/clipseg/test_processing_clipseg.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_clvp — tests/models/clvp/test_feature_extraction_clvp.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/clvp/test_feature_extraction_clvp.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_clvp — tests/models/clvp/test_modeling_clvp.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/clvp/test_modeling_clvp.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_clvp — tests/models/clvp/test_processing_clvp.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/clvp/test_processing_clvp.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_clvp — tests/models/clvp/test_tokenization_clvp.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/clvp/test_tokenization_clvp.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_code_llama — tests/models/code_llama/test_tokenization_code_llama.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/code_llama/test_tokenization_code_llama.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_codegen — tests/models/codegen/test_modeling_codegen.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/codegen/test_modeling_codegen.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_codegen — tests/models/codegen/test_tokenization_codegen.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/codegen/test_tokenization_codegen.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_cohere — tests/models/cohere/test_modeling_cohere.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cohere/test_modeling_cohere.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_cohere — tests/models/cohere/test_tokenization_cohere.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cohere/test_tokenization_cohere.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_cohere2 — tests/models/cohere2/test_modeling_cohere2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cohere2/test_modeling_cohere2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_cohere2_moe — tests/models/cohere2_moe/test_modeling_cohere2_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cohere2_moe/test_modeling_cohere2_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_cohere2_vision — tests/models/cohere2_vision/test_image_processing_cohere2_vision.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cohere2_vision/test_image_processing_cohere2_vision.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_cohere2_vision — tests/models/cohere2_vision/test_modeling_cohere2_vision.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cohere2_vision/test_modeling_cohere2_vision.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_cohere2_vision — tests/models/cohere2_vision/test_processing_cohere2_vision.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cohere2_vision/test_processing_cohere2_vision.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_cohere_asr — tests/models/cohere_asr/test_modeling_cohere_asr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cohere_asr/test_modeling_cohere_asr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_colmodernvbert — tests/models/colmodernvbert/test_modeling_colmodernvbert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/colmodernvbert/test_modeling_colmodernvbert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_colmodernvbert — tests/models/colmodernvbert/test_processing_colmodernvbert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/colmodernvbert/test_processing_colmodernvbert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_colpali — tests/models/colpali/test_modeling_colpali.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/colpali/test_modeling_colpali.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_colpali — tests/models/colpali/test_processing_colpali.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/colpali/test_processing_colpali.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_colqwen2 — tests/models/colqwen2/test_modeling_colqwen2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/colqwen2/test_modeling_colqwen2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_colqwen2 — tests/models/colqwen2/test_processing_colqwen2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/colqwen2/test_processing_colqwen2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_conditional_detr — tests/models/conditional_detr/test_image_processing_conditional_detr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/conditional_detr/test_image_processing_conditional_detr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_conditional_detr — tests/models/conditional_detr/test_modeling_conditional_detr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/conditional_detr/test_modeling_conditional_detr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_convbert — tests/models/convbert/test_modeling_convbert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/convbert/test_modeling_convbert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_convnext — tests/models/convnext/test_image_processing_convnext.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/convnext/test_image_processing_convnext.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_convnext — tests/models/convnext/test_modeling_convnext.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/convnext/test_modeling_convnext.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_convnextv2 — tests/models/convnextv2/test_modeling_convnextv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/convnextv2/test_modeling_convnextv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_cpm — tests/models/cpm/test_tokenization_cpm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cpm/test_tokenization_cpm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_cpmant — tests/models/cpmant/test_modeling_cpmant.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cpmant/test_modeling_cpmant.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_cpmant — tests/models/cpmant/test_tokenization_cpmant.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cpmant/test_tokenization_cpmant.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_csm — tests/models/csm/test_modeling_csm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/csm/test_modeling_csm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_csm — tests/models/csm/test_processing_csm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/csm/test_processing_csm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_ctrl — tests/models/ctrl/test_modeling_ctrl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ctrl/test_modeling_ctrl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_ctrl — tests/models/ctrl/test_tokenization_ctrl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ctrl/test_tokenization_ctrl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_cvt — tests/models/cvt/test_modeling_cvt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cvt/test_modeling_cvt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_configuration_cwm — tests/models/cwm/test_configuration_cwm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cwm/test_configuration_cwm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_cwm — tests/models/cwm/test_modeling_cwm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/cwm/test_modeling_cwm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_d_fine — tests/models/d_fine/test_modeling_d_fine.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/d_fine/test_modeling_d_fine.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dab_detr — tests/models/dab_detr/test_modeling_dab_detr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dab_detr/test_modeling_dab_detr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_dac — tests/models/dac/test_feature_extraction_dac.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dac/test_feature_extraction_dac.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dac — tests/models/dac/test_modeling_dac.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dac/test_modeling_dac.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_data2vec_audio — tests/models/data2vec/test_modeling_data2vec_audio.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/data2vec/test_modeling_data2vec_audio.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_data2vec_text — tests/models/data2vec/test_modeling_data2vec_text.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/data2vec/test_modeling_data2vec_text.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_data2vec_vision — tests/models/data2vec/test_modeling_data2vec_vision.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/data2vec/test_modeling_data2vec_vision.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dbrx — tests/models/dbrx/test_modeling_dbrx.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dbrx/test_modeling_dbrx.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_deberta — tests/models/deberta/test_modeling_deberta.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deberta/test_modeling_deberta.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_deberta — tests/models/deberta/test_tokenization_deberta.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deberta/test_tokenization_deberta.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_deberta_v2 — tests/models/deberta_v2/test_modeling_deberta_v2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deberta_v2/test_modeling_deberta_v2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_deberta_v2 — tests/models/deberta_v2/test_tokenization_deberta_v2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deberta_v2/test_tokenization_deberta_v2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_decision_transformer — tests/models/decision_transformer/test_modeling_decision_transformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/decision_transformer/test_modeling_decision_transformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_deepseek_v2 — tests/models/deepseek_v2/test_modeling_deepseek_v2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deepseek_v2/test_modeling_deepseek_v2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_deepseek_v3 — tests/models/deepseek_v3/test_modeling_deepseek_v3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deepseek_v3/test_modeling_deepseek_v3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_deepseek_v4 — tests/models/deepseek_v4/test_modeling_deepseek_v4.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deepseek_v4/test_modeling_deepseek_v4.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_deepseek_vl — tests/models/deepseek_vl/test_image_processing_deepseek_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deepseek_vl/test_image_processing_deepseek_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_deepseek_vl — tests/models/deepseek_vl/test_modeling_deepseek_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deepseek_vl/test_modeling_deepseek_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_deepseek_vl — tests/models/deepseek_vl/test_processing_deepseek_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deepseek_vl/test_processing_deepseek_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_deepseek_vl_hybrid — tests/models/deepseek_vl_hybrid/test_image_processing_deepseek_vl_hybrid.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deepseek_vl_hybrid/test_image_processing_deepseek_vl_hybrid.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_deepseek_vl_hybrid — tests/models/deepseek_vl_hybrid/test_modeling_deepseek_vl_hybrid.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deepseek_vl_hybrid/test_modeling_deepseek_vl_hybrid.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_deepseek_vl_hybrid — tests/models/deepseek_vl_hybrid/test_processing_deepseek_vl_hybrid.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deepseek_vl_hybrid/test_processing_deepseek_vl_hybrid.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_deformable_detr — tests/models/deformable_detr/test_image_processing_deformable_detr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deformable_detr/test_image_processing_deformable_detr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_deformable_detr — tests/models/deformable_detr/test_modeling_deformable_detr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deformable_detr/test_modeling_deformable_detr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_deimv2 — tests/models/deimv2/test_modeling_deimv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deimv2/test_modeling_deimv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_deit — tests/models/deit/test_image_processing_deit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deit/test_image_processing_deit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_deit — tests/models/deit/test_modeling_deit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/deit/test_modeling_deit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_depth_anything — tests/models/depth_anything/test_modeling_depth_anything.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/depth_anything/test_modeling_depth_anything.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_depth_pro — tests/models/depth_pro/test_image_processing_depth_pro.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/depth_pro/test_image_processing_depth_pro.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_depth_pro — tests/models/depth_pro/test_modeling_depth_pro.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/depth_pro/test_modeling_depth_pro.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_detr — tests/models/detr/test_image_processing_detr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/detr/test_image_processing_detr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_detr — tests/models/detr/test_modeling_detr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/detr/test_modeling_detr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_dia — tests/models/dia/test_feature_extraction_dia.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dia/test_feature_extraction_dia.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dia — tests/models/dia/test_modeling_dia.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dia/test_modeling_dia.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_dia — tests/models/dia/test_processing_dia.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dia/test_processing_dia.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_dia — tests/models/dia/test_tokenization_dia.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dia/test_tokenization_dia.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_diffllama — tests/models/diffllama/test_modeling_diffllama.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/diffllama/test_modeling_diffllama.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dinat — tests/models/dinat/test_modeling_dinat.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dinat/test_modeling_dinat.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dinov2 — tests/models/dinov2/test_modeling_dinov2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dinov2/test_modeling_dinov2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dinov2_with_registers — tests/models/dinov2_with_registers/test_modeling_dinov2_with_registers.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dinov2_with_registers/test_modeling_dinov2_with_registers.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dinov3_convnext — tests/models/dinov3_convnext/test_modeling_dinov3_convnext.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dinov3_convnext/test_modeling_dinov3_convnext.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_dinov3_vit — tests/models/dinov3_vit/test_image_processing_dinov3_vit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dinov3_vit/test_image_processing_dinov3_vit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dinov3_vit — tests/models/dinov3_vit/test_modeling_dinov3_vit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dinov3_vit/test_modeling_dinov3_vit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_distilbert — tests/models/distilbert/test_modeling_distilbert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/distilbert/test_modeling_distilbert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_distilbert — tests/models/distilbert/test_tokenization_distilbert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/distilbert/test_tokenization_distilbert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dit — tests/models/dit/test_modeling_dit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dit/test_modeling_dit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_doge — tests/models/doge/test_modeling_doge.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/doge/test_modeling_doge.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_donut — tests/models/donut/test_image_processing_donut.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/donut/test_image_processing_donut.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_donut_swin — tests/models/donut/test_modeling_donut_swin.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/donut/test_modeling_donut_swin.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_donut — tests/models/donut/test_processing_donut.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/donut/test_processing_donut.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dots1 — tests/models/dots1/test_modeling_dots1.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dots1/test_modeling_dots1.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dpr — tests/models/dpr/test_modeling_dpr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dpr/test_modeling_dpr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_dpt — tests/models/dpt/test_image_processing_dpt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dpt/test_image_processing_dpt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dpt — tests/models/dpt/test_modeling_dpt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dpt/test_modeling_dpt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dpt_auto_backbone — tests/models/dpt/test_modeling_dpt_auto_backbone.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dpt/test_modeling_dpt_auto_backbone.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_dpt_hybrid — tests/models/dpt/test_modeling_dpt_hybrid.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/dpt/test_modeling_dpt_hybrid.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_edgetam — tests/models/edgetam/test_modeling_edgetam.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/edgetam/test_modeling_edgetam.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_edgetam_video — tests/models/edgetam_video/test_modeling_edgetam_video.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/edgetam_video/test_modeling_edgetam_video.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_efficientloftr — tests/models/efficientloftr/test_image_processing_efficientloftr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/efficientloftr/test_image_processing_efficientloftr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_efficientloftr — tests/models/efficientloftr/test_modeling_efficientloftr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/efficientloftr/test_modeling_efficientloftr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_efficientnet — tests/models/efficientnet/test_image_processing_efficientnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/efficientnet/test_image_processing_efficientnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_efficientnet — tests/models/efficientnet/test_modeling_efficientnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/efficientnet/test_modeling_efficientnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_electra — tests/models/electra/test_modeling_electra.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/electra/test_modeling_electra.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_emu3 — tests/models/emu3/test_modeling_emu3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/emu3/test_modeling_emu3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_emu3 — tests/models/emu3/test_processing_emu3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/emu3/test_processing_emu3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_encodec — tests/models/encodec/test_feature_extraction_encodec.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/encodec/test_feature_extraction_encodec.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_encodec — tests/models/encodec/test_modeling_encodec.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/encodec/test_modeling_encodec.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_encoder_decoder — tests/models/encoder_decoder/test_modeling_encoder_decoder.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/encoder_decoder/test_modeling_encoder_decoder.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_eomt — tests/models/eomt/test_image_processing_eomt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/eomt/test_image_processing_eomt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_eomt — tests/models/eomt/test_modeling_eomt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/eomt/test_modeling_eomt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_eomt_dinov3 — tests/models/eomt_dinov3/test_modeling_eomt_dinov3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/eomt_dinov3/test_modeling_eomt_dinov3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_ernie — tests/models/ernie/test_modeling_ernie.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ernie/test_modeling_ernie.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_ernie4_5 — tests/models/ernie4_5/test_modeling_ernie4_5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ernie4_5/test_modeling_ernie4_5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_ernie4_5_moe — tests/models/ernie4_5_moe/test_modeling_ernie4_5_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ernie4_5_moe/test_modeling_ernie4_5_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_ernie4_5_vl_moe — tests/models/ernie4_5_vl_moe/test_image_processing_ernie4_5_vl_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ernie4_5_vl_moe/test_image_processing_ernie4_5_vl_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_ernie4_5_vl_moe — tests/models/ernie4_5_vl_moe/test_modeling_ernie4_5_vl_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ernie4_5_vl_moe/test_modeling_ernie4_5_vl_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_ernie4_5_vl_moe — tests/models/ernie4_5_vl_moe/test_processing_ernie4_5_vl_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ernie4_5_vl_moe/test_processing_ernie4_5_vl_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_ernie4_5_vl_moe — tests/models/ernie4_5_vl_moe/test_video_processing_ernie4_5_vl_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ernie4_5_vl_moe/test_video_processing_ernie4_5_vl_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_esm — tests/models/esm/test_modeling_esm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/esm/test_modeling_esm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_esmfold — tests/models/esm/test_modeling_esmfold.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/esm/test_modeling_esmfold.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_esm — tests/models/esm/test_tokenization_esm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/esm/test_tokenization_esm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_eurobert — tests/models/eurobert/test_modeling_eurobert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/eurobert/test_modeling_eurobert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_evolla — tests/models/evolla/test_modeling_evolla.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/evolla/test_modeling_evolla.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_evolla — tests/models/evolla/test_processing_evolla.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/evolla/test_processing_evolla.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_exaone4 — tests/models/exaone4/test_modeling_exaone4.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/exaone4/test_modeling_exaone4.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_exaone4_5 — tests/models/exaone4_5/test_modeling_exaone4_5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/exaone4_5/test_modeling_exaone4_5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_exaone_moe — tests/models/exaone_moe/test_modeling_exaone_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/exaone_moe/test_modeling_exaone_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_falcon — tests/models/falcon/test_modeling_falcon.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/falcon/test_modeling_falcon.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_falcon_h1 — tests/models/falcon_h1/test_modeling_falcon_h1.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/falcon_h1/test_modeling_falcon_h1.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_falcon_mamba — tests/models/falcon_mamba/test_modeling_falcon_mamba.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/falcon_mamba/test_modeling_falcon_mamba.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_fast_vlm — tests/models/fast_vlm/test_modeling_fast_vlm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/fast_vlm/test_modeling_fast_vlm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_fastspeech2_conformer — tests/models/fastspeech2_conformer/test_modeling_fastspeech2_conformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/fastspeech2_conformer/test_modeling_fastspeech2_conformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_fastspeech2_conformer — tests/models/fastspeech2_conformer/test_tokenization_fastspeech2_conformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/fastspeech2_conformer/test_tokenization_fastspeech2_conformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_flaubert — tests/models/flaubert/test_modeling_flaubert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/flaubert/test_modeling_flaubert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_flaubert — tests/models/flaubert/test_tokenization_flaubert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/flaubert/test_tokenization_flaubert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_flava — tests/models/flava/test_image_processing_flava.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/flava/test_image_processing_flava.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_flava — tests/models/flava/test_modeling_flava.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/flava/test_modeling_flava.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_flava — tests/models/flava/test_processing_flava.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/flava/test_processing_flava.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_flex_olmo — tests/models/flex_olmo/test_modeling_flex_olmo.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/flex_olmo/test_modeling_flex_olmo.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_florence2 — tests/models/florence2/test_modeling_florence2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/florence2/test_modeling_florence2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_florence2 — tests/models/florence2/test_processing_florence2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/florence2/test_processing_florence2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_fnet — tests/models/fnet/test_modeling_fnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/fnet/test_modeling_fnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_focalnet — tests/models/focalnet/test_modeling_focalnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/focalnet/test_modeling_focalnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_fsmt — tests/models/fsmt/test_modeling_fsmt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/fsmt/test_modeling_fsmt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_fsmt — tests/models/fsmt/test_tokenization_fsmt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/fsmt/test_tokenization_fsmt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_funnel — tests/models/funnel/test_modeling_funnel.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/funnel/test_modeling_funnel.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_funnel — tests/models/funnel/test_tokenization_funnel.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/funnel/test_tokenization_funnel.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_fuyu — tests/models/fuyu/test_image_processing_fuyu.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/fuyu/test_image_processing_fuyu.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_fuyu — tests/models/fuyu/test_modeling_fuyu.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/fuyu/test_modeling_fuyu.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_fuyu — tests/models/fuyu/test_processing_fuyu.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/fuyu/test_processing_fuyu.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_gemma — tests/models/gemma/test_modeling_gemma.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gemma/test_modeling_gemma.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_gemma — tests/models/gemma/test_tokenization_gemma.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gemma/test_tokenization_gemma.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_gemma2 — tests/models/gemma2/test_modeling_gemma2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gemma2/test_modeling_gemma2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_gemma3 — tests/models/gemma3/test_image_processing_gemma3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gemma3/test_image_processing_gemma3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_gemma3 — tests/models/gemma3/test_modeling_gemma3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gemma3/test_modeling_gemma3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_gemma3 — tests/models/gemma3/test_processing_gemma3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gemma3/test_processing_gemma3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_gemma3n — tests/models/gemma3n/test_feature_extraction_gemma3n.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gemma3n/test_feature_extraction_gemma3n.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_gemma3n — tests/models/gemma3n/test_modeling_gemma3n.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gemma3n/test_modeling_gemma3n.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_gemma3n — tests/models/gemma3n/test_processing_gemma3n.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gemma3n/test_processing_gemma3n.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_gemma4 — tests/models/gemma4/test_image_processing_gemma4.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gemma4/test_image_processing_gemma4.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_gemma4 — tests/models/gemma4/test_modeling_gemma4.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gemma4/test_modeling_gemma4.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_gemma4 — tests/models/gemma4/test_processing_gemma4.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gemma4/test_processing_gemma4.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_gemma4_assistant — tests/models/gemma4_assistant/test_modeling_gemma4_assistant.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gemma4_assistant/test_modeling_gemma4_assistant.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_git — tests/models/git/test_modeling_git.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/git/test_modeling_git.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_git — tests/models/git/test_processing_git.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/git/test_processing_git.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_glm — tests/models/glm/test_modeling_glm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm/test_modeling_glm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_glm4 — tests/models/glm4/test_modeling_glm4.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm4/test_modeling_glm4.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_glm46v — tests/models/glm46v/test_modeling_glm46v.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm46v/test_modeling_glm46v.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processor_glm46v — tests/models/glm46v/test_processor_glm46v.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm46v/test_processor_glm46v.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_glm46v — tests/models/glm46v/test_video_processing_glm46v.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm46v/test_video_processing_glm46v.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_glm4_moe — tests/models/glm4_moe/test_modeling_glm4_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm4_moe/test_modeling_glm4_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_glm4_moe_lite — tests/models/glm4_moe_lite/test_modeling_glm4_moe_lite.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm4_moe_lite/test_modeling_glm4_moe_lite.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_glm4v — tests/models/glm4v/test_image_processing_glm4v.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm4v/test_image_processing_glm4v.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_glm4v — tests/models/glm4v/test_modeling_glm4v.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm4v/test_modeling_glm4v.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processor_glm4v — tests/models/glm4v/test_processor_glm4v.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm4v/test_processor_glm4v.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_glm4v — tests/models/glm4v/test_video_processing_glm4v.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm4v/test_video_processing_glm4v.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_glm4v_moe — tests/models/glm4v_moe/test_modeling_glm4v_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm4v_moe/test_modeling_glm4v_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_glm_image — tests/models/glm_image/test_modeling_glm_image.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm_image/test_modeling_glm_image.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processor_glm_image — tests/models/glm_image/test_processor_glm_image.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm_image/test_processor_glm_image.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_glm_moe_dsa — tests/models/glm_moe_dsa/test_modeling_glm_moe_dsa.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm_moe_dsa/test_modeling_glm_moe_dsa.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_glm_ocr — tests/models/glm_ocr/test_modeling_glm_ocr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glm_ocr/test_modeling_glm_ocr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_glmasr — tests/models/glmasr/test_modeling_glmasr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glmasr/test_modeling_glmasr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_glpn — tests/models/glpn/test_image_processing_glpn.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glpn/test_image_processing_glpn.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_glpn — tests/models/glpn/test_modeling_glpn.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/glpn/test_modeling_glpn.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_got_ocr2 — tests/models/got_ocr2/test_image_processing_got_ocr2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/got_ocr2/test_image_processing_got_ocr2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_got_ocr2 — tests/models/got_ocr2/test_modeling_got_ocr2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/got_ocr2/test_modeling_got_ocr2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_got_ocr2 — tests/models/got_ocr2/test_processing_got_ocr2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/got_ocr2/test_processing_got_ocr2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_gpt2 — tests/models/gpt2/test_modeling_gpt2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gpt2/test_modeling_gpt2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_gpt2 — tests/models/gpt2/test_tokenization_gpt2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gpt2/test_tokenization_gpt2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_gpt_bigcode — tests/models/gpt_bigcode/test_modeling_gpt_bigcode.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gpt_bigcode/test_modeling_gpt_bigcode.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_gpt_neo — tests/models/gpt_neo/test_modeling_gpt_neo.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gpt_neo/test_modeling_gpt_neo.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_gpt_neox — tests/models/gpt_neox/test_modeling_gpt_neox.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gpt_neox/test_modeling_gpt_neox.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_gpt_neox — tests/models/gpt_neox/test_tokenization_gpt_neox.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gpt_neox/test_tokenization_gpt_neox.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_gpt_neox_japanese — tests/models/gpt_neox_japanese/test_modeling_gpt_neox_japanese.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gpt_neox_japanese/test_modeling_gpt_neox_japanese.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_gpt_neox_japanese — tests/models/gpt_neox_japanese/test_tokenization_gpt_neox_japanese.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gpt_neox_japanese/test_tokenization_gpt_neox_japanese.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_gpt_oss — tests/models/gpt_oss/test_modeling_gpt_oss.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gpt_oss/test_modeling_gpt_oss.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_gpt_sw3 — tests/models/gpt_sw3/test_tokenization_gpt_sw3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gpt_sw3/test_tokenization_gpt_sw3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_gptj — tests/models/gptj/test_modeling_gptj.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/gptj/test_modeling_gptj.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_granite — tests/models/granite/test_modeling_granite.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/granite/test_modeling_granite.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_granite4_vision — tests/models/granite4_vision/test_modeling_granite4_vision.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/granite4_vision/test_modeling_granite4_vision.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_granite4_vision — tests/models/granite4_vision/test_processing_granite4_vision.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/granite4_vision/test_processing_granite4_vision.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_granite_speech — tests/models/granite_speech/test_modeling_granite_speech.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/granite_speech/test_modeling_granite_speech.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_granite_speech — tests/models/granite_speech/test_processing_granite_speech.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/granite_speech/test_processing_granite_speech.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_granite_speech_plus — tests/models/granite_speech_plus/test_modeling_granite_speech_plus.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/granite_speech_plus/test_modeling_granite_speech_plus.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_granitemoe — tests/models/granitemoe/test_modeling_granitemoe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/granitemoe/test_modeling_granitemoe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_granitemoehybrid — tests/models/granitemoehybrid/test_modeling_granitemoehybrid.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/granitemoehybrid/test_modeling_granitemoehybrid.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_granitemoeshared — tests/models/granitemoeshared/test_modeling_granitemoeshared.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/granitemoeshared/test_modeling_granitemoeshared.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_grounding_dino — tests/models/grounding_dino/test_image_processing_grounding_dino.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/grounding_dino/test_image_processing_grounding_dino.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_grounding_dino — tests/models/grounding_dino/test_modeling_grounding_dino.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/grounding_dino/test_modeling_grounding_dino.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_grounding_dino — tests/models/grounding_dino/test_processing_grounding_dino.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/grounding_dino/test_processing_grounding_dino.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_groupvit — tests/models/groupvit/test_modeling_groupvit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/groupvit/test_modeling_groupvit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_helium — tests/models/helium/test_modeling_helium.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/helium/test_modeling_helium.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_herbert — tests/models/herbert/test_tokenization_herbert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/herbert/test_tokenization_herbert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_hgnet_v2 — tests/models/hgnet_v2/test_modeling_hgnet_v2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/hgnet_v2/test_modeling_hgnet_v2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_hiera — tests/models/hiera/test_modeling_hiera.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/hiera/test_modeling_hiera.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_higgs_audio_v2 — tests/models/higgs_audio_v2/test_modeling_higgs_audio_v2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/higgs_audio_v2/test_modeling_higgs_audio_v2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_higgs_audio_v2_tokenizer — tests/models/higgs_audio_v2_tokenizer/test_modeling_higgs_audio_v2_tokenizer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/higgs_audio_v2_tokenizer/test_modeling_higgs_audio_v2_tokenizer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_hrm_text — tests/models/hrm_text/test_modeling_hrm_text.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/hrm_text/test_modeling_hrm_text.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_hubert — tests/models/hubert/test_modeling_hubert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/hubert/test_modeling_hubert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_hunyuan_v1_dense — tests/models/hunyuan_v1_dense/test_modeling_hunyuan_v1_dense.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/hunyuan_v1_dense/test_modeling_hunyuan_v1_dense.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_hunyuan_v1_moe — tests/models/hunyuan_v1_moe/test_modeling_hunyuan_v1_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/hunyuan_v1_moe/test_modeling_hunyuan_v1_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_hy_v3 — tests/models/hy_v3/test_modeling_hy_v3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/hy_v3/test_modeling_hy_v3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_hyperclovax — tests/models/hyperclovax/test_modeling_hyperclovax.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/hyperclovax/test_modeling_hyperclovax.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_ibert — tests/models/ibert/test_modeling_ibert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ibert/test_modeling_ibert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_idefics — tests/models/idefics/test_image_processing_idefics.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/idefics/test_image_processing_idefics.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_idefics — tests/models/idefics/test_modeling_idefics.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/idefics/test_modeling_idefics.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_idefics — tests/models/idefics/test_processing_idefics.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/idefics/test_processing_idefics.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_idefics2 — tests/models/idefics2/test_image_processing_idefics2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/idefics2/test_image_processing_idefics2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_idefics2 — tests/models/idefics2/test_modeling_idefics2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/idefics2/test_modeling_idefics2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_idefics2 — tests/models/idefics2/test_processing_idefics2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/idefics2/test_processing_idefics2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_idefics3 — tests/models/idefics3/test_image_processing_idefics3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/idefics3/test_image_processing_idefics3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_idefics3 — tests/models/idefics3/test_modeling_idefics3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/idefics3/test_modeling_idefics3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_idefics3 — tests/models/idefics3/test_processing_idefics3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/idefics3/test_processing_idefics3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_ijepa — tests/models/ijepa/test_modeling_ijepa.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ijepa/test_modeling_ijepa.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_imagegpt — tests/models/imagegpt/test_image_processing_imagegpt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/imagegpt/test_image_processing_imagegpt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_imagegpt — tests/models/imagegpt/test_modeling_imagegpt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/imagegpt/test_modeling_imagegpt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_informer — tests/models/informer/test_modeling_informer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/informer/test_modeling_informer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_instructblip — tests/models/instructblip/test_modeling_instructblip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/instructblip/test_modeling_instructblip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_instructblip — tests/models/instructblip/test_processing_instructblip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/instructblip/test_processing_instructblip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_instructblipvideo — tests/models/instructblipvideo/test_modeling_instructblipvideo.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/instructblipvideo/test_modeling_instructblipvideo.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_instructblipvideo — tests/models/instructblipvideo/test_processing_instructblipvideo.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/instructblipvideo/test_processing_instructblipvideo.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_instructblipvideo — tests/models/instructblipvideo/test_video_processing_instructblipvideo.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/instructblipvideo/test_video_processing_instructblipvideo.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_internvl — tests/models/internvl/test_modeling_internvl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/internvl/test_modeling_internvl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_internvl — tests/models/internvl/test_processing_internvl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/internvl/test_processing_internvl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_internvl — tests/models/internvl/test_video_processing_internvl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/internvl/test_video_processing_internvl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_jais2 — tests/models/jais2/test_modeling_jais2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/jais2/test_modeling_jais2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_jamba — tests/models/jamba/test_modeling_jamba.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/jamba/test_modeling_jamba.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_janus — tests/models/janus/test_image_processing_janus.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/janus/test_image_processing_janus.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_janus — tests/models/janus/test_modeling_janus.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/janus/test_modeling_janus.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_janus — tests/models/janus/test_processing_janus.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/janus/test_processing_janus.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_jetmoe — tests/models/jetmoe/test_modeling_jetmoe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/jetmoe/test_modeling_jetmoe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_jina_embeddings_v3 — tests/models/jina_embeddings_v3/test_modeling_jina_embeddings_v3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/jina_embeddings_v3/test_modeling_jina_embeddings_v3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_kosmos2 — tests/models/kosmos2/test_modeling_kosmos2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/kosmos2/test_modeling_kosmos2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_kosmos2 — tests/models/kosmos2/test_processing_kosmos2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/kosmos2/test_processing_kosmos2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_kosmos2_5 — tests/models/kosmos2_5/test_image_processing_kosmos2_5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/kosmos2_5/test_image_processing_kosmos2_5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_kosmos2_5 — tests/models/kosmos2_5/test_modeling_kosmos2_5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/kosmos2_5/test_modeling_kosmos2_5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processor_kosmos2_5 — tests/models/kosmos2_5/test_processor_kosmos2_5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/kosmos2_5/test_processor_kosmos2_5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_kyutai_speech_to_text — tests/models/kyutai_speech_to_text/test_modeling_kyutai_speech_to_text.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/kyutai_speech_to_text/test_modeling_kyutai_speech_to_text.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_laguna — tests/models/laguna/test_modeling_laguna.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/laguna/test_modeling_laguna.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_lasr — tests/models/lasr/test_modeling_lasr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/lasr/test_modeling_lasr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_layoutlm — tests/models/layoutlm/test_modeling_layoutlm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/layoutlm/test_modeling_layoutlm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_layoutlmv2 — tests/models/layoutlmv2/test_image_processing_layoutlmv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/layoutlmv2/test_image_processing_layoutlmv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_layoutlmv2 — tests/models/layoutlmv2/test_modeling_layoutlmv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/layoutlmv2/test_modeling_layoutlmv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_layoutlmv2 — tests/models/layoutlmv2/test_processing_layoutlmv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/layoutlmv2/test_processing_layoutlmv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_layoutlmv2 — tests/models/layoutlmv2/test_tokenization_layoutlmv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/layoutlmv2/test_tokenization_layoutlmv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_layoutlmv3 — tests/models/layoutlmv3/test_image_processing_layoutlmv3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/layoutlmv3/test_image_processing_layoutlmv3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_layoutlmv3 — tests/models/layoutlmv3/test_modeling_layoutlmv3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/layoutlmv3/test_modeling_layoutlmv3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_layoutlmv3 — tests/models/layoutlmv3/test_processing_layoutlmv3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/layoutlmv3/test_processing_layoutlmv3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_layoutlmv3 — tests/models/layoutlmv3/test_tokenization_layoutlmv3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/layoutlmv3/test_tokenization_layoutlmv3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_layoutxlm — tests/models/layoutxlm/test_processing_layoutxlm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/layoutxlm/test_processing_layoutxlm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_layoutxlm — tests/models/layoutxlm/test_tokenization_layoutxlm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/layoutxlm/test_tokenization_layoutxlm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_led — tests/models/led/test_modeling_led.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/led/test_modeling_led.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_levit — tests/models/levit/test_image_processing_levit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/levit/test_image_processing_levit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_levit — tests/models/levit/test_modeling_levit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/levit/test_modeling_levit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_lfm2 — tests/models/lfm2/test_modeling_lfm2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/lfm2/test_modeling_lfm2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_lfm2_moe — tests/models/lfm2_moe/test_modeling_lfm2_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/lfm2_moe/test_modeling_lfm2_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_lfm2_vl — tests/models/lfm2_vl/test_image_processing_lfm2_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/lfm2_vl/test_image_processing_lfm2_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_lfm2_vl — tests/models/lfm2_vl/test_modeling_lfm2_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/lfm2_vl/test_modeling_lfm2_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_lfm2_vl — tests/models/lfm2_vl/test_processing_lfm2_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/lfm2_vl/test_processing_lfm2_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_lightglue — tests/models/lightglue/test_image_processing_lightglue.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/lightglue/test_image_processing_lightglue.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_lightglue — tests/models/lightglue/test_modeling_lightglue.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/lightglue/test_modeling_lightglue.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_lighton_ocr — tests/models/lighton_ocr/test_modeling_lighton_ocr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/lighton_ocr/test_modeling_lighton_ocr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processor_lighton_ocr — tests/models/lighton_ocr/test_processor_lighton_ocr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/lighton_ocr/test_processor_lighton_ocr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_lilt — tests/models/lilt/test_modeling_lilt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/lilt/test_modeling_lilt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_llama — tests/models/llama/test_modeling_llama.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llama/test_modeling_llama.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_llama — tests/models/llama/test_tokenization_llama.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llama/test_tokenization_llama.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_llama4 — tests/models/llama4/test_image_processing_llama4.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llama4/test_image_processing_llama4.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_llama4 — tests/models/llama4/test_modeling_llama4.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llama4/test_modeling_llama4.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_llama4 — tests/models/llama4/test_processing_llama4.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llama4/test_processing_llama4.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_configuration_llava — tests/models/llava/test_configuration_llava.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava/test_configuration_llava.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_llava — tests/models/llava/test_image_processing_llava.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava/test_image_processing_llava.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_llava — tests/models/llava/test_modeling_llava.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava/test_modeling_llava.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_llava — tests/models/llava/test_processing_llava.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava/test_processing_llava.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_llava_next — tests/models/llava_next/test_image_processing_llava_next.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava_next/test_image_processing_llava_next.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_llava_next — tests/models/llava_next/test_modeling_llava_next.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava_next/test_modeling_llava_next.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_llava_next — tests/models/llava_next/test_processing_llava_next.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava_next/test_processing_llava_next.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_llava_next_video — tests/models/llava_next_video/test_modeling_llava_next_video.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava_next_video/test_modeling_llava_next_video.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_llava_next_video — tests/models/llava_next_video/test_processing_llava_next_video.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava_next_video/test_processing_llava_next_video.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_llava_next_video — tests/models/llava_next_video/test_video_processing_llava_next_video.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava_next_video/test_video_processing_llava_next_video.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_llava_onevision — tests/models/llava_onevision/test_image_processing_llava_onevision.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava_onevision/test_image_processing_llava_onevision.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_llava_onevision — tests/models/llava_onevision/test_modeling_llava_onevision.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava_onevision/test_modeling_llava_onevision.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_llava_onevision — tests/models/llava_onevision/test_processing_llava_onevision.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava_onevision/test_processing_llava_onevision.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_llava_onevision — tests/models/llava_onevision/test_video_processing_llava_onevision.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/llava_onevision/test_video_processing_llava_onevision.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_longcat_flash — tests/models/longcat_flash/test_modeling_longcat_flash.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/longcat_flash/test_modeling_longcat_flash.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_longformer — tests/models/longformer/test_modeling_longformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/longformer/test_modeling_longformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_longt5 — tests/models/longt5/test_modeling_longt5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/longt5/test_modeling_longt5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_luke — tests/models/luke/test_modeling_luke.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/luke/test_modeling_luke.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_luke — tests/models/luke/test_tokenization_luke.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/luke/test_tokenization_luke.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_lw_detr — tests/models/lw_detr/test_modeling_lw_detr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/lw_detr/test_modeling_lw_detr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_lxmert — tests/models/lxmert/test_modeling_lxmert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/lxmert/test_modeling_lxmert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_m2m_100 — tests/models/m2m_100/test_modeling_m2m_100.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/m2m_100/test_modeling_m2m_100.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_m2m_100 — tests/models/m2m_100/test_tokenization_m2m_100.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/m2m_100/test_tokenization_m2m_100.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mamba — tests/models/mamba/test_modeling_mamba.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mamba/test_modeling_mamba.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mamba2 — tests/models/mamba2/test_modeling_mamba2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mamba2/test_modeling_mamba2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_marian — tests/models/marian/test_modeling_marian.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/marian/test_modeling_marian.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_marian — tests/models/marian/test_tokenization_marian.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/marian/test_tokenization_marian.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_markuplm — tests/models/markuplm/test_feature_extraction_markuplm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/markuplm/test_feature_extraction_markuplm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_markuplm — tests/models/markuplm/test_modeling_markuplm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/markuplm/test_modeling_markuplm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_markuplm — tests/models/markuplm/test_processing_markuplm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/markuplm/test_processing_markuplm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_markuplm — tests/models/markuplm/test_tokenization_markuplm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/markuplm/test_tokenization_markuplm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_mask2former — tests/models/mask2former/test_image_processing_mask2former.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mask2former/test_image_processing_mask2former.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mask2former — tests/models/mask2former/test_modeling_mask2former.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mask2former/test_modeling_mask2former.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_maskformer — tests/models/maskformer/test_image_processing_maskformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/maskformer/test_image_processing_maskformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_maskformer — tests/models/maskformer/test_modeling_maskformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/maskformer/test_modeling_maskformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_maskformer_swin — tests/models/maskformer/test_modeling_maskformer_swin.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/maskformer/test_modeling_maskformer_swin.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mbart — tests/models/mbart/test_modeling_mbart.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mbart/test_modeling_mbart.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_mbart — tests/models/mbart/test_tokenization_mbart.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mbart/test_tokenization_mbart.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_mbart50 — tests/models/mbart50/test_tokenization_mbart50.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mbart50/test_tokenization_mbart50.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_megatron_bert — tests/models/megatron_bert/test_modeling_megatron_bert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/megatron_bert/test_modeling_megatron_bert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_megatron_gpt2 — tests/models/megatron_gpt2/test_modeling_megatron_gpt2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/megatron_gpt2/test_modeling_megatron_gpt2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_metaclip_2 — tests/models/metaclip_2/test_modeling_metaclip_2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/metaclip_2/test_modeling_metaclip_2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mgp_str — tests/models/mgp_str/test_modeling_mgp_str.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mgp_str/test_modeling_mgp_str.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_mgp_str — tests/models/mgp_str/test_processing_mgp_str.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mgp_str/test_processing_mgp_str.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_mgp_str — tests/models/mgp_str/test_tokenization_mgp_str.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mgp_str/test_tokenization_mgp_str.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mimi — tests/models/mimi/test_modeling_mimi.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mimi/test_modeling_mimi.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_minicpmv4_6 — tests/models/minicpmv4_6/test_image_processing_minicpmv4_6.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/minicpmv4_6/test_image_processing_minicpmv4_6.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_minicpmv4_6 — tests/models/minicpmv4_6/test_modeling_minicpmv4_6.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/minicpmv4_6/test_modeling_minicpmv4_6.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_minicpmv4_6 — tests/models/minicpmv4_6/test_processing_minicpmv4_6.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/minicpmv4_6/test_processing_minicpmv4_6.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_minicpmv4_6 — tests/models/minicpmv4_6/test_video_processing_minicpmv4_6.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/minicpmv4_6/test_video_processing_minicpmv4_6.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_minimax — tests/models/minimax/test_modeling_minimax.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/minimax/test_modeling_minimax.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_minimax_m2 — tests/models/minimax_m2/test_modeling_minimax_m2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/minimax_m2/test_modeling_minimax_m2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_ministral — tests/models/ministral/test_modeling_ministral.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ministral/test_modeling_ministral.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_ministral3 — tests/models/ministral3/test_modeling_ministral3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ministral3/test_modeling_ministral3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mistral — tests/models/mistral/test_modeling_mistral.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mistral/test_modeling_mistral.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mistral3 — tests/models/mistral3/test_modeling_mistral3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mistral3/test_modeling_mistral3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_mistral3 — tests/models/mistral3/test_processing_mistral3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mistral3/test_processing_mistral3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mistral4 — tests/models/mistral4/test_modeling_mistral4.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mistral4/test_modeling_mistral4.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mixtral — tests/models/mixtral/test_modeling_mixtral.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mixtral/test_modeling_mixtral.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mlcd — tests/models/mlcd/test_modeling_mlcd.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mlcd/test_modeling_mlcd.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_mllama — tests/models/mllama/test_image_processing_mllama.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mllama/test_image_processing_mllama.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mllama — tests/models/mllama/test_modeling_mllama.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mllama/test_modeling_mllama.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_mllama — tests/models/mllama/test_processing_mllama.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mllama/test_processing_mllama.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_mluke — tests/models/mluke/test_tokenization_mluke.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mluke/test_tokenization_mluke.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mm_grounding_dino — tests/models/mm_grounding_dino/test_modeling_mm_grounding_dino.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mm_grounding_dino/test_modeling_mm_grounding_dino.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mobilebert — tests/models/mobilebert/test_modeling_mobilebert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mobilebert/test_modeling_mobilebert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_mobilenet_v1 — tests/models/mobilenet_v1/test_image_processing_mobilenet_v1.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mobilenet_v1/test_image_processing_mobilenet_v1.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mobilenet_v1 — tests/models/mobilenet_v1/test_modeling_mobilenet_v1.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mobilenet_v1/test_modeling_mobilenet_v1.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_mobilenet_v2 — tests/models/mobilenet_v2/test_image_processing_mobilenet_v2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mobilenet_v2/test_image_processing_mobilenet_v2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mobilenet_v2 — tests/models/mobilenet_v2/test_modeling_mobilenet_v2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mobilenet_v2/test_modeling_mobilenet_v2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_mobilevit — tests/models/mobilevit/test_image_processing_mobilevit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mobilevit/test_image_processing_mobilevit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mobilevit — tests/models/mobilevit/test_modeling_mobilevit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mobilevit/test_modeling_mobilevit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mobilevitv2 — tests/models/mobilevitv2/test_modeling_mobilevitv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mobilevitv2/test_modeling_mobilevitv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_modernbert — tests/models/modernbert/test_modeling_modernbert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/modernbert/test_modeling_modernbert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_modernbert_decoder — tests/models/modernbert_decoder/test_modeling_modernbert_decoder.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/modernbert_decoder/test_modeling_modernbert_decoder.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_modernvbert — tests/models/modernvbert/test_modeling_modernvbert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/modernvbert/test_modeling_modernvbert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_moonshine — tests/models/moonshine/test_modeling_moonshine.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/moonshine/test_modeling_moonshine.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_moonshine_streaming — tests/models/moonshine_streaming/test_modeling_moonshine_streaming.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/moonshine_streaming/test_modeling_moonshine_streaming.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_moshi — tests/models/moshi/test_modeling_moshi.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/moshi/test_modeling_moshi.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_moshi — tests/models/moshi/test_tokenization_moshi.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/moshi/test_tokenization_moshi.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mpnet — tests/models/mpnet/test_modeling_mpnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mpnet/test_modeling_mpnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_mpnet — tests/models/mpnet/test_tokenization_mpnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mpnet/test_tokenization_mpnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mpt — tests/models/mpt/test_modeling_mpt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mpt/test_modeling_mpt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mra — tests/models/mra/test_modeling_mra.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mra/test_modeling_mra.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mt5 — tests/models/mt5/test_modeling_mt5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mt5/test_modeling_mt5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_musicflamingo — tests/models/musicflamingo/test_modeling_musicflamingo.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/musicflamingo/test_modeling_musicflamingo.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_musicflamingo — tests/models/musicflamingo/test_processing_musicflamingo.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/musicflamingo/test_processing_musicflamingo.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_musicgen — tests/models/musicgen/test_modeling_musicgen.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/musicgen/test_modeling_musicgen.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_musicgen — tests/models/musicgen/test_processing_musicgen.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/musicgen/test_processing_musicgen.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_musicgen_melody — tests/models/musicgen_melody/test_feature_extraction_musicgen_melody.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/musicgen_melody/test_feature_extraction_musicgen_melody.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_musicgen_melody — tests/models/musicgen_melody/test_modeling_musicgen_melody.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/musicgen_melody/test_modeling_musicgen_melody.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_musicgen_melody — tests/models/musicgen_melody/test_processing_musicgen_melody.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/musicgen_melody/test_processing_musicgen_melody.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_mvp — tests/models/mvp/test_modeling_mvp.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/mvp/test_modeling_mvp.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_myt5 — tests/models/myt5/test_tokenization_myt5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/myt5/test_tokenization_myt5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_nanochat — tests/models/nanochat/test_modeling_nanochat.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/nanochat/test_modeling_nanochat.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_nemotron — tests/models/nemotron/test_modeling_nemotron.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/nemotron/test_modeling_nemotron.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_nemotron_h — tests/models/nemotron_h/test_modeling_nemotron_h.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/nemotron_h/test_modeling_nemotron_h.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_nllb — tests/models/nllb/test_tokenization_nllb.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/nllb/test_tokenization_nllb.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_nllb_moe — tests/models/nllb_moe/test_modeling_nllb_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/nllb_moe/test_modeling_nllb_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_nomic_bert — tests/models/nomic_bert/test_modeling_nomic_bert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/nomic_bert/test_modeling_nomic_bert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_nougat — tests/models/nougat/test_image_processing_nougat.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/nougat/test_image_processing_nougat.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_nougat — tests/models/nougat/test_tokenization_nougat.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/nougat/test_tokenization_nougat.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_nystromformer — tests/models/nystromformer/test_modeling_nystromformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/nystromformer/test_modeling_nystromformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_olmo — tests/models/olmo/test_modeling_olmo.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/olmo/test_modeling_olmo.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_olmo2 — tests/models/olmo2/test_modeling_olmo2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/olmo2/test_modeling_olmo2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_olmo3 — tests/models/olmo3/test_modeling_olmo3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/olmo3/test_modeling_olmo3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_olmo_hybrid — tests/models/olmo_hybrid/test_modeling_olmo_hybrid.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/olmo_hybrid/test_modeling_olmo_hybrid.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_olmoe — tests/models/olmoe/test_modeling_olmoe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/olmoe/test_modeling_olmoe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_omdet_turbo — tests/models/omdet_turbo/test_modeling_omdet_turbo.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/omdet_turbo/test_modeling_omdet_turbo.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_omdet_turbo — tests/models/omdet_turbo/test_processing_omdet_turbo.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/omdet_turbo/test_processing_omdet_turbo.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_oneformer — tests/models/oneformer/test_image_processing_oneformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/oneformer/test_image_processing_oneformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_oneformer — tests/models/oneformer/test_modeling_oneformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/oneformer/test_modeling_oneformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_oneformer — tests/models/oneformer/test_processing_oneformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/oneformer/test_processing_oneformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_openai — tests/models/openai/test_modeling_openai.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/openai/test_modeling_openai.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_openai — tests/models/openai/test_tokenization_openai.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/openai/test_tokenization_openai.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_openai_privacy_filter — tests/models/openai_privacy_filter/test_modeling_openai_privacy_filter.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/openai_privacy_filter/test_modeling_openai_privacy_filter.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_opt — tests/models/opt/test_modeling_opt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/opt/test_modeling_opt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_ovis2 — tests/models/ovis2/test_image_processing_ovis2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ovis2/test_image_processing_ovis2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_ovis2 — tests/models/ovis2/test_modeling_ovis2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ovis2/test_modeling_ovis2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processor_ovis2 — tests/models/ovis2/test_processor_ovis2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/ovis2/test_processor_ovis2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_owlv2 — tests/models/owlv2/test_image_processing_owlv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/owlv2/test_image_processing_owlv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_owlv2 — tests/models/owlv2/test_modeling_owlv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/owlv2/test_modeling_owlv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_owlv2 — tests/models/owlv2/test_processing_owlv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/owlv2/test_processing_owlv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_owlvit — tests/models/owlvit/test_image_processing_owlvit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/owlvit/test_image_processing_owlvit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_owlvit — tests/models/owlvit/test_modeling_owlvit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/owlvit/test_modeling_owlvit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_owlvit — tests/models/owlvit/test_processing_owlvit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/owlvit/test_processing_owlvit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_paddleocr_vl — tests/models/paddleocr_vl/test_image_processing_paddleocr_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/paddleocr_vl/test_image_processing_paddleocr_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_paddleocr_vl — tests/models/paddleocr_vl/test_modeling_paddleocr_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/paddleocr_vl/test_modeling_paddleocr_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_paligemma — tests/models/paligemma/test_modeling_paligemma.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/paligemma/test_modeling_paligemma.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_paligemma — tests/models/paligemma/test_processing_paligemma.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/paligemma/test_processing_paligemma.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_paligemma2 — tests/models/paligemma2/test_modeling_paligemma2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/paligemma2/test_modeling_paligemma2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_parakeet — tests/models/parakeet/test_feature_extraction_parakeet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/parakeet/test_feature_extraction_parakeet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_parakeet — tests/models/parakeet/test_modeling_parakeet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/parakeet/test_modeling_parakeet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_parakeet — tests/models/parakeet/test_processing_parakeet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/parakeet/test_processing_parakeet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_parakeet — tests/models/parakeet/test_tokenization_parakeet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/parakeet/test_tokenization_parakeet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_patchtsmixer — tests/models/patchtsmixer/test_modeling_patchtsmixer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/patchtsmixer/test_modeling_patchtsmixer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_patchtst — tests/models/patchtst/test_modeling_patchtst.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/patchtst/test_modeling_patchtst.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pe_audio — tests/models/pe_audio/test_modeling_pe_audio.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pe_audio/test_modeling_pe_audio.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pe_audio_video — tests/models/pe_audio_video/test_modeling_pe_audio_video.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pe_audio_video/test_modeling_pe_audio_video.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pe_video — tests/models/pe_video/test_modeling_pe_video.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pe_video/test_modeling_pe_video.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pegasus — tests/models/pegasus/test_modeling_pegasus.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pegasus/test_modeling_pegasus.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_pegasus — tests/models/pegasus/test_tokenization_pegasus.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pegasus/test_tokenization_pegasus.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pegasus_x — tests/models/pegasus_x/test_modeling_pegasus_x.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pegasus_x/test_modeling_pegasus_x.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_perceiver — tests/models/perceiver/test_image_processing_perceiver.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/perceiver/test_image_processing_perceiver.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_perceiver — tests/models/perceiver/test_modeling_perceiver.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/perceiver/test_modeling_perceiver.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_perceiver — tests/models/perceiver/test_tokenization_perceiver.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/perceiver/test_tokenization_perceiver.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_perception_lm — tests/models/perception_lm/test_image_processing_perception_lm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/perception_lm/test_image_processing_perception_lm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_perception_lm — tests/models/perception_lm/test_modeling_perception_lm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/perception_lm/test_modeling_perception_lm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_perception_lm — tests/models/perception_lm/test_processing_perception_lm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/perception_lm/test_processing_perception_lm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_perception_lm — tests/models/perception_lm/test_video_processing_perception_lm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/perception_lm/test_video_processing_perception_lm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_persimmon — tests/models/persimmon/test_modeling_persimmon.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/persimmon/test_modeling_persimmon.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_phi — tests/models/phi/test_modeling_phi.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/phi/test_modeling_phi.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_phi3 — tests/models/phi3/test_modeling_phi3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/phi3/test_modeling_phi3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_phi4_multimodal — tests/models/phi4_multimodal/test_feature_extraction_phi4_multimodal.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/phi4_multimodal/test_feature_extraction_phi4_multimodal.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_phi4_multimodal — tests/models/phi4_multimodal/test_image_processing_phi4_multimodal.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/phi4_multimodal/test_image_processing_phi4_multimodal.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_phi4_multimodal — tests/models/phi4_multimodal/test_modeling_phi4_multimodal.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/phi4_multimodal/test_modeling_phi4_multimodal.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_phi4_multimodal — tests/models/phi4_multimodal/test_processing_phi4_multimodal.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/phi4_multimodal/test_processing_phi4_multimodal.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_phimoe — tests/models/phimoe/test_modeling_phimoe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/phimoe/test_modeling_phimoe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_phobert — tests/models/phobert/test_tokenization_phobert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/phobert/test_tokenization_phobert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pi0 — tests/models/pi0/test_modeling_pi0.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pi0/test_modeling_pi0.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_pi0 — tests/models/pi0/test_processing_pi0.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pi0/test_processing_pi0.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_pix2struct — tests/models/pix2struct/test_image_processing_pix2struct.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pix2struct/test_image_processing_pix2struct.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pix2struct — tests/models/pix2struct/test_modeling_pix2struct.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pix2struct/test_modeling_pix2struct.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_pix2struct — tests/models/pix2struct/test_processing_pix2struct.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pix2struct/test_processing_pix2struct.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pixio — tests/models/pixio/test_modeling_pixio.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pixio/test_modeling_pixio.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_pixtral — tests/models/pixtral/test_image_processing_pixtral.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pixtral/test_image_processing_pixtral.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pixtral — tests/models/pixtral/test_modeling_pixtral.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pixtral/test_modeling_pixtral.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_pixtral — tests/models/pixtral/test_processing_pixtral.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pixtral/test_processing_pixtral.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_plbart — tests/models/plbart/test_modeling_plbart.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/plbart/test_modeling_plbart.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_plbart — tests/models/plbart/test_tokenization_plbart.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/plbart/test_tokenization_plbart.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_poolformer — tests/models/poolformer/test_image_processing_poolformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/poolformer/test_image_processing_poolformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_poolformer — tests/models/poolformer/test_modeling_poolformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/poolformer/test_modeling_poolformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_pop2piano — tests/models/pop2piano/test_feature_extraction_pop2piano.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pop2piano/test_feature_extraction_pop2piano.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pop2piano — tests/models/pop2piano/test_modeling_pop2piano.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pop2piano/test_modeling_pop2piano.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_pop2piano — tests/models/pop2piano/test_processing_pop2piano.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pop2piano/test_processing_pop2piano.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_pop2piano — tests/models/pop2piano/test_tokenization_pop2piano.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pop2piano/test_tokenization_pop2piano.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_pp_chart2table — tests/models/pp_chart2table/test_image_processing_pp_chart2table.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_chart2table/test_image_processing_pp_chart2table.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pp_chart2table — tests/models/pp_chart2table/test_modeling_pp_chart2table.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_chart2table/test_modeling_pp_chart2table.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_pp_chart2table — tests/models/pp_chart2table/test_processing_pp_chart2table.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_chart2table/test_processing_pp_chart2table.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_pp_doclayout_v2 — tests/models/pp_doclayout_v2/test_image_processing_pp_doclayout_v2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_doclayout_v2/test_image_processing_pp_doclayout_v2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pp_doclayout_v2 — tests/models/pp_doclayout_v2/test_modeling_pp_doclayout_v2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_doclayout_v2/test_modeling_pp_doclayout_v2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_pp_doclayout_v3 — tests/models/pp_doclayout_v3/test_image_processing_pp_doclayout_v3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_doclayout_v3/test_image_processing_pp_doclayout_v3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pp_doclayout_v3 — tests/models/pp_doclayout_v3/test_modeling_pp_doclayout_v3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_doclayout_v3/test_modeling_pp_doclayout_v3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pp_formulanet — tests/models/pp_formulanet/test_modeling_pp_formulanet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_formulanet/test_modeling_pp_formulanet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_pp_formulanet — tests/models/pp_formulanet/test_processing_pp_formulanet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_formulanet/test_processing_pp_formulanet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_pp_lcnet — tests/models/pp_lcnet/test_image_processing_pp_lcnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_lcnet/test_image_processing_pp_lcnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pp_lcnet — tests/models/pp_lcnet/test_modeling_pp_lcnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_lcnet/test_modeling_pp_lcnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pp_lcnet_v3 — tests/models/pp_lcnet_v3/test_modeling_pp_lcnet_v3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_lcnet_v3/test_modeling_pp_lcnet_v3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pp_ocrv5_mobile_det — tests/models/pp_ocrv5_mobile_det/test_modeling_pp_ocrv5_mobile_det.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_ocrv5_mobile_det/test_modeling_pp_ocrv5_mobile_det.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pp_ocrv5_mobile_rec — tests/models/pp_ocrv5_mobile_rec/test_modeling_pp_ocrv5_mobile_rec.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_ocrv5_mobile_rec/test_modeling_pp_ocrv5_mobile_rec.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_pp_ocrv5_server_det — tests/models/pp_ocrv5_server_det/test_image_processing_pp_ocrv5_server_det.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_ocrv5_server_det/test_image_processing_pp_ocrv5_server_det.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pp_ocrv5_server_det — tests/models/pp_ocrv5_server_det/test_modeling_pp_ocrv5_server_det.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_ocrv5_server_det/test_modeling_pp_ocrv5_server_det.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_pp_ocrv5_server_det — tests/models/pp_ocrv5_server_rec/test_image_processing_pp_ocrv5_server_det.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_ocrv5_server_rec/test_image_processing_pp_ocrv5_server_det.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pp_ocrv5_server_rec — tests/models/pp_ocrv5_server_rec/test_modeling_pp_ocrv5_server_rec.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pp_ocrv5_server_rec/test_modeling_pp_ocrv5_server_rec.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_prompt_depth_anything — tests/models/prompt_depth_anything/test_image_processing_prompt_depth_anything.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/prompt_depth_anything/test_image_processing_prompt_depth_anything.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_prompt_depth_anything — tests/models/prompt_depth_anything/test_modeling_prompt_depth_anything.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/prompt_depth_anything/test_modeling_prompt_depth_anything.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_prophetnet — tests/models/prophetnet/test_modeling_prophetnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/prophetnet/test_modeling_prophetnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_prophetnet — tests/models/prophetnet/test_tokenization_prophetnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/prophetnet/test_tokenization_prophetnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_pvt — tests/models/pvt/test_image_processing_pvt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pvt/test_image_processing_pvt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pvt — tests/models/pvt/test_modeling_pvt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pvt/test_modeling_pvt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_pvt_v2 — tests/models/pvt_v2/test_modeling_pvt_v2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/pvt_v2/test_modeling_pvt_v2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qianfan_ocr — tests/models/qianfan_ocr/test_modeling_qianfan_ocr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qianfan_ocr/test_modeling_qianfan_ocr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_qianfan_ocr — tests/models/qianfan_ocr/test_processing_qianfan_ocr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qianfan_ocr/test_processing_qianfan_ocr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen2 — tests/models/qwen2/test_modeling_qwen2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen2/test_modeling_qwen2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_qwen2 — tests/models/qwen2/test_tokenization_qwen2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen2/test_tokenization_qwen2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen2_5_omni — tests/models/qwen2_5_omni/test_modeling_qwen2_5_omni.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen2_5_omni/test_modeling_qwen2_5_omni.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_qwen2_5_omni — tests/models/qwen2_5_omni/test_processing_qwen2_5_omni.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen2_5_omni/test_processing_qwen2_5_omni.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen2_5_vl — tests/models/qwen2_5_vl/test_modeling_qwen2_5_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen2_5_vl/test_modeling_qwen2_5_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_qwen2_5_vl — tests/models/qwen2_5_vl/test_processing_qwen2_5_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen2_5_vl/test_processing_qwen2_5_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen2_audio — tests/models/qwen2_audio/test_modeling_qwen2_audio.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen2_audio/test_modeling_qwen2_audio.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_qwen2_audio — tests/models/qwen2_audio/test_processing_qwen2_audio.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen2_audio/test_processing_qwen2_audio.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen2_moe — tests/models/qwen2_moe/test_modeling_qwen2_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen2_moe/test_modeling_qwen2_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_qwen2_vl — tests/models/qwen2_vl/test_image_processing_qwen2_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen2_vl/test_image_processing_qwen2_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen2_vl — tests/models/qwen2_vl/test_modeling_qwen2_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen2_vl/test_modeling_qwen2_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_qwen2_vl — tests/models/qwen2_vl/test_processing_qwen2_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen2_vl/test_processing_qwen2_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_qwen2_vl — tests/models/qwen2_vl/test_video_processing_qwen2_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen2_vl/test_video_processing_qwen2_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen3 — tests/models/qwen3/test_modeling_qwen3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen3/test_modeling_qwen3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen3_5 — tests/models/qwen3_5/test_modeling_qwen3_5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen3_5/test_modeling_qwen3_5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen3_5_moe — tests/models/qwen3_5_moe/test_modeling_qwen3_5_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen3_5_moe/test_modeling_qwen3_5_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen3_moe — tests/models/qwen3_moe/test_modeling_qwen3_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen3_moe/test_modeling_qwen3_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen3_next — tests/models/qwen3_next/test_modeling_qwen3_next.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen3_next/test_modeling_qwen3_next.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen3_omni_moe — tests/models/qwen3_omni_moe/test_modeling_qwen3_omni_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen3_omni_moe/test_modeling_qwen3_omni_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_qwen3_omni_moe — tests/models/qwen3_omni_moe/test_processing_qwen3_omni_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen3_omni_moe/test_processing_qwen3_omni_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen3_vl — tests/models/qwen3_vl/test_modeling_qwen3_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen3_vl/test_modeling_qwen3_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_qwen3_vl — tests/models/qwen3_vl/test_processing_qwen3_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen3_vl/test_processing_qwen3_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_qwen3_vl — tests/models/qwen3_vl/test_video_processing_qwen3_vl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen3_vl/test_video_processing_qwen3_vl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_qwen3_vl_moe — tests/models/qwen3_vl_moe/test_modeling_qwen3_vl_moe.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/qwen3_vl_moe/test_modeling_qwen3_vl_moe.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_rag — tests/models/rag/test_modeling_rag.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/rag/test_modeling_rag.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_retrieval_rag — tests/models/rag/test_retrieval_rag.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/rag/test_retrieval_rag.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_rag — tests/models/rag/test_tokenization_rag.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/rag/test_tokenization_rag.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_recurrent_gemma — tests/models/recurrent_gemma/test_modeling_recurrent_gemma.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/recurrent_gemma/test_modeling_recurrent_gemma.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_reformer — tests/models/reformer/test_modeling_reformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/reformer/test_modeling_reformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_reformer — tests/models/reformer/test_tokenization_reformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/reformer/test_tokenization_reformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_regnet — tests/models/regnet/test_modeling_regnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/regnet/test_modeling_regnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_rembert — tests/models/rembert/test_modeling_rembert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/rembert/test_modeling_rembert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_rembert — tests/models/rembert/test_tokenization_rembert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/rembert/test_tokenization_rembert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_resnet — tests/models/resnet/test_modeling_resnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/resnet/test_modeling_resnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_rf_detr — tests/models/rf_detr/test_modeling_rf_detr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/rf_detr/test_modeling_rf_detr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_roberta — tests/models/roberta/test_modeling_roberta.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/roberta/test_modeling_roberta.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_roberta — tests/models/roberta/test_tokenization_roberta.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/roberta/test_tokenization_roberta.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_roberta_prelayernorm — tests/models/roberta_prelayernorm/test_modeling_roberta_prelayernorm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/roberta_prelayernorm/test_modeling_roberta_prelayernorm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_roc_bert — tests/models/roc_bert/test_modeling_roc_bert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/roc_bert/test_modeling_roc_bert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_roc_bert — tests/models/roc_bert/test_tokenization_roc_bert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/roc_bert/test_tokenization_roc_bert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_roformer — tests/models/roformer/test_modeling_roformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/roformer/test_modeling_roformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_roformer — tests/models/roformer/test_tokenization_roformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/roformer/test_tokenization_roformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_rt_detr — tests/models/rt_detr/test_image_processing_rt_detr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/rt_detr/test_image_processing_rt_detr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_rt_detr — tests/models/rt_detr/test_modeling_rt_detr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/rt_detr/test_modeling_rt_detr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_rt_detr_resnet — tests/models/rt_detr/test_modeling_rt_detr_resnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/rt_detr/test_modeling_rt_detr_resnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_rt_detr_v2 — tests/models/rt_detr_v2/test_modeling_rt_detr_v2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/rt_detr_v2/test_modeling_rt_detr_v2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_rwkv — tests/models/rwkv/test_modeling_rwkv.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/rwkv/test_modeling_rwkv.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_sam — tests/models/sam/test_image_processing_sam.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam/test_image_processing_sam.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_sam — tests/models/sam/test_modeling_sam.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam/test_modeling_sam.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_sam — tests/models/sam/test_processing_sam.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam/test_processing_sam.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_sam2 — tests/models/sam2/test_image_processing_sam2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam2/test_image_processing_sam2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_sam2 — tests/models/sam2/test_modeling_sam2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam2/test_modeling_sam2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processor_sam2 — tests/models/sam2/test_processor_sam2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam2/test_processor_sam2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_sam2_video — tests/models/sam2_video/test_modeling_sam2_video.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam2_video/test_modeling_sam2_video.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processor_sam2_video — tests/models/sam2_video/test_processor_sam2_video.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam2_video/test_processor_sam2_video.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_sam3 — tests/models/sam3/test_image_processing_sam3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam3/test_image_processing_sam3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_sam3 — tests/models/sam3/test_modeling_sam3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam3/test_modeling_sam3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_sam3 — tests/models/sam3/test_processing_sam3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam3/test_processing_sam3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_sam3_lite_text — tests/models/sam3_lite_text/test_modeling_sam3_lite_text.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam3_lite_text/test_modeling_sam3_lite_text.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_sam3_tracker — tests/models/sam3_tracker/test_modeling_sam3_tracker.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam3_tracker/test_modeling_sam3_tracker.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_sam3_tracker_video — tests/models/sam3_tracker_video/test_modeling_sam3_tracker_video.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam3_tracker_video/test_modeling_sam3_tracker_video.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_sam3_video — tests/models/sam3_video/test_modeling_sam3_video.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam3_video/test_modeling_sam3_video.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_sam_hq — tests/models/sam_hq/test_modeling_sam_hq.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam_hq/test_modeling_sam_hq.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_sam_hq — tests/models/sam_hq/test_processing_sam_hq.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sam_hq/test_processing_sam_hq.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_seamless_m4t — tests/models/seamless_m4t/test_feature_extraction_seamless_m4t.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/seamless_m4t/test_feature_extraction_seamless_m4t.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_seamless_m4t — tests/models/seamless_m4t/test_modeling_seamless_m4t.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/seamless_m4t/test_modeling_seamless_m4t.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_seamless_m4t — tests/models/seamless_m4t/test_processing_seamless_m4t.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/seamless_m4t/test_processing_seamless_m4t.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_seamless_m4t — tests/models/seamless_m4t/test_tokenization_seamless_m4t.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/seamless_m4t/test_tokenization_seamless_m4t.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_seamless_m4t_v2 — tests/models/seamless_m4t_v2/test_modeling_seamless_m4t_v2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/seamless_m4t_v2/test_modeling_seamless_m4t_v2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_seed_oss — tests/models/seed_oss/test_modeling_seed_oss.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/seed_oss/test_modeling_seed_oss.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_segformer — tests/models/segformer/test_image_processing_segformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/segformer/test_image_processing_segformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_segformer — tests/models/segformer/test_modeling_segformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/segformer/test_modeling_segformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_seggpt — tests/models/seggpt/test_image_processing_seggpt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/seggpt/test_image_processing_seggpt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_seggpt — tests/models/seggpt/test_modeling_seggpt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/seggpt/test_modeling_seggpt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_sew — tests/models/sew/test_modeling_sew.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sew/test_modeling_sew.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_sew_d — tests/models/sew_d/test_modeling_sew_d.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/sew_d/test_modeling_sew_d.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_shieldgemma2 — tests/models/shieldgemma2/test_modeling_shieldgemma2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/shieldgemma2/test_modeling_shieldgemma2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_shieldgemma2 — tests/models/shieldgemma2/test_processing_shieldgemma2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/shieldgemma2/test_processing_shieldgemma2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_siglip — tests/models/siglip/test_image_processing_siglip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/siglip/test_image_processing_siglip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_siglip — tests/models/siglip/test_modeling_siglip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/siglip/test_modeling_siglip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_siglip — tests/models/siglip/test_tokenization_siglip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/siglip/test_tokenization_siglip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_siglip2 — tests/models/siglip2/test_image_processing_siglip2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/siglip2/test_image_processing_siglip2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_siglip2 — tests/models/siglip2/test_modeling_siglip2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/siglip2/test_modeling_siglip2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_siglip2 — tests/models/siglip2/test_tokenization_siglip2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/siglip2/test_tokenization_siglip2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_slanet — tests/models/slanet/test_modeling_slanet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/slanet/test_modeling_slanet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_slanext — tests/models/slanext/test_image_processing_slanext.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/slanext/test_image_processing_slanext.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_slanext — tests/models/slanext/test_modeling_slanext.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/slanext/test_modeling_slanext.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_smollm3 — tests/models/smollm3/test_modeling_smollm3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/smollm3/test_modeling_smollm3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_smolvlm — tests/models/smolvlm/test_image_processing_smolvlm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/smolvlm/test_image_processing_smolvlm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_smolvlm — tests/models/smolvlm/test_modeling_smolvlm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/smolvlm/test_modeling_smolvlm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_smolvlm — tests/models/smolvlm/test_processing_smolvlm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/smolvlm/test_processing_smolvlm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_smolvlm — tests/models/smolvlm/test_video_processing_smolvlm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/smolvlm/test_video_processing_smolvlm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_solar_open — tests/models/solar_open/test_modeling_solar_open.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/solar_open/test_modeling_solar_open.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_speech_encoder_decoder — tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_speech_to_text — tests/models/speech_to_text/test_feature_extraction_speech_to_text.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/speech_to_text/test_feature_extraction_speech_to_text.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_speech_to_text — tests/models/speech_to_text/test_modeling_speech_to_text.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/speech_to_text/test_modeling_speech_to_text.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_speech_to_text — tests/models/speech_to_text/test_processing_speech_to_text.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/speech_to_text/test_processing_speech_to_text.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_speech_to_text — tests/models/speech_to_text/test_tokenization_speech_to_text.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/speech_to_text/test_tokenization_speech_to_text.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_speecht5 — tests/models/speecht5/test_feature_extraction_speecht5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/speecht5/test_feature_extraction_speecht5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_speecht5 — tests/models/speecht5/test_modeling_speecht5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/speecht5/test_modeling_speecht5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_speecht5 — tests/models/speecht5/test_processing_speecht5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/speecht5/test_processing_speecht5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_speecht5 — tests/models/speecht5/test_tokenization_speecht5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/speecht5/test_tokenization_speecht5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_splinter — tests/models/splinter/test_modeling_splinter.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/splinter/test_modeling_splinter.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_splinter — tests/models/splinter/test_tokenization_splinter.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/splinter/test_tokenization_splinter.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_squeezebert — tests/models/squeezebert/test_modeling_squeezebert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/squeezebert/test_modeling_squeezebert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_stablelm — tests/models/stablelm/test_modeling_stablelm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/stablelm/test_modeling_stablelm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_starcoder2 — tests/models/starcoder2/test_modeling_starcoder2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/starcoder2/test_modeling_starcoder2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_superglue — tests/models/superglue/test_image_processing_superglue.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/superglue/test_image_processing_superglue.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_superglue — tests/models/superglue/test_modeling_superglue.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/superglue/test_modeling_superglue.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_superpoint — tests/models/superpoint/test_image_processing_superpoint.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/superpoint/test_image_processing_superpoint.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_superpoint — tests/models/superpoint/test_modeling_superpoint.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/superpoint/test_modeling_superpoint.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_swiftformer — tests/models/swiftformer/test_modeling_swiftformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/swiftformer/test_modeling_swiftformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_swin — tests/models/swin/test_modeling_swin.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/swin/test_modeling_swin.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_swin2sr — tests/models/swin2sr/test_image_processing_swin2sr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/swin2sr/test_image_processing_swin2sr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_swin2sr — tests/models/swin2sr/test_modeling_swin2sr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/swin2sr/test_modeling_swin2sr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_swinv2 — tests/models/swinv2/test_modeling_swinv2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/swinv2/test_modeling_swinv2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_switch_transformers — tests/models/switch_transformers/test_modeling_switch_transformers.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/switch_transformers/test_modeling_switch_transformers.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_t5 — tests/models/t5/test_modeling_t5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/t5/test_modeling_t5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_t5 — tests/models/t5/test_tokenization_t5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/t5/test_tokenization_t5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_t5gemma — tests/models/t5gemma/test_modeling_t5gemma.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/t5gemma/test_modeling_t5gemma.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_t5gemma2 — tests/models/t5gemma2/test_modeling_t5gemma2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/t5gemma2/test_modeling_t5gemma2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_table_transformer — tests/models/table_transformer/test_modeling_table_transformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/table_transformer/test_modeling_table_transformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_tapas — tests/models/tapas/test_modeling_tapas.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/tapas/test_modeling_tapas.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_tapas — tests/models/tapas/test_tokenization_tapas.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/tapas/test_tokenization_tapas.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_textnet — tests/models/textnet/test_image_processing_textnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/textnet/test_image_processing_textnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_textnet — tests/models/textnet/test_modeling_textnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/textnet/test_modeling_textnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_time_series_transformer — tests/models/time_series_transformer/test_modeling_time_series_transformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/time_series_transformer/test_modeling_time_series_transformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_timesfm — tests/models/timesfm/test_modeling_timesfm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/timesfm/test_modeling_timesfm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_timesfm2_5 — tests/models/timesfm2_5/test_modeling_timesfm2_5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/timesfm2_5/test_modeling_timesfm2_5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_timesformer — tests/models/timesformer/test_modeling_timesformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/timesformer/test_modeling_timesformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_timm_backbone — tests/models/timm_backbone/test_modeling_timm_backbone.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/timm_backbone/test_modeling_timm_backbone.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_timm_wrapper — tests/models/timm_wrapper/test_image_processing_timm_wrapper.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/timm_wrapper/test_image_processing_timm_wrapper.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_timm_wrapper — tests/models/timm_wrapper/test_modeling_timm_wrapper.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/timm_wrapper/test_modeling_timm_wrapper.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_trocr — tests/models/trocr/test_modeling_trocr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/trocr/test_modeling_trocr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_trocr — tests/models/trocr/test_processing_trocr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/trocr/test_processing_trocr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_tvp — tests/models/tvp/test_image_processing_tvp.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/tvp/test_image_processing_tvp.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_tvp — tests/models/tvp/test_modeling_tvp.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/tvp/test_modeling_tvp.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_udop — tests/models/udop/test_modeling_udop.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/udop/test_modeling_udop.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_udop — tests/models/udop/test_processing_udop.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/udop/test_processing_udop.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_udop — tests/models/udop/test_tokenization_udop.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/udop/test_tokenization_udop.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_umt5 — tests/models/umt5/test_modeling_umt5.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/umt5/test_modeling_umt5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_unispeech — tests/models/unispeech/test_modeling_unispeech.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/unispeech/test_modeling_unispeech.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_unispeech_sat — tests/models/unispeech_sat/test_modeling_unispeech_sat.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/unispeech_sat/test_modeling_unispeech_sat.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_univnet — tests/models/univnet/test_feature_extraction_univnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/univnet/test_feature_extraction_univnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_univnet — tests/models/univnet/test_modeling_univnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/univnet/test_modeling_univnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_upernet — tests/models/upernet/test_modeling_upernet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/upernet/test_modeling_upernet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_uvdoc — tests/models/uvdoc/test_image_processing_uvdoc.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/uvdoc/test_image_processing_uvdoc.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_uvdoc — tests/models/uvdoc/test_modeling_uvdoc.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/uvdoc/test_modeling_uvdoc.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vaultgemma — tests/models/vaultgemma/test_modeling_vaultgemma.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vaultgemma/test_modeling_vaultgemma.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_vibevoice_acoustic_tokenizer — tests/models/vibevoice_acoustic_tokenizer/test_feature_extraction_vibevoice_acoustic_tokenizer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vibevoice_acoustic_tokenizer/test_feature_extraction_vibevoice_acoustic_tokenizer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vibevoice_acoustic_tokenizer — tests/models/vibevoice_acoustic_tokenizer/test_modeling_vibevoice_acoustic_tokenizer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vibevoice_acoustic_tokenizer/test_modeling_vibevoice_acoustic_tokenizer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vibevoice_asr — tests/models/vibevoice_asr/test_modeling_vibevoice_asr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vibevoice_asr/test_modeling_vibevoice_asr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_vibevoice_asr — tests/models/vibevoice_asr/test_processing_vibevoice_asr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vibevoice_asr/test_processing_vibevoice_asr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_video_llama_3 — tests/models/video_llama_3/test_image_processing_video_llama_3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/video_llama_3/test_image_processing_video_llama_3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_video_llama_3 — tests/models/video_llama_3/test_modeling_video_llama_3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/video_llama_3/test_modeling_video_llama_3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_video_llama_3 — tests/models/video_llama_3/test_processing_video_llama_3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/video_llama_3/test_processing_video_llama_3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_video_llama_3 — tests/models/video_llama_3/test_video_processing_video_llama_3.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/video_llama_3/test_video_processing_video_llama_3.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_video_llava — tests/models/video_llava/test_modeling_video_llava.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/video_llava/test_modeling_video_llava.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_video_llava — tests/models/video_llava/test_video_processing_video_llava.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/video_llava/test_video_processing_video_llava.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_videomae — tests/models/videomae/test_image_processing_videomae.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/videomae/test_image_processing_videomae.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_videomae — tests/models/videomae/test_modeling_videomae.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/videomae/test_modeling_videomae.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_videomae — tests/models/videomae/test_video_processing_videomae.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/videomae/test_video_processing_videomae.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_videomt — tests/models/videomt/test_modeling_videomt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/videomt/test_modeling_videomt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_videomt — tests/models/videomt/test_video_processing_videomt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/videomt/test_video_processing_videomt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_vilt — tests/models/vilt/test_image_processing_vilt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vilt/test_image_processing_vilt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vilt — tests/models/vilt/test_modeling_vilt.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vilt/test_modeling_vilt.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vipllava — tests/models/vipllava/test_modeling_vipllava.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vipllava/test_modeling_vipllava.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vision_encoder_decoder — tests/models/vision_encoder_decoder/test_modeling_vision_encoder_decoder.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vision_encoder_decoder/test_modeling_vision_encoder_decoder.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vision_text_dual_encoder — tests/models/vision_text_dual_encoder/test_modeling_vision_text_dual_encoder.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vision_text_dual_encoder/test_modeling_vision_text_dual_encoder.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_vision_text_dual_encoder — tests/models/vision_text_dual_encoder/test_processing_vision_text_dual_encoder.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vision_text_dual_encoder/test_processing_vision_text_dual_encoder.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_visual_bert — tests/models/visual_bert/test_modeling_visual_bert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/visual_bert/test_modeling_visual_bert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_vit — tests/models/vit/test_image_processing_vit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vit/test_image_processing_vit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vit — tests/models/vit/test_modeling_vit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vit/test_modeling_vit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vit_mae — tests/models/vit_mae/test_modeling_vit_mae.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vit_mae/test_modeling_vit_mae.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vit_msn — tests/models/vit_msn/test_modeling_vit_msn.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vit_msn/test_modeling_vit_msn.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vitdet — tests/models/vitdet/test_modeling_vitdet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vitdet/test_modeling_vitdet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_vitmatte — tests/models/vitmatte/test_image_processing_vitmatte.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vitmatte/test_image_processing_vitmatte.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vitmatte — tests/models/vitmatte/test_modeling_vitmatte.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vitmatte/test_modeling_vitmatte.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_vitpose — tests/models/vitpose/test_image_processing_vitpose.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vitpose/test_image_processing_vitpose.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vitpose — tests/models/vitpose/test_modeling_vitpose.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vitpose/test_modeling_vitpose.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vitpose_backbone — tests/models/vitpose_backbone/test_modeling_vitpose_backbone.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vitpose_backbone/test_modeling_vitpose_backbone.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vits — tests/models/vits/test_modeling_vits.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vits/test_modeling_vits.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_vits — tests/models/vits/test_tokenization_vits.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vits/test_tokenization_vits.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_vivit — tests/models/vivit/test_image_processing_vivit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vivit/test_image_processing_vivit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vivit — tests/models/vivit/test_modeling_vivit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vivit/test_modeling_vivit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_vjepa2 — tests/models/vjepa2/test_modeling_vjepa2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/vjepa2/test_modeling_vjepa2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_voxtral — tests/models/voxtral/test_modeling_voxtral.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/voxtral/test_modeling_voxtral.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_voxtral_realtime — tests/models/voxtral_realtime/test_modeling_voxtral_realtime.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/voxtral_realtime/test_modeling_voxtral_realtime.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_wav2vec2 — tests/models/wav2vec2/test_feature_extraction_wav2vec2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/wav2vec2/test_feature_extraction_wav2vec2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_wav2vec2 — tests/models/wav2vec2/test_modeling_wav2vec2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/wav2vec2/test_modeling_wav2vec2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_wav2vec2 — tests/models/wav2vec2/test_processing_wav2vec2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/wav2vec2/test_processing_wav2vec2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_wav2vec2 — tests/models/wav2vec2/test_tokenization_wav2vec2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/wav2vec2/test_tokenization_wav2vec2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_wav2vec2_bert — tests/models/wav2vec2_bert/test_modeling_wav2vec2_bert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/wav2vec2_bert/test_modeling_wav2vec2_bert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_wav2vec2_bert — tests/models/wav2vec2_bert/test_processing_wav2vec2_bert.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/wav2vec2_bert/test_processing_wav2vec2_bert.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_wav2vec2_conformer — tests/models/wav2vec2_conformer/test_modeling_wav2vec2_conformer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/wav2vec2_conformer/test_modeling_wav2vec2_conformer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_wav2vec2_phoneme — tests/models/wav2vec2_phoneme/test_tokenization_wav2vec2_phoneme.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/wav2vec2_phoneme/test_tokenization_wav2vec2_phoneme.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_wav2vec2_with_lm — tests/models/wav2vec2_with_lm/test_processing_wav2vec2_with_lm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/wav2vec2_with_lm/test_processing_wav2vec2_with_lm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_wavlm — tests/models/wavlm/test_modeling_wavlm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/wavlm/test_modeling_wavlm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_whisper — tests/models/whisper/test_feature_extraction_whisper.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/whisper/test_feature_extraction_whisper.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_whisper — tests/models/whisper/test_modeling_whisper.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/whisper/test_modeling_whisper.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_whisper — tests/models/whisper/test_processing_whisper.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/whisper/test_processing_whisper.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_whisper — tests/models/whisper/test_tokenization_whisper.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/whisper/test_tokenization_whisper.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_x_clip — tests/models/x_clip/test_modeling_x_clip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/x_clip/test_modeling_x_clip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_xcodec — tests/models/xcodec/test_modeling_xcodec.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/xcodec/test_modeling_xcodec.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_xglm — tests/models/xglm/test_modeling_xglm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/xglm/test_modeling_xglm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_xglm — tests/models/xglm/test_tokenization_xglm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/xglm/test_tokenization_xglm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_xlm — tests/models/xlm/test_modeling_xlm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/xlm/test_modeling_xlm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_xlm — tests/models/xlm/test_tokenization_xlm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/xlm/test_tokenization_xlm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_xlm_roberta — tests/models/xlm_roberta/test_modeling_xlm_roberta.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/xlm_roberta/test_modeling_xlm_roberta.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_xlm_roberta — tests/models/xlm_roberta/test_tokenization_xlm_roberta.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/xlm_roberta/test_tokenization_xlm_roberta.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_xlm_roberta_xl — tests/models/xlm_roberta_xl/test_modeling_xlm_roberta_xl.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/xlm_roberta_xl/test_modeling_xlm_roberta_xl.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_xlnet — tests/models/xlnet/test_modeling_xlnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/xlnet/test_modeling_xlnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_xlnet — tests/models/xlnet/test_tokenization_xlnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/xlnet/test_tokenization_xlnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_xlstm — tests/models/xlstm/test_modeling_xlstm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/xlstm/test_modeling_xlstm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_xmod — tests/models/xmod/test_modeling_xmod.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/xmod/test_modeling_xmod.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_yolos — tests/models/yolos/test_image_processing_yolos.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/yolos/test_image_processing_yolos.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_yolos — tests/models/yolos/test_modeling_yolos.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/yolos/test_modeling_yolos.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_yoso — tests/models/yoso/test_modeling_yoso.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/yoso/test_modeling_yoso.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_youtu — tests/models/youtu/test_modeling_youtu.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/youtu/test_modeling_youtu.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_zamba — tests/models/zamba/test_modeling_zamba.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/zamba/test_modeling_zamba.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_zamba2 — tests/models/zamba2/test_modeling_zamba2.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/zamba2/test_modeling_zamba2.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_zoedepth — tests/models/zoedepth/test_image_processing_zoedepth.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/zoedepth/test_image_processing_zoedepth.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_zoedepth — tests/models/zoedepth/test_modeling_zoedepth.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/models/zoedepth/test_modeling_zoedepth.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_greedy_lr — tests/optimization/test_greedy_lr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/optimization/test_greedy_lr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_optimization — tests/optimization/test_optimization.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/optimization/test_optimization.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_peft_integration — tests/peft_integration/test_peft_integration.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/peft_integration/test_peft_integration.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_any_to_any — tests/pipelines/test_pipelines_any_to_any.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_any_to_any.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_audio_classification — tests/pipelines/test_pipelines_audio_classification.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_audio_classification.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_automatic_speech_recognition — tests/pipelines/test_pipelines_automatic_speech_recognition.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_automatic_speech_recognition.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_common — tests/pipelines/test_pipelines_common.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_common.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_depth_estimation — tests/pipelines/test_pipelines_depth_estimation.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_depth_estimation.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_document_question_answering — tests/pipelines/test_pipelines_document_question_answering.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_document_question_answering.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_feature_extraction — tests/pipelines/test_pipelines_feature_extraction.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_feature_extraction.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_fill_mask — tests/pipelines/test_pipelines_fill_mask.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_fill_mask.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_image_classification — tests/pipelines/test_pipelines_image_classification.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_image_classification.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_image_feature_extraction — tests/pipelines/test_pipelines_image_feature_extraction.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_image_feature_extraction.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_image_segmentation — tests/pipelines/test_pipelines_image_segmentation.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_image_segmentation.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_image_text_to_text — tests/pipelines/test_pipelines_image_text_to_text.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_image_text_to_text.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_keypoint_matching — tests/pipelines/test_pipelines_keypoint_matching.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_keypoint_matching.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_mask_generation — tests/pipelines/test_pipelines_mask_generation.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_mask_generation.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_object_detection — tests/pipelines/test_pipelines_object_detection.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_object_detection.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_question_answering — tests/pipelines/test_pipelines_question_answering.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_question_answering.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_table_question_answering — tests/pipelines/test_pipelines_table_question_answering.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_table_question_answering.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_text_classification — tests/pipelines/test_pipelines_text_classification.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_text_classification.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_text_generation — tests/pipelines/test_pipelines_text_generation.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_text_generation.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_text_to_audio — tests/pipelines/test_pipelines_text_to_audio.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_text_to_audio.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_token_classification — tests/pipelines/test_pipelines_token_classification.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_token_classification.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_video_classification — tests/pipelines/test_pipelines_video_classification.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_video_classification.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_zero_shot — tests/pipelines/test_pipelines_zero_shot.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_zero_shot.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_zero_shot_audio_classification — tests/pipelines/test_pipelines_zero_shot_audio_classification.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_zero_shot_audio_classification.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_zero_shot_image_classification — tests/pipelines/test_pipelines_zero_shot_image_classification.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_zero_shot_image_classification.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipelines_zero_shot_object_detection — tests/pipelines/test_pipelines_zero_shot_object_detection.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_zero_shot_object_detection.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_aqlm — tests/quantization/aqlm_integration/test_aqlm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/aqlm_integration/test_aqlm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_awq — tests/quantization/autoawq/test_awq.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/autoawq/test_awq.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_auto_round — tests/quantization/autoround/test_auto_round.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/autoround/test_auto_round.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_bitnet — tests/quantization/bitnet_integration/test_bitnet.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/bitnet_integration/test_bitnet.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_4bit — tests/quantization/bnb/test_4bit.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/bnb/test_4bit.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_mixed_int8 — tests/quantization/bnb/test_mixed_int8.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/bnb/test_mixed_int8.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_compressed_models — tests/quantization/compressed_tensors_integration/test_compressed_models.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/compressed_tensors_integration/test_compressed_models.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_compressed_tensors — tests/quantization/compressed_tensors_integration/test_compressed_tensors.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/compressed_tensors_integration/test_compressed_tensors.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_eetq — tests/quantization/eetq_integration/test_eetq.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/eetq_integration/test_eetq.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_fbgemm_fp8 — tests/quantization/fbgemm_fp8/test_fbgemm_fp8.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/fbgemm_fp8/test_fbgemm_fp8.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_fp8 — tests/quantization/finegrained_fp8/test_fp8.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/finegrained_fp8/test_fp8.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_fouroversix — tests/quantization/fouroversix_integration/test_fouroversix.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/fouroversix_integration/test_fouroversix.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_fp_quant — tests/quantization/fp_quant_integration/test_fp_quant.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/fp_quant_integration/test_fp_quant.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_ggml — tests/quantization/ggml/test_ggml.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/ggml/test_ggml.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_gptq — tests/quantization/gptq/test_gptq.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/gptq/test_gptq.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_higgs — tests/quantization/higgs/test_higgs.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/higgs/test_higgs.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_hqq — tests/quantization/hqq/test_hqq.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/hqq/test_hqq.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_metal — tests/quantization/metal/test_metal.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/metal/test_metal.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_mxfp4 — tests/quantization/mxfp4/test_mxfp4.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/mxfp4/test_mxfp4.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_quanto — tests/quantization/quanto_integration/test_quanto.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/quanto_integration/test_quanto.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_quark — tests/quantization/quark_integration/test_quark.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/quark_integration/test_quark.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_sinq — tests/quantization/sinq/test_sinq.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/sinq/test_sinq.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_spqr — tests/quantization/spqr_integration/test_spqr.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/spqr_integration/test_spqr.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_torchao — tests/quantization/torchao_integration/test_torchao.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/torchao_integration/test_torchao.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_vptq — tests/quantization/vptq_integration/test_vptq.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/vptq_integration/test_vptq.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_conversion_order — tests/repo_utils/modular/test_conversion_order.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/modular/test_conversion_order.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_check_auto — tests/repo_utils/test_check_auto.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_check_auto.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_check_copies — tests/repo_utils/test_check_copies.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_check_copies.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_check_docstrings — tests/repo_utils/test_check_docstrings.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_check_docstrings.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_check_modular_conversion — tests/repo_utils/test_check_modular_conversion.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_check_modular_conversion.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_check_repo — tests/repo_utils/test_check_repo.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_check_repo.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_checkers — tests/repo_utils/test_checkers.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_checkers.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_get_test_info — tests/repo_utils/test_get_test_info.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_get_test_info.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tests_fetcher — tests/repo_utils/test_tests_fetcher.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_tests_fetcher.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_multi_node_data_parallel — tests/sagemaker/test_multi_node_data_parallel.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/sagemaker/test_multi_node_data_parallel.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_multi_node_model_parallel — tests/sagemaker/test_multi_node_model_parallel.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/sagemaker/test_multi_node_model_parallel.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_single_node_gpu — tests/sagemaker/test_single_node_gpu.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/sagemaker/test_single_node_gpu.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tensor_parallel — tests/tensor_parallel/test_tensor_parallel.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/tensor_parallel/test_tensor_parallel.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_backbone_common — tests/test_backbone_common.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_backbone_common.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_configuration_common — tests/test_configuration_common.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_configuration_common.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_executorch — tests/test_executorch.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_executorch.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_common — tests/test_feature_extraction_common.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_feature_extraction_common.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_common — tests/test_image_processing_common.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_image_processing_common.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_transforms — tests/test_image_transforms.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_image_transforms.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_common — tests/test_modeling_common.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_modeling_common.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_monkey_patching — tests/test_monkey_patching.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_monkey_patching.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_pipeline_mixin — tests/test_pipeline_mixin.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_pipeline_mixin.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_processing_common — tests/test_processing_common.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_processing_common.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_sentencepiece_backend_mixin — tests/test_sentencepiece_backend_mixin.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_sentencepiece_backend_mixin.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_sequence_feature_extraction_common — tests/test_sequence_feature_extraction_common.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_sequence_feature_extraction_common.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tensor_parallel_mixin — tests/test_tensor_parallel_mixin.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_tensor_parallel_mixin.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_common — tests/test_tokenization_common.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_tokenization_common.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_mistral_common — tests/test_tokenization_mistral_common.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_tokenization_mistral_common.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenizers_backend_mixin — tests/test_tokenizers_backend_mixin.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_tokenizers_backend_mixin.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_training_mixin — tests/test_training_mixin.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_training_mixin.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_processing_common — tests/test_video_processing_common.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_video_processing_common.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_fast — tests/tokenization/test_tokenization_fast.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/tokenization/test_tokenization_fast.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_utils — tests/tokenization/test_tokenization_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/tokenization/test_tokenization_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_trainer_distributed — tests/trainer/distributed/test_trainer_distributed.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/distributed/test_trainer_distributed.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_trainer_distributed_ddp — tests/trainer/distributed/test_trainer_distributed_ddp.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/distributed/test_trainer_distributed_ddp.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_trainer_distributed_deepspeed — tests/trainer/distributed/test_trainer_distributed_deepspeed.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/distributed/test_trainer_distributed_deepspeed.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_trainer_distributed_fsdp — tests/trainer/distributed/test_trainer_distributed_fsdp.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/distributed/test_trainer_distributed_fsdp.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_data_collator — tests/trainer/test_data_collator.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_data_collator.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_trainer — tests/trainer/test_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_trainer_accelerator — tests/trainer/test_trainer_accelerator.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_accelerator.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_trainer_callback — tests/trainer/test_trainer_callback.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_callback.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_trainer_checkpointing — tests/trainer/test_trainer_checkpointing.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_checkpointing.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_trainer_data — tests/trainer/test_trainer_data.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_data.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_trainer_evaluation — tests/trainer/test_trainer_evaluation.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_evaluation.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_trainer_hyperparameter — tests/trainer/test_trainer_hyperparameter.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_hyperparameter.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_trainer_optimizers — tests/trainer/test_trainer_optimizers.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_optimizers.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_trainer_seq2seq — tests/trainer/test_trainer_seq2seq.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_seq2seq.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_training_args — tests/trainer/test_training_args.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_training_args.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_activations — tests/utils/test_activations.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_activations.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_add_new_model_like — tests/utils/test_add_new_model_like.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_add_new_model_like.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_attention_visualizer — tests/utils/test_attention_visualizer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_attention_visualizer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_audio_utils — tests/utils/test_audio_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_audio_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_auto_docstring — tests/utils/test_auto_docstring.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_auto_docstring.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_backbone_utils — tests/utils/test_backbone_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_backbone_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_cache_utils — tests/utils/test_cache_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_cache_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_chat_parsing_utils — tests/utils/test_chat_parsing_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_chat_parsing_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_chat_template_utils — tests/utils/test_chat_template_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_chat_template_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_configuration_utils — tests/utils/test_configuration_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_configuration_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_convert_slow_tokenizer — tests/utils/test_convert_slow_tokenizer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_convert_slow_tokenizer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_core_model_loading — tests/utils/test_core_model_loading.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_core_model_loading.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_deprecation — tests/utils/test_deprecation.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_deprecation.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_doc_samples — tests/utils/test_doc_samples.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_doc_samples.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_dynamic_module_utils — tests/utils/test_dynamic_module_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_dynamic_module_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_expectations — tests/utils/test_expectations.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_expectations.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_feature_extraction_utils — tests/utils/test_feature_extraction_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_feature_extraction_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_file_utils — tests/utils/test_file_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_file_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_fusion_mapping — tests/utils/test_fusion_mapping.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_fusion_mapping.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_generic — tests/utils/test_generic.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_generic.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_hf_argparser — tests/utils/test_hf_argparser.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_hf_argparser.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_hub_utils — tests/utils/test_hub_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_hub_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_processing_utils — tests/utils/test_image_processing_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_image_processing_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_image_utils — tests/utils/test_image_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_image_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_import_structure — tests/utils/test_import_structure.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_import_structure.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_import_utils — tests/utils/test_import_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_import_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_logging — tests/utils/test_logging.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_logging.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_masking_utils — tests/utils/test_masking_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_masking_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_model_debugging_utils — tests/utils/test_model_debugging_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_model_debugging_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_model_output — tests/utils/test_model_output.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_model_output.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_rope_utils — tests/utils/test_modeling_rope_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_modeling_rope_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_modeling_utils — tests/utils/test_modeling_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_modeling_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_network_logging — tests/utils/test_network_logging.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_network_logging.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_offline — tests/utils/test_offline.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_offline.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_skip_decorators — tests/utils/test_skip_decorators.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_skip_decorators.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_tokenization_utils — tests/utils/test_tokenization_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_tokenization_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_versions_utils — tests/utils/test_versions_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_versions_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [test_video_utils — tests/utils/test_video_utils.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_video_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
 
-## 官方能力范围
+## 官方示例
 
-22 类、812 个官方来源验收条目。存在交叉，不是支持率分母，也不是所有行为的完整规格。
+52 个带可执行入口的官方 Python 脚本，包含训练、数据准备与集成示例；依赖、本地资源与启动方式以原件为准。配置文件和辅助模块不单列为可运行验收项。
 
-官方注册表（如有）、指南与测试模块是不同的发现维度。待验收表示尚无 Jittor 证据，不代表上游没有该功能。展开分组可查看完整目录和固定来源。
-
-| 能力分组 / 条目数 | CPU | CUDA | ROCm | Ascend |
+| 测试 / 示例及原始路径 | CPU | CUDA | ROCm | Ascend |
 |---|---|---|---|---|
-| auto-model-tasks (47) | 0 项有节点证据 / 47 项 | 0 项有节点证据 / 47 项 | 0 项有节点证据 / 47 项 | 0 项有节点证据 / 47 项 |
-| cli (4) | 0 项有节点证据 / 4 项 | 0 项有节点证据 / 4 项 | 0 项有节点证据 / 4 项 | 0 项有节点证据 / 4 项 |
-| distributed (6) | 0 项有节点证据 / 6 项 | 0 项有节点证据 / 6 项 | 0 项有节点证据 / 6 项 | 0 项有节点证据 / 6 项 |
-| generation (19) | 0 项有节点证据 / 19 项 | 0 项有节点证据 / 19 项 | 0 项有节点证据 / 19 项 | 0 项有节点证据 / 19 项 |
-| infrastructure (18) | 0 项有节点证据 / 18 项 | 0 项有节点证据 / 18 项 | 0 项有节点证据 / 18 项 | 0 项有节点证据 / 18 项 |
-| kernels (1) | 0 项有节点证据 / 1 项 | 0 项有节点证据 / 1 项 | 0 项有节点证据 / 1 项 | 0 项有节点证据 / 1 项 |
-| loading-and-serialization (2) | 0 项有节点证据 / 2 项 | 0 项有节点证据 / 2 项 | 0 项有节点证据 / 2 项 | 0 项有节点证据 / 2 项 |
-| model-families (474) | 0 项有节点证据 / 474 项 | 0 项有节点证据 / 474 项 | 0 项有节点证据 / 474 项 | 0 项有节点证据 / 474 项 |
-| optimization (2) | 0 项有节点证据 / 2 项 | 0 项有节点证据 / 2 项 | 0 项有节点证据 / 2 项 | 0 项有节点证据 / 2 项 |
-| peft_integration (1) | 0 项有节点证据 / 1 项 | 0 项有节点证据 / 1 项 | 0 项有节点证据 / 1 项 | 0 项有节点证据 / 1 项 |
-| pipeline-tasks (47) | 0 项有节点证据 / 47 项 | 0 项有节点证据 / 47 项 | 0 项有节点证据 / 47 项 | 0 项有节点证据 / 47 项 |
-| pipelines (26) | 0 项有节点证据 / 26 项 | 0 项有节点证据 / 26 项 | 0 项有节点证据 / 26 项 | 0 项有节点证据 / 26 项 |
-| preprocessing (8) | 0 项有节点证据 / 8 项 | 0 项有节点证据 / 8 项 | 0 项有节点证据 / 8 项 | 0 项有节点证据 / 8 项 |
-| quantization (25) | 0 项有节点证据 / 25 项 | 0 项有节点证据 / 25 项 | 0 项有节点证据 / 25 项 | 0 项有节点证据 / 25 项 |
-| repo_utils (9) | 0 项有节点证据 / 9 项 | 0 项有节点证据 / 9 项 | 0 项有节点证据 / 9 项 | 0 项有节点证据 / 9 项 |
-| sagemaker (3) | 0 项有节点证据 / 3 项 | 0 项有节点证据 / 3 项 | 0 项有节点证据 / 3 项 | 0 项有节点证据 / 3 项 |
-| tensor_parallel (1) | 0 项有节点证据 / 1 项 | 0 项有节点证据 / 1 项 | 0 项有节点证据 / 1 项 | 0 项有节点证据 / 1 项 |
-| tokenization (2) | 0 项有节点证据 / 2 项 | 0 项有节点证据 / 2 项 | 0 项有节点证据 / 2 项 | 0 项有节点证据 / 2 项 |
-| trainer (15) | 0 项有节点证据 / 15 项 | 0 项有节点证据 / 15 项 | 0 项有节点证据 / 15 项 | 0 项有节点证据 / 15 项 |
-| training (14) | 0 项有节点证据 / 14 项 | 0 项有节点证据 / 14 项 | 0 项有节点证据 / 14 项 | 0 项有节点证据 / 14 项 |
-| usage-and-extension (50) | 0 项有节点证据 / 50 项 | 0 项有节点证据 / 50 项 | 0 项有节点证据 / 50 项 | 0 项有节点证据 / 50 项 |
-| utils (38) | 0 项有节点证据 / 38 项 | 0 项有节点证据 / 38 项 | 0 项有节点证据 / 38 项 | 0 项有节点证据 / 38 项 |
-
-<details>
-<summary>auto-model-tasks (47)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [model_for_audio_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_audio_frame_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_audio_xvector](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_backbone](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_causal_image_modeling](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_causal_lm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_ctc](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_depth_estimation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_document_question_answering](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_image](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_image_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_image_segmentation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_image_text_to_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_image_to_image](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_instance_segmentation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_keypoint_detection](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_keypoint_matching](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_mask_generation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_masked_image_modeling](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_masked_lm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_multimodal_lm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_multiple_choice](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_next_sentence_prediction](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_object_detection](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_pretraining](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_question_answering](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_retrieval](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_semantic_segmentation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_seq_to_seq_causal_lm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_sequence_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_speech_seq_2_seq](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_table_question_answering](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_table_recognition](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_tdt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_text_encoding](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_text_recognition](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_text_to_spectrogram](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_text_to_waveform](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_time_series_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_time_series_prediction](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_time_series_regression](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_token_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_universal_segmentation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_video_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_visual_question_answering](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_zero_shot_image_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_for_zero_shot_object_detection](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>cli (4)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [chat](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/cli/test_chat.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [download](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/cli/test_download.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [serve](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/cli/test_serve.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [system](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/cli/test_system.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>distributed (6)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [accelerate](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/accelerate.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [deepspeed](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/deepspeed.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [deepspeed_alst](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/deepspeed_alst.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [expert_parallelism](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/expert_parallelism.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fsdp](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/fsdp.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [tensor_parallelism](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/tensor_parallelism.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>generation (19)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [candidate_generator](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_candidate_generator.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [chat_content_patterns](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/chat_content_patterns.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [chat_extras](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/chat_extras.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [chat_response_parsing](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/chat_response_parsing.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [chat_templating](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/chat_templating.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [chat_templating_multimodal](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/chat_templating_multimodal.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [chat_templating_writing](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/chat_templating_writing.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [configuration_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_configuration_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [continuous_batching](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_continuous_batching.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [flash_attention_parity](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_flash_attention_parity.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [generation_features](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/generation_features.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [generation_strategies](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/generation_strategies.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [llm_tutorial](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/llm_tutorial.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [llm_tutorial_optimization](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/llm_tutorial_optimization.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [logits_process](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_logits_process.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [paged_attention](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_paged_attention.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [stopping_criteria](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_stopping_criteria.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [streamers](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_streamers.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/generation/test_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>infrastructure (18)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [backbone_common](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_backbone_common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [configuration_common](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_configuration_common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [executorch](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_executorch.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [feature_extraction_common](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_feature_extraction_common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [image_processing_common](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_image_processing_common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [image_transforms](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_image_transforms.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [modeling_common](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_modeling_common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [monkey_patching](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_monkey_patching.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipeline_mixin](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_pipeline_mixin.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [processing_common](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_processing_common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sentencepiece_backend_mixin](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_sentencepiece_backend_mixin.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sequence_feature_extraction_common](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_sequence_feature_extraction_common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [tensor_parallel_mixin](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_tensor_parallel_mixin.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [tokenization_common](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_tokenization_common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [tokenization_mistral_common](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_tokenization_mistral_common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [tokenizers_backend_mixin](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_tokenizers_backend_mixin.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [training_mixin](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_training_mixin.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [video_processing_common](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/test_video_processing_common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>kernels (1)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [kernels](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/kernels/test_kernels.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>loading-and-serialization (2)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [gguf](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/gguf.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_sharing](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/model_sharing.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>model-families (474)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [FunnelModel](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [afmoe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [aimv2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [aimv2_vision_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [albert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [align](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [altclip](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [apertus](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [arcee](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [aria](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [aria_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [audio-spectrogram-transformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [audioflamingo3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [audioflamingo3_encoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [autoformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [aya_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [bamba](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [bark](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [bart](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [beit](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [bert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [bert-generation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [big_bird](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [bigbird_pegasus](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [biogpt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [bit](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [bitnet](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [blenderbot](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [blenderbot-small](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [blip](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [blip-2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [blip_2_qformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [bloom](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [blt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [bridgetower](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [bros](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [camembert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [canine](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [chameleon](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [chinese_clip](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [chinese_clip_vision_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [clap](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [clip](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [clip_text_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [clip_vision_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [clipseg](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [clvp](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [codegen](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [cohere](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [cohere2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [cohere2_moe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [cohere2_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [cohere_asr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [conditional_detr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [convbert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [convnext](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [convnextv2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [cpmant](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [csm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [ctrl](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [cvt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [cwm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [d_fine](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dab-detr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dac](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [data2vec-audio](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [data2vec-text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [data2vec-vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dbrx](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [deberta](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [deberta-v2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [decision_transformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [deepseek_v2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [deepseek_v3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [deepseek_v4](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [deepseek_vl](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [deepseek_vl_hybrid](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [deformable_detr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [deimv2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [deit](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [depth_pro](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [detr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dia](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [diffllama](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dinat](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dinov2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dinov2_with_registers](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dinov3_convnext](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dinov3_vit](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [distilbert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [doge](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [donut-swin](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dots1](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dpr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dpt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [edgetam](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [edgetam_video](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [edgetam_vision_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [efficientloftr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [efficientnet](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [electra](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [emu3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [encodec](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [ernie](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [ernie4_5](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [ernie4_5_moe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [ernie4_5_vl_moe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [esm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [eurobert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [evolla](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [exaone4](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [exaone4_5](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [exaone4_5_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [exaone_moe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [falcon](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [falcon_h1](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [falcon_mamba](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fast_vlm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fastspeech2_conformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fastspeech2_conformer_with_hifigan](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [flaubert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [flava](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [flex_olmo](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [florence2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fnet](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [focalnet](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fsmt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [funnel](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fuyu](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gemma](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gemma2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gemma3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gemma3_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gemma3n](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gemma3n_audio](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gemma3n_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gemma3n_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gemma4](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gemma4_audio](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gemma4_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gemma4_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [git](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm4](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm46v](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm4_moe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm4_moe_lite](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm4v](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm4v_moe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm4v_moe_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm4v_moe_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm4v_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm4v_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm_image](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm_image_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm_image_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm_image_vqmodel](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm_moe_dsa](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm_ocr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm_ocr_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glm_ocr_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glmasr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glmasr_encoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glpn](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [got_ocr2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gpt-sw3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gpt2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gpt_bigcode](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gpt_neo](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gpt_neox](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gpt_neox_japanese](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gpt_oss](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gptj](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [granite](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [granite4_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [granite_speech](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [granitemoe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [granitemoehybrid](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [granitemoeshared](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [grounding-dino](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [groupvit](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [helium](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [hgnet_v2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [hiera](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [higgs_audio_v2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [higgs_audio_v2_tokenizer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [hrm_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [hubert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [hunyuan_v1_dense](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [hunyuan_v1_moe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [hy_v3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [hyperclovax](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [ibert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [idefics](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [idefics2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [idefics3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [idefics3_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [ijepa](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [imagegpt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [informer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [instructblip](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [instructblipvideo](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [internvl](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [internvl_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [jais2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [jamba](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [janus](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [jetmoe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [jina_embeddings_v3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [kosmos-2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [kosmos-2.5](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [kyutai_speech_to_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [laguna](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [lasr_ctc](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [lasr_encoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [layoutlm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [layoutlmv2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [layoutlmv3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [led](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [levit](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [lfm2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [lfm2_moe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [lfm2_vl](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [lightglue](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [lighton_ocr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [lilt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [llama](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [llama4](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [llama4_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [llava](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [llava_next](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [llava_next_video](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [llava_onevision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [longcat_flash](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [longformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [longt5](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [luke](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [lw_detr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [lxmert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [m2m_100](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mamba](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mamba2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [marian](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [markuplm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mask2former](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [maskformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [maskformer-swin](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mbart](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [megatron-bert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [metaclip_2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mgp-str](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mimi](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [minicpmv4_6](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [minimax](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [minimax_m2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [ministral](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [ministral3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mistral](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mistral3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mistral4](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mixtral](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mlcd](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mlcd_vision_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mllama](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mm-grounding-dino](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mobilebert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mobilenet_v1](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mobilenet_v2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mobilevit](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mobilevitv2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [modernbert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [modernbert-decoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [modernvbert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [moonshine](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [moonshine_streaming](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [moshi](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mpnet](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mpt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mra](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mt5](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [musicflamingo](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [musicgen](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [musicgen_melody](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mvp](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [nanochat](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [nemotron](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [nemotron_h](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [nllb-moe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [nomic_bert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [nystromformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [olmo](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [olmo2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [olmo3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [olmo_hybrid](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [olmoe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [omdet-turbo](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [oneformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [openai-gpt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [openai_privacy_filter](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [opt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [ovis2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [owlv2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [owlvit](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [paligemma](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [parakeet_ctc](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [parakeet_encoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [parakeet_tdt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [patchtsmixer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [patchtst](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pe_audio](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pe_audio_encoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pe_audio_video](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pe_audio_video_encoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pe_video](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pe_video_encoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pegasus](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pegasus_x](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [perceiver](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [perception_lm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [persimmon](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [phi](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [phi3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [phi4_multimodal](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [phimoe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pi0](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pixio](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pixtral](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [plbart](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [poolformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pp_doclayout_v3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pp_ocrv5_mobile_rec](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pp_ocrv5_server_rec](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [prophetnet](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pvt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pvt_v2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qianfan_ocr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qianfan_ocr_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen2_5_vl](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen2_5_vl_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen2_audio_encoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen2_moe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen2_vl](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen2_vl_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen3_5](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen3_5_moe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen3_5_moe_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen3_5_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen3_moe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen3_next](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen3_vl](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen3_vl_moe](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen3_vl_moe_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [qwen3_vl_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [recurrent_gemma](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [reformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [regnet](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [rembert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [resnet](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [rf_detr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [roberta](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [roberta-prelayernorm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [roc_bert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [roformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [rt_detr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [rt_detr_v2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [rwkv](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam2_hiera_det_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam2_video](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam2_vision_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam3_lite_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam3_lite_text_text_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam3_tracker](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam3_tracker_video](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam3_video](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam3_vision_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam3_vit_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam_hq](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam_hq_vision_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sam_vision_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [seamless_m4t](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [seamless_m4t_v2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [seed_oss](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [segformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [seggpt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sew](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sew-d](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [siglip](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [siglip2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [siglip2_vision_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [siglip_vision_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [smollm3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [smolvlm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [smolvlm_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [solar_open](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [speech_to_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [speecht5](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [splinter](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [squeezebert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [stablelm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [starcoder2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swiftformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swin](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swin2sr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swinv2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [switch_transformers](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [t5](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [t5gemma](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [t5gemma2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [t5gemma2_encoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [table-transformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [tapas](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [textnet](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [time_series_transformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [timesfm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [timesfm2_5](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [timesformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [timm_backbone](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [timm_wrapper](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [tvp](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [udop](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [umt5](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [unispeech](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [unispeech-sat](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [univnet](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [uvdoc](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vaultgemma](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vibevoice_acoustic_tokenizer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vibevoice_acoustic_tokenizer_decoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vibevoice_acoustic_tokenizer_encoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vibevoice_asr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [video_llama_3](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [video_llama_3_vision](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [video_llava](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [videomae](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vilt](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vipllava](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vision-text-dual-encoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [visual_bert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vit](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vit_mae](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vit_msn](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vitdet](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vits](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vivit](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vjepa2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [voxtral](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [voxtral_encoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [voxtral_realtime](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [voxtral_realtime_encoder](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [voxtral_realtime_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [wav2vec2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [wav2vec2-bert](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [wav2vec2-conformer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [wavlm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [whisper](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [xclip](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [xcodec](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [xglm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [xlm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [xlm-roberta](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [xlm-roberta-xl](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [xlnet](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [xlstm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [xmod](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [yolos](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [yoso](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [youtu](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [zamba](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [zamba2](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/auto/modeling_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>optimization (2)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [greedy_lr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/optimization/test_greedy_lr.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [optimization](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/optimization/test_optimization.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>peft_integration (1)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [peft_integration](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/peft_integration/test_peft_integration.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>pipeline-tasks (47)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [HuggingFaceTB/SmolLM3-3B](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [Intel/dpt-large](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [MCG-NJU/videomae-base-finetuned-kinetics](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [Qwen/Qwen3-VL-2B-Instruct](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [any-to-any](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [audio-classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [automatic-speech-recognition](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dbmdz/bert-large-cased-finetuned-conll03-english](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [depth-estimation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [distilbert/distilbert-base-cased](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [distilbert/distilbert-base-uncased-finetuned-sst-2-english](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [distilbert/distilroberta-base](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [document-question-answering](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [facebook/bart-large-mnli](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [facebook/detr-resnet-50](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [facebook/detr-resnet-50-panoptic](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [facebook/sam-vit-huge](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [facebook/wav2vec2-base-960h](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [feature-extraction](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fill-mask](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [google/gemma-3n-E4B-it](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [google/owlvit-base-patch32](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [google/tapas-base-finetuned-wtq](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [google/vit-base-patch16-224](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [image-classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [image-feature-extraction](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [image-segmentation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [image-text-to-text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [impira/layoutlm-document-qa](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [keypoint-matching](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [laion/clap-htsat-fused](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [magic-leap-community/superglue_outdoor](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mask-generation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [object-detection](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [openai/clip-vit-base-patch32](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [suno/bark-small](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [superb/wav2vec2-base-superb-ks](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [table-question-answering](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [text-classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [text-generation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [text-to-audio](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [token-classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [video-classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [zero-shot-audio-classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [zero-shot-classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [zero-shot-image-classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [zero-shot-object-detection](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/pipelines/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>pipelines (26)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [pipelines_any_to_any](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_any_to_any.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_audio_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_audio_classification.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_automatic_speech_recognition](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_automatic_speech_recognition.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_common](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_depth_estimation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_depth_estimation.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_document_question_answering](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_document_question_answering.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_feature_extraction](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_feature_extraction.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_fill_mask](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_fill_mask.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_image_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_image_classification.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_image_feature_extraction](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_image_feature_extraction.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_image_segmentation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_image_segmentation.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_image_text_to_text](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_image_text_to_text.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_keypoint_matching](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_keypoint_matching.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_mask_generation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_mask_generation.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_object_detection](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_object_detection.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_question_answering](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_question_answering.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_table_question_answering](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_table_question_answering.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_text_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_text_classification.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_text_generation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_text_generation.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_text_to_audio](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_text_to_audio.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_token_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_token_classification.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_video_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_video_classification.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_zero_shot](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_zero_shot.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_zero_shot_audio_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_zero_shot_audio_classification.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_zero_shot_image_classification](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_zero_shot_image_classification.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipelines_zero_shot_object_detection](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/pipelines/test_pipelines_zero_shot_object_detection.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>preprocessing (8)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [add_audio_processing_components](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/add_audio_processing_components.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [add_vision_processing_components](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/add_vision_processing_components.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [custom_tokenizers](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/custom_tokenizers.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fast_tokenizers](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/fast_tokenizers.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [image_processors](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/image_processors.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [processors](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/processors.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [tokenizer_summary](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/tokenizer_summary.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [video_processors](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/video_processors.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>quantization (25)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [4bit](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/bnb/test_4bit.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [aqlm](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/aqlm_integration/test_aqlm.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [auto_round](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/autoround/test_auto_round.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [awq](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/autoawq/test_awq.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [bitnet](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/bitnet_integration/test_bitnet.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [compressed_models](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/compressed_tensors_integration/test_compressed_models.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [compressed_tensors](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/compressed_tensors_integration/test_compressed_tensors.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [eetq](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/eetq_integration/test_eetq.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fbgemm_fp8](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/fbgemm_fp8/test_fbgemm_fp8.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fouroversix](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/fouroversix_integration/test_fouroversix.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fp8](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/finegrained_fp8/test_fp8.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fp_quant](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/fp_quant_integration/test_fp_quant.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [ggml](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/ggml/test_ggml.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [gptq](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/gptq/test_gptq.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [higgs](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/higgs/test_higgs.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [hqq](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/hqq/test_hqq.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [metal](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/metal/test_metal.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mixed_int8](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/bnb/test_mixed_int8.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mxfp4](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/mxfp4/test_mxfp4.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [quanto](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/quanto_integration/test_quanto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [quark](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/quark_integration/test_quark.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [sinq](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/sinq/test_sinq.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [spqr](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/spqr_integration/test_spqr.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [torchao](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/torchao_integration/test_torchao.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [vptq](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/quantization/vptq_integration/test_vptq.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>repo_utils (9)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [check_auto](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_check_auto.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [check_copies](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_check_copies.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [check_docstrings](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_check_docstrings.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [check_modular_conversion](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_check_modular_conversion.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [check_repo](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_check_repo.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [checkers](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_checkers.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [conversion_order](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/modular/test_conversion_order.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [get_test_info](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_get_test_info.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [tests_fetcher](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/repo_utils/test_tests_fetcher.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>sagemaker (3)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [multi_node_data_parallel](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/sagemaker/test_multi_node_data_parallel.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [multi_node_model_parallel](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/sagemaker/test_multi_node_model_parallel.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [single_node_gpu](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/sagemaker/test_single_node_gpu.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>tensor_parallel (1)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [tensor_parallel](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/tensor_parallel/test_tensor_parallel.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>tokenization (2)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [tokenization_fast](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/tokenization/test_tokenization_fast.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [tokenization_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/tokenization/test_tokenization_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>trainer (15)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [data_collator](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_data_collator.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_accelerator](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_accelerator.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_callback](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_callback.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_checkpointing](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_checkpointing.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_data](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_data.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_distributed](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/distributed/test_trainer_distributed.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_distributed_ddp](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/distributed/test_trainer_distributed_ddp.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_distributed_deepspeed](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/distributed/test_trainer_distributed_deepspeed.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_distributed_fsdp](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/distributed/test_trainer_distributed_fsdp.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_evaluation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_evaluation.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_hyperparameter](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_hyperparameter.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_optimizers](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_optimizers.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_seq2seq](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_trainer_seq2seq.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [training_args](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/trainer/test_training_args.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>training (14)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [hpo_train](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/hpo_train.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [mixed_precision_training](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/mixed_precision_training.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [optimization_overview](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/optimization_overview.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [optimizers](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/optimizers.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [peft](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/peft.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [perf_train_cpu](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/perf_train_cpu.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [perf_train_gaudi](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/perf_train_gaudi.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [perf_train_gpu_many](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/perf_train_gpu_many.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [perf_train_special](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/perf_train_special.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/trainer.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_callbacks](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/trainer_callbacks.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_customize](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/trainer_customize.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [trainer_recipes](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/trainer_recipes.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [training](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/training.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>usage-and-extension (50)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [accelerator_selection](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/accelerator_selection.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [add_new_model](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/add_new_model.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [add_new_pipeline](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/add_new_pipeline.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [assisted_decoding](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/assisted_decoding.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [attention_interface](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/attention_interface.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [auto_docstring](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/auto_docstring.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [backbones](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/backbones.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [cache_explanation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/cache_explanation.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [community](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/community.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [continuous_batching](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/continuous_batching.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [continuous_batching_architecture](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/continuous_batching_architecture.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [conversations](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/conversations.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [custom_models](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/custom_models.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [data_collators](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/data_collators.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [debugging](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/debugging.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [experts_interface](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/experts_interface.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [feature_extractors](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/feature_extractors.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fusion_mapping](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/fusion_mapping.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [glossary](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/glossary.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [grad_accumulation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/grad_accumulation.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [grad_checkpointing](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/grad_checkpointing.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [how_to_hack_models](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/how_to_hack_models.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [index](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/index.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [installation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/installation.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [kernels](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/kernels.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [kv_cache](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/kv_cache.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_memory_anatomy](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/model_memory_anatomy.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_output_tracing](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/model_output_tracing.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [modeling_rules](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/modeling_rules.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [models](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/models.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [models_timeline](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/models_timeline.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [modular_transformers](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/modular_transformers.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [monkey_patching](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/monkey_patching.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [paged_attention](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/paged_attention.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [perf_hardware](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/perf_hardware.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [perf_infer_gpu_multi](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/perf_infer_gpu_multi.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [perf_torch_compile](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/perf_torch_compile.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [perplexity](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/perplexity.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [philosophy](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/philosophy.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipeline_gradio](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/pipeline_gradio.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipeline_tutorial](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/pipeline_tutorial.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pipeline_webserver](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/pipeline_webserver.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [pr_checks](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/pr_checks.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [quicktour](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/quicktour.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [run_scripts](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/run_scripts.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [serialization](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/serialization.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [testing](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/testing.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [torch_compile](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/torch_compile.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [troubleshooting](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/troubleshooting.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [weightconverter](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/weightconverter.md) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-
-<details>
-<summary>utils (38)</summary>
-
-| 能力 / 固定官方依据 | CPU | CUDA | ROCm | Ascend |
-|---|---|---|---|---|
-| [activations](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_activations.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [add_new_model_like](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_add_new_model_like.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [attention_visualizer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_attention_visualizer.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [audio_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_audio_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [auto_docstring](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_auto_docstring.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [backbone_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_backbone_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [cache_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_cache_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [chat_parsing_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_chat_parsing_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [chat_template_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_chat_template_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [configuration_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_configuration_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [convert_slow_tokenizer](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_convert_slow_tokenizer.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [core_model_loading](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_core_model_loading.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [deprecation](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_deprecation.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [doc_samples](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_doc_samples.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [dynamic_module_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_dynamic_module_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [expectations](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_expectations.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [feature_extraction_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_feature_extraction_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [file_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_file_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [fusion_mapping](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_fusion_mapping.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [generic](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_generic.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [hf_argparser](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_hf_argparser.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [hub_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_hub_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [image_processing_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_image_processing_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [image_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_image_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [import_structure](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_import_structure.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [import_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_import_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [logging](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_logging.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [masking_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_masking_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_debugging_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_model_debugging_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [model_output](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_model_output.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [modeling_rope_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_modeling_rope_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [modeling_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_modeling_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [network_logging](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_network_logging.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [offline](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_offline.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [skip_decorators](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_skip_decorators.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [tokenization_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_tokenization_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [versions_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_versions_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [video_utils](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/tests/utils/test_video_utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-
-</details>
-
-## 发现目录与维护
-
-固定上游自动发现：documentation=1261, static_registry=1589, test_module=954
-
-[目录](../upstream/catalog.json) 包含可能重叠的源码声明、文档与测试模块，不是已执行 pytest 节点或支持率。
-
-目前有 CPU/CUDA 执行工具；ROCm/Ascend 执行器尚未实现，保持未验证。工具可用不等于设备验收。
-
-在 [support](../support/README.md) 维护范围与证据，再生成本页。性能声明需要单独验收。
+| [3D_parallel — examples/3D_parallel.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/3D_parallel.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [3d_parallel_checks — examples/pytorch/3d_parallel_checks.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/3d_parallel_checks.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_audio_classification — examples/pytorch/audio-classification/run_audio_classification.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/audio-classification/run_audio_classification.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [continuous_batching — examples/pytorch/continuous_batching.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [continuous_batching_simple — examples/pytorch/continuous_batching_simple.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching_simple.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_clip — examples/pytorch/contrastive-image-text/run_clip.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/contrastive-image-text/run_clip.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_image_classification — examples/pytorch/image-classification/run_image_classification.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-classification/run_image_classification.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_image_classification_no_trainer — examples/pytorch/image-classification/run_image_classification_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-classification/run_image_classification_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_mae — examples/pytorch/image-pretraining/run_mae.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-pretraining/run_mae.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_mim — examples/pytorch/image-pretraining/run_mim.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-pretraining/run_mim.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_mim_no_trainer — examples/pytorch/image-pretraining/run_mim_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-pretraining/run_mim_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_instance_segmentation — examples/pytorch/instance-segmentation/run_instance_segmentation.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/instance-segmentation/run_instance_segmentation.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_instance_segmentation_no_trainer — examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_clm — examples/pytorch/language-modeling/run_clm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_clm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_clm_no_trainer — examples/pytorch/language-modeling/run_clm_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_clm_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_fim — examples/pytorch/language-modeling/run_fim.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_fim.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_fim_no_trainer — examples/pytorch/language-modeling/run_fim_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_fim_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_mlm — examples/pytorch/language-modeling/run_mlm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_mlm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_mlm_no_trainer — examples/pytorch/language-modeling/run_mlm_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_mlm_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_plm — examples/pytorch/language-modeling/run_plm.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_plm.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_swag — examples/pytorch/multiple-choice/run_swag.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/multiple-choice/run_swag.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_swag_no_trainer — examples/pytorch/multiple-choice/run_swag_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/multiple-choice/run_swag_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_object_detection — examples/pytorch/object-detection/run_object_detection.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/object-detection/run_object_detection.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_object_detection_no_trainer — examples/pytorch/object-detection/run_object_detection_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/object-detection/run_object_detection_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_qa — examples/pytorch/question-answering/run_qa.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering/run_qa.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_qa_beam_search — examples/pytorch/question-answering/run_qa_beam_search.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering/run_qa_beam_search.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_qa_beam_search_no_trainer — examples/pytorch/question-answering/run_qa_beam_search_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering/run_qa_beam_search_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_qa_no_trainer — examples/pytorch/question-answering/run_qa_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering/run_qa_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_seq2seq_qa — examples/pytorch/question-answering/run_seq2seq_qa.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering/run_seq2seq_qa.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_semantic_segmentation — examples/pytorch/semantic-segmentation/run_semantic_segmentation.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/semantic-segmentation/run_semantic_segmentation.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_semantic_segmentation_no_trainer — examples/pytorch/semantic-segmentation/run_semantic_segmentation_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/semantic-segmentation/run_semantic_segmentation_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_wav2vec2_pretraining_no_trainer — examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_speech_recognition_ctc — examples/pytorch/speech-recognition/run_speech_recognition_ctc.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-recognition/run_speech_recognition_ctc.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_speech_recognition_ctc_adapter — examples/pytorch/speech-recognition/run_speech_recognition_ctc_adapter.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-recognition/run_speech_recognition_ctc_adapter.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_speech_recognition_seq2seq — examples/pytorch/speech-recognition/run_speech_recognition_seq2seq.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-recognition/run_speech_recognition_seq2seq.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_summarization — examples/pytorch/summarization/run_summarization.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/summarization/run_summarization.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_summarization_no_trainer — examples/pytorch/summarization/run_summarization_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/summarization/run_summarization_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_classification — examples/pytorch/text-classification/run_classification.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification/run_classification.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_glue — examples/pytorch/text-classification/run_glue.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification/run_glue.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_glue_no_trainer — examples/pytorch/text-classification/run_glue_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification/run_glue_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_xnli — examples/pytorch/text-classification/run_xnli.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification/run_xnli.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_generation — examples/pytorch/text-generation/run_generation.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-generation/run_generation.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_ner — examples/pytorch/token-classification/run_ner.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/token-classification/run_ner.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_ner_no_trainer — examples/pytorch/token-classification/run_ner_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/token-classification/run_ner_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [transformers_serve_cb_eval_job — examples/pytorch/transformers_serve_cb_eval_job.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/transformers_serve_cb_eval_job.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_translation — examples/pytorch/translation/run_translation.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/translation/run_translation.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_translation_no_trainer — examples/pytorch/translation/run_translation_no_trainer.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/translation/run_translation_no_trainer.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [xla_spawn — examples/pytorch/xla_spawn.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/xla_spawn.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [custom_quantization_int8_example — examples/quantization/custom_quantization_int8_example.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/quantization/custom_quantization_int8_example.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_on_remote — examples/run_on_remote.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/run_on_remote.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [run_greedy — examples/scheduler/run_greedy.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/scheduler/run_greedy.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [distributed_training — examples/training/distributed_training.py](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/training/distributed_training.py) | 未验证 | 未验证 | 未验证 | 未验证 |

@@ -7570,6 +7570,678 @@
       "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/zh/training.md"
     },
     {
+      "id": "examples/3D_parallel.py",
+      "kind": "example",
+      "source": "examples/3D_parallel.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/3D_parallel.py"
+    },
+    {
+      "id": "examples/modular-transformers/configuration_dummy.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/configuration_dummy.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/configuration_dummy.py"
+    },
+    {
+      "id": "examples/modular-transformers/configuration_duplicated_method.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/configuration_duplicated_method.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/configuration_duplicated_method.py"
+    },
+    {
+      "id": "examples/modular-transformers/configuration_my_new_model.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/configuration_my_new_model.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/configuration_my_new_model.py"
+    },
+    {
+      "id": "examples/modular-transformers/configuration_my_new_model2.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/configuration_my_new_model2.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/configuration_my_new_model2.py"
+    },
+    {
+      "id": "examples/modular-transformers/configuration_new_model.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/configuration_new_model.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/configuration_new_model.py"
+    },
+    {
+      "id": "examples/modular-transformers/configuration_super.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/configuration_super.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/configuration_super.py"
+    },
+    {
+      "id": "examples/modular-transformers/image_processing_new_imgproc_model.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/image_processing_new_imgproc_model.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/image_processing_new_imgproc_model.py"
+    },
+    {
+      "id": "examples/modular-transformers/modeling_add_function.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modeling_add_function.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modeling_add_function.py"
+    },
+    {
+      "id": "examples/modular-transformers/modeling_dummy_bert.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modeling_dummy_bert.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modeling_dummy_bert.py"
+    },
+    {
+      "id": "examples/modular-transformers/modeling_from_uppercase_model.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modeling_from_uppercase_model.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modeling_from_uppercase_model.py"
+    },
+    {
+      "id": "examples/modular-transformers/modeling_global_indexing.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modeling_global_indexing.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modeling_global_indexing.py"
+    },
+    {
+      "id": "examples/modular-transformers/modeling_multimodal2.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modeling_multimodal2.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modeling_multimodal2.py"
+    },
+    {
+      "id": "examples/modular-transformers/modeling_my_new_model2.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modeling_my_new_model2.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modeling_my_new_model2.py"
+    },
+    {
+      "id": "examples/modular-transformers/modeling_new_task_model.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modeling_new_task_model.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modeling_new_task_model.py"
+    },
+    {
+      "id": "examples/modular-transformers/modeling_roberta.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modeling_roberta.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modeling_roberta.py"
+    },
+    {
+      "id": "examples/modular-transformers/modeling_super.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modeling_super.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modeling_super.py"
+    },
+    {
+      "id": "examples/modular-transformers/modeling_switch_function.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modeling_switch_function.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modeling_switch_function.py"
+    },
+    {
+      "id": "examples/modular-transformers/modeling_test_detr.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modeling_test_detr.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modeling_test_detr.py"
+    },
+    {
+      "id": "examples/modular-transformers/modeling_test_suffix.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modeling_test_suffix.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modeling_test_suffix.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_add_function.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_add_function.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_add_function.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_dummy_bert.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_dummy_bert.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_dummy_bert.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_duplicated_method.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_duplicated_method.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_duplicated_method.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_from_uppercase_model.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_from_uppercase_model.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_from_uppercase_model.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_global_indexing.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_global_indexing.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_global_indexing.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_multimodal2.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_multimodal2.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_multimodal2.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_my_new_model.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_my_new_model.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_my_new_model.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_my_new_model2.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_my_new_model2.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_my_new_model2.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_new_imgproc_model.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_new_imgproc_model.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_new_imgproc_model.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_new_model.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_new_model.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_new_model.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_new_task_model.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_new_task_model.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_new_task_model.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_roberta.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_roberta.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_roberta.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_super.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_super.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_super.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_switch_function.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_switch_function.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_switch_function.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_test_detr.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_test_detr.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_test_detr.py"
+    },
+    {
+      "id": "examples/modular-transformers/modular_test_suffix.py",
+      "kind": "example",
+      "source": "examples/modular-transformers/modular_test_suffix.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/modular_test_suffix.py"
+    },
+    {
+      "id": "examples/pytorch/3d_parallel_checks.py",
+      "kind": "example",
+      "source": "examples/pytorch/3d_parallel_checks.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/3d_parallel_checks.py"
+    },
+    {
+      "id": "examples/pytorch/audio-classification/run_audio_classification.py",
+      "kind": "example",
+      "source": "examples/pytorch/audio-classification/run_audio_classification.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/audio-classification/run_audio_classification.py"
+    },
+    {
+      "id": "examples/pytorch/conftest.py",
+      "kind": "example",
+      "source": "examples/pytorch/conftest.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/conftest.py"
+    },
+    {
+      "id": "examples/pytorch/context_parallel.py",
+      "kind": "example",
+      "source": "examples/pytorch/context_parallel.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/context_parallel.py"
+    },
+    {
+      "id": "examples/pytorch/continuous_batching.py",
+      "kind": "example",
+      "source": "examples/pytorch/continuous_batching.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching.py"
+    },
+    {
+      "id": "examples/pytorch/continuous_batching_simple.py",
+      "kind": "example",
+      "source": "examples/pytorch/continuous_batching_simple.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching_simple.py"
+    },
+    {
+      "id": "examples/pytorch/contrastive-image-text/run_clip.py",
+      "kind": "example",
+      "source": "examples/pytorch/contrastive-image-text/run_clip.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/contrastive-image-text/run_clip.py"
+    },
+    {
+      "id": "examples/pytorch/image-classification/run_image_classification.py",
+      "kind": "example",
+      "source": "examples/pytorch/image-classification/run_image_classification.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-classification/run_image_classification.py"
+    },
+    {
+      "id": "examples/pytorch/image-classification/run_image_classification_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/image-classification/run_image_classification_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-classification/run_image_classification_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/image-pretraining/run_mae.py",
+      "kind": "example",
+      "source": "examples/pytorch/image-pretraining/run_mae.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-pretraining/run_mae.py"
+    },
+    {
+      "id": "examples/pytorch/image-pretraining/run_mim.py",
+      "kind": "example",
+      "source": "examples/pytorch/image-pretraining/run_mim.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-pretraining/run_mim.py"
+    },
+    {
+      "id": "examples/pytorch/image-pretraining/run_mim_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/image-pretraining/run_mim_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-pretraining/run_mim_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/instance-segmentation/run_instance_segmentation.py",
+      "kind": "example",
+      "source": "examples/pytorch/instance-segmentation/run_instance_segmentation.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/instance-segmentation/run_instance_segmentation.py"
+    },
+    {
+      "id": "examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/language-modeling/run_clm.py",
+      "kind": "example",
+      "source": "examples/pytorch/language-modeling/run_clm.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_clm.py"
+    },
+    {
+      "id": "examples/pytorch/language-modeling/run_clm_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/language-modeling/run_clm_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_clm_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/language-modeling/run_fim.py",
+      "kind": "example",
+      "source": "examples/pytorch/language-modeling/run_fim.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_fim.py"
+    },
+    {
+      "id": "examples/pytorch/language-modeling/run_fim_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/language-modeling/run_fim_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_fim_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/language-modeling/run_mlm.py",
+      "kind": "example",
+      "source": "examples/pytorch/language-modeling/run_mlm.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_mlm.py"
+    },
+    {
+      "id": "examples/pytorch/language-modeling/run_mlm_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/language-modeling/run_mlm_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_mlm_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/language-modeling/run_plm.py",
+      "kind": "example",
+      "source": "examples/pytorch/language-modeling/run_plm.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_plm.py"
+    },
+    {
+      "id": "examples/pytorch/multiple-choice/run_swag.py",
+      "kind": "example",
+      "source": "examples/pytorch/multiple-choice/run_swag.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/multiple-choice/run_swag.py"
+    },
+    {
+      "id": "examples/pytorch/multiple-choice/run_swag_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/multiple-choice/run_swag_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/multiple-choice/run_swag_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/object-detection/run_object_detection.py",
+      "kind": "example",
+      "source": "examples/pytorch/object-detection/run_object_detection.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/object-detection/run_object_detection.py"
+    },
+    {
+      "id": "examples/pytorch/object-detection/run_object_detection_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/object-detection/run_object_detection_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/object-detection/run_object_detection_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/old_test_xla_examples.py",
+      "kind": "example",
+      "source": "examples/pytorch/old_test_xla_examples.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/old_test_xla_examples.py"
+    },
+    {
+      "id": "examples/pytorch/question-answering/run_qa.py",
+      "kind": "example",
+      "source": "examples/pytorch/question-answering/run_qa.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering/run_qa.py"
+    },
+    {
+      "id": "examples/pytorch/question-answering/run_qa_beam_search.py",
+      "kind": "example",
+      "source": "examples/pytorch/question-answering/run_qa_beam_search.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering/run_qa_beam_search.py"
+    },
+    {
+      "id": "examples/pytorch/question-answering/run_qa_beam_search_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/question-answering/run_qa_beam_search_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering/run_qa_beam_search_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/question-answering/run_qa_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/question-answering/run_qa_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering/run_qa_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/question-answering/run_seq2seq_qa.py",
+      "kind": "example",
+      "source": "examples/pytorch/question-answering/run_seq2seq_qa.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering/run_seq2seq_qa.py"
+    },
+    {
+      "id": "examples/pytorch/question-answering/trainer_qa.py",
+      "kind": "example",
+      "source": "examples/pytorch/question-answering/trainer_qa.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering/trainer_qa.py"
+    },
+    {
+      "id": "examples/pytorch/question-answering/trainer_seq2seq_qa.py",
+      "kind": "example",
+      "source": "examples/pytorch/question-answering/trainer_seq2seq_qa.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering/trainer_seq2seq_qa.py"
+    },
+    {
+      "id": "examples/pytorch/question-answering/utils_qa.py",
+      "kind": "example",
+      "source": "examples/pytorch/question-answering/utils_qa.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering/utils_qa.py"
+    },
+    {
+      "id": "examples/pytorch/semantic-segmentation/run_semantic_segmentation.py",
+      "kind": "example",
+      "source": "examples/pytorch/semantic-segmentation/run_semantic_segmentation.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/semantic-segmentation/run_semantic_segmentation.py"
+    },
+    {
+      "id": "examples/pytorch/semantic-segmentation/run_semantic_segmentation_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/semantic-segmentation/run_semantic_segmentation_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/semantic-segmentation/run_semantic_segmentation_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/speech-recognition/run_speech_recognition_ctc.py",
+      "kind": "example",
+      "source": "examples/pytorch/speech-recognition/run_speech_recognition_ctc.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-recognition/run_speech_recognition_ctc.py"
+    },
+    {
+      "id": "examples/pytorch/speech-recognition/run_speech_recognition_ctc_adapter.py",
+      "kind": "example",
+      "source": "examples/pytorch/speech-recognition/run_speech_recognition_ctc_adapter.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-recognition/run_speech_recognition_ctc_adapter.py"
+    },
+    {
+      "id": "examples/pytorch/speech-recognition/run_speech_recognition_seq2seq.py",
+      "kind": "example",
+      "source": "examples/pytorch/speech-recognition/run_speech_recognition_seq2seq.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-recognition/run_speech_recognition_seq2seq.py"
+    },
+    {
+      "id": "examples/pytorch/summarization/run_summarization.py",
+      "kind": "example",
+      "source": "examples/pytorch/summarization/run_summarization.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/summarization/run_summarization.py"
+    },
+    {
+      "id": "examples/pytorch/summarization/run_summarization_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/summarization/run_summarization_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/summarization/run_summarization_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/test_accelerate_examples.py",
+      "kind": "example",
+      "source": "examples/pytorch/test_accelerate_examples.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/test_accelerate_examples.py"
+    },
+    {
+      "id": "examples/pytorch/test_pytorch_examples.py",
+      "kind": "example",
+      "source": "examples/pytorch/test_pytorch_examples.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/test_pytorch_examples.py"
+    },
+    {
+      "id": "examples/pytorch/text-classification/run_classification.py",
+      "kind": "example",
+      "source": "examples/pytorch/text-classification/run_classification.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification/run_classification.py"
+    },
+    {
+      "id": "examples/pytorch/text-classification/run_glue.py",
+      "kind": "example",
+      "source": "examples/pytorch/text-classification/run_glue.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification/run_glue.py"
+    },
+    {
+      "id": "examples/pytorch/text-classification/run_glue_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/text-classification/run_glue_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification/run_glue_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/text-classification/run_xnli.py",
+      "kind": "example",
+      "source": "examples/pytorch/text-classification/run_xnli.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification/run_xnli.py"
+    },
+    {
+      "id": "examples/pytorch/text-generation/run_generation.py",
+      "kind": "example",
+      "source": "examples/pytorch/text-generation/run_generation.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-generation/run_generation.py"
+    },
+    {
+      "id": "examples/pytorch/token-classification/run_ner.py",
+      "kind": "example",
+      "source": "examples/pytorch/token-classification/run_ner.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/token-classification/run_ner.py"
+    },
+    {
+      "id": "examples/pytorch/token-classification/run_ner_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/token-classification/run_ner_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/token-classification/run_ner_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/transformers_serve_cb_eval_job.py",
+      "kind": "example",
+      "source": "examples/pytorch/transformers_serve_cb_eval_job.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/transformers_serve_cb_eval_job.py"
+    },
+    {
+      "id": "examples/pytorch/translation/run_translation.py",
+      "kind": "example",
+      "source": "examples/pytorch/translation/run_translation.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/translation/run_translation.py"
+    },
+    {
+      "id": "examples/pytorch/translation/run_translation_no_trainer.py",
+      "kind": "example",
+      "source": "examples/pytorch/translation/run_translation_no_trainer.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/translation/run_translation_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/xla_spawn.py",
+      "kind": "example",
+      "source": "examples/pytorch/xla_spawn.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/xla_spawn.py"
+    },
+    {
+      "id": "examples/quantization/custom_quantization.py",
+      "kind": "example",
+      "source": "examples/quantization/custom_quantization.py",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/quantization/custom_quantization.py"
+    },
+    {
+      "id": "examples/quantization/custom_quantization_int8_example.py",
+      "kind": "example",
+      "source": "examples/quantization/custom_quantization_int8_example.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/quantization/custom_quantization_int8_example.py"
+    },
+    {
+      "id": "examples/run_on_remote.py",
+      "kind": "example",
+      "source": "examples/run_on_remote.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/run_on_remote.py"
+    },
+    {
+      "id": "examples/scheduler/run_greedy.py",
+      "kind": "example",
+      "source": "examples/scheduler/run_greedy.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/scheduler/run_greedy.py"
+    },
+    {
+      "id": "examples/training/distributed_training.py",
+      "kind": "example",
+      "source": "examples/training/distributed_training.py",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/training/distributed_training.py"
+    },
+    {
       "id": "MODEL_MAPPING_NAMES:FunnelModel",
       "kind": "static_registry",
       "source": "src/transformers/models/auto/modeling_auto.py",

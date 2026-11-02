@@ -22,3 +22,14 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 参考侧在独立环境中使用同版本上游库、原生 Torch 依赖和 `--backend torch`。执行器拒绝 shim 混入、版本或源码不匹配，不改上游断言。为了显式文件选择，清除官方可选 pytest addopts（doctest/插件选项），保留 conftest 和 fixtures。选中文件需要的离线资源、可选依赖需另行准备；缺前置仍显示错误/跳过，不能算支持。
 
 证据记录收集节点、各阶段结果、运行时身份和父进程回退计数。全部跳过/xfail 会使执行门禁失败。退出码成功不会自动更新支持，需审查结果并按 [support 说明](../support/README.md) 更新。本次模板完善没有授予官方运行时测试验收。
+
+## 本地 adapter 检查
+
+以下受控场景只检查私有 adapter 与工具边界，不授予官方设备支持。
+
+- `outputs`: 模型输出对象契约
+- `generation-policy`: 生成与 logits 策略
+- `causal-generation`: 因果模型生成
+- `classification`: 序列分类
+- `loading`: 权重加载
+- `training`: 训练与反向传播
