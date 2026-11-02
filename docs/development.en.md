@@ -12,7 +12,6 @@ python -m build --outdir "$ARTIFACT_DIR"
 python tools/check_package.py "$ARTIFACT_DIR"
 ```
 
-
 The host runner uses installed `jittor-compat`, or an explicit `JITTOR_COMPAT_SOURCE`, without native initialization. New tools have negative tests for snapshot corruption, wrong runtime/device, fallback, missing test execution and invalid evidence. CI checks these tools and built wheel/sdist boundaries.
 
 Upgrade upstream by importing original files from an exact commit, preserving license headers and fixtures, rebuilding the SHA-256 lock and discovery catalog, then invalidating affected support records. `python tools/upstream_inventory.py --update` only rebuilds the catalog after byte verification; it does not approve changed source bytes. Reports and benchmark artifacts stay outside this checkout.

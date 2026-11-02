@@ -1,7 +1,7 @@
 # Complete pinned-version numerical replay
 
 This entry point was migrated from Jittor and preserves the original **Transformers 4.56.2** scenarios and tolerances.
-It is separate from the default 5.9.0 official-test entry point. Migration and host contracts do not establish fresh numerical or hardware acceptance.
+It is separate from the default 5.9.0 official-test entry point.
 
 ## Scope and acceptance
 

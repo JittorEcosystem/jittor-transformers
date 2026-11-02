@@ -1,7 +1,7 @@
 # 固定版本完整数值验收
 
 此入口从 Jittor 主仓迁入，保留原来的 **Transformers 4.56.2** 场景和容差。
-它与默认 5.9.0 官方测试入口分开维护。迁移完成和 host 测试通过不代表重新通过数值或芯片验收。
+它与默认 5.9.0 官方测试入口分开维护。
 
 ## 覆盖与通过条件
 
@@ -43,4 +43,4 @@ CUDA 使用 `--device cuda`，必须显式分配一个 `CUDA_VISIBLE_DEVICES` �
 会检查实际张量驻留、梯度、CUDA 指针设备、物理 GPU UUID、运行库与零 fallback。
 ROCm、Ascend 尚无此 profile 的执行入口，保持未验证。`--preflight` 只做单场景导入/计算排障，不能算完整验收。
 两个设备的结果可用 `tools/validation/collect_transformers_scorecards.py --help` 所列参数重新独立审核；
-报告参数指向本页或另一个真实维护的文档。数值通过后再更新支持表，不能把迁移或 workflow 配置算通过。
+报告参数指向本页或另一个真实维护的文档。数值通过后再更新支持表。
