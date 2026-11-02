@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "package": "jittor-transformers",
+  "module": "jittor_transformers",
+  "version": "2.0.0.dev1",
+  "framework_source": {
+    "repository": "https://github.com/Jittor/jittor",
+    "commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "version": "2.0.2"
+  },
+  "upstream": {
+    "package": "transformers",
+    "default_version": "5.9.0",
+    "admitted_versions": [
+      "4.56.2",
+      "5.5.3",
+      "5.9.0",
+      "5.13.0"
+    ]
+  },
+  "entry_point": "jittor_transformers",
+  "validation": {
+    "host": "controlled-fixture contracts",
+    "cpu_numerics": "unverified",
+    "cuda": "unverified",
+    "rocm": "unverified",
+    "ascend": "unverified"
+  }
+}
