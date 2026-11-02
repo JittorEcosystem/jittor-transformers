@@ -1,0 +1,110 @@
+{
+  "examples/3D_parallel.py": {
+    "zh": "三维并行",
+    "en": "3D parallelism"
+  },
+  "examples/pytorch/3d_parallel_checks.py": {
+    "zh": "三维并行检查",
+    "en": "3D parallel checks"
+  },
+  "examples/pytorch/audio-classification": {
+    "zh": "音频分类",
+    "en": "Audio classification"
+  },
+  "examples/pytorch/continuous_batching.py": {
+    "zh": "连续批处理",
+    "en": "Continuous batching"
+  },
+  "examples/pytorch/continuous_batching_simple.py": {
+    "zh": "简化连续批处理",
+    "en": "Simple continuous batching"
+  },
+  "examples/pytorch/contrastive-image-text": {
+    "zh": "图文对比学习",
+    "en": "Contrastive image-text learning"
+  },
+  "examples/pytorch/image-classification": {
+    "zh": "图像分类",
+    "en": "Image classification"
+  },
+  "examples/pytorch/image-pretraining": {
+    "zh": "图像预训练",
+    "en": "Image pretraining"
+  },
+  "examples/pytorch/instance-segmentation": {
+    "zh": "实例分割",
+    "en": "Instance segmentation"
+  },
+  "examples/pytorch/language-modeling": {
+    "zh": "语言模型训练",
+    "en": "Language modeling"
+  },
+  "examples/pytorch/multiple-choice": {
+    "zh": "多项选择",
+    "en": "Multiple choice"
+  },
+  "examples/pytorch/object-detection": {
+    "zh": "目标检测",
+    "en": "Object detection"
+  },
+  "examples/pytorch/question-answering": {
+    "zh": "问答",
+    "en": "Question answering"
+  },
+  "examples/pytorch/semantic-segmentation": {
+    "zh": "语义分割",
+    "en": "Semantic segmentation"
+  },
+  "examples/pytorch/speech-pretraining": {
+    "zh": "语音预训练",
+    "en": "Speech pretraining"
+  },
+  "examples/pytorch/speech-recognition": {
+    "zh": "语音识别",
+    "en": "Speech recognition"
+  },
+  "examples/pytorch/summarization": {
+    "zh": "文本摘要",
+    "en": "Summarization"
+  },
+  "examples/pytorch/text-classification": {
+    "zh": "文本分类",
+    "en": "Text classification"
+  },
+  "examples/pytorch/text-generation": {
+    "zh": "文本生成",
+    "en": "Text generation"
+  },
+  "examples/pytorch/token-classification": {
+    "zh": "词元分类",
+    "en": "Token classification"
+  },
+  "examples/pytorch/transformers_serve_cb_eval_job.py": {
+    "zh": "推理服务批处理评估",
+    "en": "Serving batch evaluation"
+  },
+  "examples/pytorch/translation": {
+    "zh": "机器翻译",
+    "en": "Translation"
+  },
+  "examples/pytorch/xla_spawn.py": {
+    "zh": "XLA 任务启动",
+    "en": "XLA launcher"
+  },
+  "examples/quantization": {
+    "zh": "模型量化",
+    "en": "Quantization"
+  },
+  "examples/run_on_remote.py": {
+    "zh": "远程任务执行",
+    "en": "Remote execution"
+  },
+  "examples/scheduler": {
+    "zh": "任务调度",
+    "en": "Scheduling"
+  },
+  "examples/training": {
+    "zh": "分布式训练",
+    "en": "Distributed training"
+  }
+}

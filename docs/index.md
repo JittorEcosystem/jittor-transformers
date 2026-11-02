@@ -10,3 +10,5 @@
 - [维护](development.md)
 
 - [固定版本完整数值验收](historical-replay.md)
+
+- [验证记录](validation.md)

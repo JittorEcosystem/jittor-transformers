@@ -2,63 +2,37 @@
 
 [中文](support.md) · [English](support.en.md)
 
-## 单测与当前验收
+每项任务选择可运行的代表配置验收，不要求所有脚本通过；未选配置保持未验证。“部分”指覆盖范围有限，不表示代表配置失败。
 
-Host：78 项通过、0 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。
+[验证记录](validation.md) · [测试与验收规则](testing.md)
 
-官方候选端记录：0 份；记录内节点执行数：0。计数保留每份记录的原始范围，不等于 L2/L3 验收。
-
-执行 `python tools/run_host_tests.py`；官方测试与复现命令及边界见[测试与验证](testing.md)。
-
-## 验收标准与状态含义
-
-**未验证**表示没有匹配证据，或证据尚未达到所需深度，不等于不支持。**失败**表示实际执行违反了声明的断言；**阻塞**表示前置条件阻止执行；**不适用**必须写明场景理由（例如纯推理声明不要求反向）。这些定义不新增已达成等级或存储状态。
-
-| 深度 | 所需证据 |
-|---|---|
-| Host | 仅工具、fixture、元数据与打包契约，不是数值或设备验收。 |
-| L1：可执行 | 在声明设备上真实调用官方 API，完成且无错误。仅导入或收集测试不足；能运行不代表数值一致。 |
-| L2：数值一致 | 独立原生 PyTorch 参考使用相同上游版本、checkpoint、全部参数与 buffers、输入、seed、dtype 和设备。按场景比较前向输出/logits/loss；指标库比较输出与累积状态。可微或训练声明还必须比较全部相关输入梯度与参数梯度，包括 None/零/NaN/Inf 语义一致。逐 dtype 声明 atol/rtol，不要求逐位相等；纯推理的反向可注明理由后标为不适用。 |
-| L3：可训练 | 在 L2 基础上比较多步 loss、参数与优化器状态轨迹；声明保存/恢复能力时，还需验证 save/reload 后继续训练。单次前向反向或仅 loss 下降不足。 |
-| L4：性能验收 | 满足所需正确性深度，再用真实规模任务、同步预热测量、峰值内存、独立基线和预先声明的阈值验收；只有计时结果不足。 |
-
-**真实设备 placement 与零 fallback 是各适用等级的共同要求**，不是最后才补的标签。CPU 对比原生 CPU；CUDA、ROCm、Ascend 分别绑定具体实测硬件。父进程探针不能证明每个测试节点或子进程的设备；host 检查不能获得设备等级。
-
-`bounded_pass` 只表示记录中的节点通过其官方断言，不自动代表 L2/L3、完整模型族或所有配置支持。旧证据保持原有范围，不因补充上述标准而升级。
-
-**代表配置验收**：每项任务在运行前选择当前硬件可执行的代表脚本、模型/checkpoint、dtype、device、容差及目标验收等级，并与相同配置的独立原生 PyTorch 参考比较。指标任务可不涉及模型/checkpoint，但须声明具体指标、输入和状态。无需跑通整个目录的所有脚本或模型；未选择或缺少硬件的配置保持未验证，不记为失败，也不阻塞已选代表配置的验收。通过结论仅覆盖记录的配置，不外推其他模型。“部分”表示任务覆盖范围有限，不表示代表配置验收失败。
-
-## 单测与示例
-
-示例按任务目录聚合，直接入口保留为独立任务；底层脚本证据保留。单测汇总仅依据官方候选端证据，host/原生参考运行不计入。验收范围仍限于记录的节点及断言；细节和命令见测试指南。
-
-| 项目 | CPU | CUDA | ROCm | Ascend |
+| 任务 | CPU | CUDA | ROCm | Ascend |
 |---|---|---|---|---|
-| [单测](testing.md) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/3D_parallel](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/3D_parallel.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/3d_parallel_checks](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/3d_parallel_checks.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/audio-classification](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/audio-classification) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/continuous_batching](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/continuous_batching_simple](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching_simple.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/contrastive-image-text](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/contrastive-image-text) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/image-classification](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-classification) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/image-pretraining](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-pretraining) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/instance-segmentation](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/instance-segmentation) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/language-modeling](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/multiple-choice](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/multiple-choice) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/object-detection](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/object-detection) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/question-answering](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/semantic-segmentation](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/semantic-segmentation) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/speech-pretraining](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-pretraining) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/speech-recognition](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-recognition) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/summarization](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/summarization) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/text-classification](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/text-generation](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-generation) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/token-classification](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/token-classification) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/transformers_serve_cb_eval_job](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/transformers_serve_cb_eval_job.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/translation](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/translation) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/pytorch/xla_spawn](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/xla_spawn.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/quantization](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/quantization) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/run_on_remote](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/run_on_remote.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/scheduler](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/scheduler) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [examples/training](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/training) | 未验证 | 未验证 | 未验证 | 未验证 |
+| [单测](testing.md) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
+| [三维并行](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/3D_parallel.py) | [未验证](validation.md#examples-3d-parallel-py) | [未验证](validation.md#examples-3d-parallel-py) | [未验证](validation.md#examples-3d-parallel-py) | [未验证](validation.md#examples-3d-parallel-py) |
+| [三维并行检查](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/3d_parallel_checks.py) | [未验证](validation.md#examples-pytorch-3d-parallel-checks-py) | [未验证](validation.md#examples-pytorch-3d-parallel-checks-py) | [未验证](validation.md#examples-pytorch-3d-parallel-checks-py) | [未验证](validation.md#examples-pytorch-3d-parallel-checks-py) |
+| [音频分类](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/audio-classification) | [未验证](validation.md#examples-pytorch-audio-classification) | [未验证](validation.md#examples-pytorch-audio-classification) | [未验证](validation.md#examples-pytorch-audio-classification) | [未验证](validation.md#examples-pytorch-audio-classification) |
+| [连续批处理](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching.py) | [未验证](validation.md#examples-pytorch-continuous-batching-py) | [未验证](validation.md#examples-pytorch-continuous-batching-py) | [未验证](validation.md#examples-pytorch-continuous-batching-py) | [未验证](validation.md#examples-pytorch-continuous-batching-py) |
+| [简化连续批处理](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching_simple.py) | [未验证](validation.md#examples-pytorch-continuous-batching-simple-py) | [未验证](validation.md#examples-pytorch-continuous-batching-simple-py) | [未验证](validation.md#examples-pytorch-continuous-batching-simple-py) | [未验证](validation.md#examples-pytorch-continuous-batching-simple-py) |
+| [图文对比学习](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/contrastive-image-text) | [未验证](validation.md#examples-pytorch-contrastive-image-text) | [未验证](validation.md#examples-pytorch-contrastive-image-text) | [未验证](validation.md#examples-pytorch-contrastive-image-text) | [未验证](validation.md#examples-pytorch-contrastive-image-text) |
+| [图像分类](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-classification) | [未验证](validation.md#examples-pytorch-image-classification) | [未验证](validation.md#examples-pytorch-image-classification) | [未验证](validation.md#examples-pytorch-image-classification) | [未验证](validation.md#examples-pytorch-image-classification) |
+| [图像预训练](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-pretraining) | [未验证](validation.md#examples-pytorch-image-pretraining) | [未验证](validation.md#examples-pytorch-image-pretraining) | [未验证](validation.md#examples-pytorch-image-pretraining) | [未验证](validation.md#examples-pytorch-image-pretraining) |
+| [实例分割](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/instance-segmentation) | [未验证](validation.md#examples-pytorch-instance-segmentation) | [未验证](validation.md#examples-pytorch-instance-segmentation) | [未验证](validation.md#examples-pytorch-instance-segmentation) | [未验证](validation.md#examples-pytorch-instance-segmentation) |
+| [语言模型训练](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling) | [未验证](validation.md#examples-pytorch-language-modeling) | [未验证](validation.md#examples-pytorch-language-modeling) | [未验证](validation.md#examples-pytorch-language-modeling) | [未验证](validation.md#examples-pytorch-language-modeling) |
+| [多项选择](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/multiple-choice) | [未验证](validation.md#examples-pytorch-multiple-choice) | [未验证](validation.md#examples-pytorch-multiple-choice) | [未验证](validation.md#examples-pytorch-multiple-choice) | [未验证](validation.md#examples-pytorch-multiple-choice) |
+| [目标检测](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/object-detection) | [未验证](validation.md#examples-pytorch-object-detection) | [未验证](validation.md#examples-pytorch-object-detection) | [未验证](validation.md#examples-pytorch-object-detection) | [未验证](validation.md#examples-pytorch-object-detection) |
+| [问答](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering) | [未验证](validation.md#examples-pytorch-question-answering) | [未验证](validation.md#examples-pytorch-question-answering) | [未验证](validation.md#examples-pytorch-question-answering) | [未验证](validation.md#examples-pytorch-question-answering) |
+| [语义分割](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/semantic-segmentation) | [未验证](validation.md#examples-pytorch-semantic-segmentation) | [未验证](validation.md#examples-pytorch-semantic-segmentation) | [未验证](validation.md#examples-pytorch-semantic-segmentation) | [未验证](validation.md#examples-pytorch-semantic-segmentation) |
+| [语音预训练](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-pretraining) | [未验证](validation.md#examples-pytorch-speech-pretraining) | [未验证](validation.md#examples-pytorch-speech-pretraining) | [未验证](validation.md#examples-pytorch-speech-pretraining) | [未验证](validation.md#examples-pytorch-speech-pretraining) |
+| [语音识别](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-recognition) | [未验证](validation.md#examples-pytorch-speech-recognition) | [未验证](validation.md#examples-pytorch-speech-recognition) | [未验证](validation.md#examples-pytorch-speech-recognition) | [未验证](validation.md#examples-pytorch-speech-recognition) |
+| [文本摘要](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/summarization) | [未验证](validation.md#examples-pytorch-summarization) | [未验证](validation.md#examples-pytorch-summarization) | [未验证](validation.md#examples-pytorch-summarization) | [未验证](validation.md#examples-pytorch-summarization) |
+| [文本分类](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification) | [未验证](validation.md#examples-pytorch-text-classification) | [未验证](validation.md#examples-pytorch-text-classification) | [未验证](validation.md#examples-pytorch-text-classification) | [未验证](validation.md#examples-pytorch-text-classification) |
+| [文本生成](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-generation) | [未验证](validation.md#examples-pytorch-text-generation) | [未验证](validation.md#examples-pytorch-text-generation) | [未验证](validation.md#examples-pytorch-text-generation) | [未验证](validation.md#examples-pytorch-text-generation) |
+| [词元分类](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/token-classification) | [未验证](validation.md#examples-pytorch-token-classification) | [未验证](validation.md#examples-pytorch-token-classification) | [未验证](validation.md#examples-pytorch-token-classification) | [未验证](validation.md#examples-pytorch-token-classification) |
+| [推理服务批处理评估](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/transformers_serve_cb_eval_job.py) | [未验证](validation.md#examples-pytorch-transformers-serve-cb-eval-job-py) | [未验证](validation.md#examples-pytorch-transformers-serve-cb-eval-job-py) | [未验证](validation.md#examples-pytorch-transformers-serve-cb-eval-job-py) | [未验证](validation.md#examples-pytorch-transformers-serve-cb-eval-job-py) |
+| [机器翻译](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/translation) | [未验证](validation.md#examples-pytorch-translation) | [未验证](validation.md#examples-pytorch-translation) | [未验证](validation.md#examples-pytorch-translation) | [未验证](validation.md#examples-pytorch-translation) |
+| [XLA 任务启动](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/xla_spawn.py) | [未验证](validation.md#examples-pytorch-xla-spawn-py) | [未验证](validation.md#examples-pytorch-xla-spawn-py) | [未验证](validation.md#examples-pytorch-xla-spawn-py) | [未验证](validation.md#examples-pytorch-xla-spawn-py) |
+| [模型量化](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/quantization) | [未验证](validation.md#examples-quantization) | [未验证](validation.md#examples-quantization) | [未验证](validation.md#examples-quantization) | [未验证](validation.md#examples-quantization) |
+| [远程任务执行](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/run_on_remote.py) | [未验证](validation.md#examples-run-on-remote-py) | [未验证](validation.md#examples-run-on-remote-py) | [未验证](validation.md#examples-run-on-remote-py) | [未验证](validation.md#examples-run-on-remote-py) |
+| [任务调度](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/scheduler) | [未验证](validation.md#examples-scheduler) | [未验证](validation.md#examples-scheduler) | [未验证](validation.md#examples-scheduler) | [未验证](validation.md#examples-scheduler) |
+| [分布式训练](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/training) | [未验证](validation.md#examples-training) | [未验证](validation.md#examples-training) | [未验证](validation.md#examples-training) | [未验证](validation.md#examples-training) |
