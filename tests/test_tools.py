@@ -280,3 +280,17 @@ def test_test_summary_never_promotes_one_pass_to_all():
     assert '| [Unit tests](testing.en.md) | Partial' in '\n'.join(feature_inventory.sections(scope,lock,True))
     for row in rows:row['backends']['cpu']={'status':'bounded_pass','hardware':'CPU'}
     assert '| [Unit tests](testing.en.md) | Partial' in '\n'.join(feature_inventory.sections(scope,lock,True))
+
+
+def test_example_task_grouping_keeps_semantic_boundaries_and_bounded_claims():
+    from feature_inventory import example_task,sections,BACKENDS
+    assert example_task('examples/pytorch/summarization/run_a.py')==('examples/pytorch/summarization','tree')
+    assert example_task('examples/pytorch/text-classification/run_b.py')==('examples/pytorch/text-classification','tree')
+    assert example_task('examples/3D_parallel.py')==('examples/3D_parallel.py','blob')
+    rows=[dict(group='examples',sources=['examples/pytorch/summarization/'+name],backends={d:{'status':'unverified'} for d in BACKENDS}) for name in ['run_a.py','run_b.py']]
+    scope={'upstream_features':rows};lock={'repository':'https://example.invalid','commit':'abc'}
+    text='\n'.join(sections(scope,lock,True))
+    assert text.count('/tree/abc/examples/pytorch/summarization)')==1
+    assert 'run_a.py' not in text and 'run_b.py' not in text
+    for row in rows:row['backends']['cpu']={'status':'bounded_pass'}
+    assert '/tree/abc/examples/pytorch/summarization) | Partial' in '\n'.join(sections(scope,lock,True))

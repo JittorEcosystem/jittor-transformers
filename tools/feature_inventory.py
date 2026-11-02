@@ -42,6 +42,14 @@ def refresh(scope,catalog):
     result['upstream_features']=rows
     return result
 
+def example_task(source):
+    """Keep semantic task directories; direct launcher files are individual tasks."""
+    parts=source.split('/')
+    depth=3 if parts[:2]==['examples','pytorch'] else 2
+    if len(parts)>depth:
+        return '/'.join(parts[:depth]),'tree'
+    return source,'blob'
+
 def sections(scope,lock,english):
     tests=[row for row in scope['upstream_features'] if row['group']=='tests']
     examples=[row for row in scope['upstream_features'] if row['group']=='examples']
@@ -55,12 +63,19 @@ def sections(scope,lock,english):
         cells.append(value)
     suffix='.en' if english else ''
     lines=['## '+('Tests and examples' if english else '单测与示例'),'',
-           ('Test aggregation uses official candidate evidence only; host/reference runs do not count. Acceptance remains limited to recorded nodes and assertions; details and commands are in the testing guide.' if english else '单测汇总仅依据官方候选端证据，host/原生参考运行不计入。验收范围仍限于记录的节点及断言；细节和命令见测试指南。'),'',
+           ('Examples are grouped by task directory; direct launchers remain individual tasks. Underlying script evidence is retained. Test aggregation uses official candidate evidence only; host/reference runs do not count. Acceptance remains limited to recorded nodes and assertions; details and commands are in the testing guide.' if english else '示例按任务目录聚合，直接入口保留为独立任务；底层脚本证据保留。单测汇总仅依据官方候选端证据，host/原生参考运行不计入。验收范围仍限于记录的节点及断言；细节和命令见测试指南。'),'',
            '| '+('Item' if english else '项目')+' | CPU | CUDA | ROCm | Ascend |','|---|---|---|---|---|',
            '| ['+('Unit tests' if english else '单测')+'](testing'+suffix+'.md) | '+' | '.join(cells)+' |']
-    for row in examples:
-        source=row['sources'][0]
-        label='['+row['title']['en' if english else 'zh']+']('+lock['repository']+'/blob/'+lock['commit']+'/'+source+')'
-        if row.get('limitations'):label+='<br>'+row['limitations'].replace('|','/').replace('\n',' ')
-        lines.append('| '+label+' | '+' | '.join(cell(row['backends'][device]) for device in BACKENDS)+' |')
+    tasks=defaultdict(list)
+    for row in examples:tasks[example_task(row['sources'][0])].append(row)
+    for (source,kind),members in sorted(tasks.items()):
+        title=source.removesuffix('.py') if kind=='blob' else source
+        label='['+title+']('+lock['repository']+'/'+kind+'/'+lock['commit']+'/'+source+')'
+        limits=sorted({row['limitations'] for row in members if row.get('limitations')})
+        if limits:label+='<br>'+'; '.join(limits).replace('|','/').replace('\n',' ')
+        cells=[]
+        for device in BACKENDS:
+            passed=any(row['backends'][device]['status']=='bounded_pass' for row in members)
+            cells.append(('Partial' if english else '部分') if passed else ('Unverified' if english else '未验证'))
+        lines.append('| '+label+' | '+' | '.join(cells)+' |')
     return lines+['']
