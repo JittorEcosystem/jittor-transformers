@@ -19,7 +19,7 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 
 可在选项后传入快照内测试路径或节点 ID，替换默认选择。`--device cuda` 检查 CUDA 身份和真实设备探针，但原始测试仍可能使用 CPU 或其他设备，需逐节点确认。ROCm/昇腾执行器尚未实现。
 
-参考侧在独立环境中使用同版本上游库、原生 Torch 依赖和 `--backend torch`。执行器拒绝 shim 混入、版本或源码不匹配，不改上游断言。为了显式文件选择，清除官方可选 pytest addopts（doctest/插件选项），保留 conftest 和 fixtures。选中文件需要的离线资源、可选依赖需另行准备；缺失的前置条件记录为错误或跳过。
+参考侧在独立环境中使用同版本上游库、原生 Torch 依赖和 `--backend torch`。执行器拒绝 shim 混入、版本或源码不匹配，不改上游断言。执行器在仓外复制原文 tests、conftest 与 pyproject，加载官方 pytest 配置及所需 xdist/pytest-env 插件。安装包完整文件与固定官方 wheel 校验一致，执行前后均检查。选中文件需要的离线资源、可选依赖需另行准备；缺失的前置条件记录为错误或跳过。
 
 证据记录收集节点、各阶段结果、运行时身份和父进程回退计数。全部跳过/xfail 会使执行门禁失败。审查结果并按 [support 说明](../support/README.md) 更新。
 
@@ -55,3 +55,5 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 **各适用等级都要求真实设备 placement 与零 fallback。**CPU 对比原生 CPU；CUDA、ROCm、Ascend 分别绑定具体实测硬件。记录每个测试节点及子进程的真实设备。
 
 `bounded_pass` 表示记录中的节点通过其官方断言。
+
+当前 CPU 配方覆盖 ModelOutput 构造、索引、字典行为及 PyTree 注册/序列化共九个节点。导出序列化节点保留官方 `@unittest.skip("CPU OOM")`；模型推理与训练另选测试。

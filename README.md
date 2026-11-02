@@ -9,10 +9,11 @@
 | 组件 | 配套版本 |
 |---|---|
 | Transformers | 5.9.0 |
-| Jittor / jittor-compat | 2.0.2 |
+| Jittor core | 2.0.2 / `0a23c24` |
+| jittor-compat | 2.0.2 / `f175b12` |
 | 本 adapter | 2.0.0.dev1 （开发版） |
 
-已通过 **78 项 host 契约与工具测试**。当前尚无已记录的官方候选端运行测试、设备数值验收或性能结果。[功能与芯片支持](docs/support.md) 将单测汇总为一行，与可执行示例并列。
+已通过 **125 项 host 契约与工具测试**，以及 **9 项 CPU 官方 ModelOutput/PyTree 测试**；独立原生 PyTorch 参考也通过同一选择。[功能与芯片支持](docs/support.md) 将单测汇总为一行，与可执行示例并列。
 
 ## 开始使用
 

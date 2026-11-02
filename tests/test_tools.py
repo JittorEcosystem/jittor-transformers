@@ -71,6 +71,8 @@ def test_measurement_counts_warmup_and_waits_after_each_step(monkeypatch):
 
 
 def test_runtime_context_sets_device_and_rejects_fallback(monkeypatch):
+    monkeypatch.setattr(_runtime,'check_upstream_payload',lambda:{'fixed':'hash'})
+    monkeypatch.setattr(_runtime.framework_identity,'verify',lambda _: {'fixed':'hash'})
     events=[];counts=iter([0,1])
     class Var:pass
     @contextmanager
@@ -98,11 +100,13 @@ def passing_record():
     lock=json.loads((ROOT/'upstream/lock.json').read_text())
     case=json.loads((ROOT/'support/scope.json').read_text())['cases'][0]
     node=case['official_paths'][0]+'::test_example'
-    record=dict(backend='jittor',device='cpu',upstream_commit=lock['commit'],exit_code=0,
+    record=dict(framework_payload_sha256=_runtime.framework_identity.expected_digests(),backend='jittor',device='cpu',upstream_commit=lock['commit'],exit_code=0,
                 collection_errors=[],fallback_before=0,fallback_after=0,collected=[node],
-                versions={config['package']:config['version'],'jittor':config['framework_source']['version'],'jittor-compat':config['framework_source']['version']},tensor_device='cpu',hardware='test CPU',
+                upstream_runtime_files_sha256=json.loads((ROOT/'upstream/runtime-wheel.json').read_text())['files'],
+                versions={'transformers':lock['version'],config['package']:config['version'],'jittor':config['framework_source']['version'],'jittor-compat':config['framework_source']['version']},tensor_device='cpu',hardware='test CPU',
                 runtime_files_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/config['module']).rglob('*.py')},
                 framework_source_commit=config['framework_source']['commit'],
+                compat_source_commit=config['framework_source'].get('compat_commit',config['framework_source']['commit']),
                 reports=[dict(nodeid=node,when=stage,outcome='passed',wasxfail=None) for stage in ('setup','call','teardown')])
     return record,case,lock
 
@@ -303,3 +307,49 @@ def test_representative_configuration_does_not_require_all_models():
     text=support_matrix.render_details(scope,results,lock,catalog,True)
     assert 'The selected configuration defines the acceptance scope' in text
     assert 'Other configurations remain unverified' in text
+
+@pytest.mark.parametrize('mutation',['added','missing','changed'])
+def test_installed_upstream_inventory_detects_changes(tmp_path,mutation):
+    path=tmp_path/'module.py';path.write_text('original')
+    before=_runtime.upstream_payload(tmp_path)
+    if mutation=='added':(tmp_path/'extra.py').write_text('extra')
+    elif mutation=='missing':path.unlink()
+    else:path.write_text('modified')
+    assert _runtime.upstream_payload(tmp_path)!=before
+
+def test_installed_upstream_symlink_rejected(tmp_path):
+    (tmp_path/'module.py').write_text('source');(tmp_path/'alias.py').symlink_to(tmp_path/'module.py')
+    with pytest.raises(RuntimeError,match='symlink'):_runtime.upstream_payload(tmp_path)
+
+def test_official_runner_preserves_configuration_and_required_plugins():
+    source=(ROOT/'tools/run_upstream_tests.py').read_text()
+    assert "'-c','pyproject.toml'" in source
+    assert "'-p','xdist.plugin'" in source and "'-p','pytest_env.plugin'" in source
+    assert 'addopts=' not in source
+    assert "shutil.copytree(snapshot/'tests',stage/'tests')" in source
+    assert "sys.path.insert(0,str(snapshot))" not in source
+
+@pytest.mark.parametrize('mutation',['version','added','missing'])
+def test_evidence_binds_complete_installed_upstream(mutation):
+    record,case,lock=passing_record()
+    if mutation=='version':record['versions']['transformers']='0.0.0'
+    elif mutation=='added':record['upstream_runtime_files_sha256']['extra.py']='bad'
+    else:record['upstream_runtime_files_sha256'].pop(next(iter(record['upstream_runtime_files_sha256'])))
+    with pytest.raises(ValueError,match='installed upstream'):support_matrix.validate_evidence(record,case,'cpu',lock)
+
+@pytest.mark.parametrize('mutation',['added','missing','changed'])
+def test_framework_payload_changes_are_detected(tmp_path,mutation,monkeypatch):
+    import framework_identity
+    import types
+    package=tmp_path/'installed/jittor';package.mkdir(parents=True)
+    p=package/'kernel.cc';p.write_text('original')
+    expected=framework_identity.payload(package)
+    (tmp_path/'support').mkdir()
+    (tmp_path/'support/framework-runtime.json').write_text(json.dumps({'jittor':{'commit':'fixed','files':expected}}))
+    monkeypatch.setattr(framework_identity,'ROOT',tmp_path)
+    monkeypatch.setattr(framework_identity.metadata,'distribution',lambda _:types.SimpleNamespace(locate_file=lambda _:package))
+    assert framework_identity.verify({'jittor':'fixed'})
+    if mutation=='added':(package/'extra.py').write_text('unexpected')
+    elif mutation=='missing':p.unlink()
+    else:p.write_text('changed')
+    with pytest.raises(RuntimeError,match='added, missing or changed'):framework_identity.verify({'jittor':'fixed'})

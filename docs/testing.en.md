@@ -19,7 +19,7 @@ Available suites: `smoke`, `generation`.
 
 Pass explicit snapshot paths/node IDs after options to replace the selection. `--device cuda` verifies the CUDA runtime and a real device probe, but original tests may still use CPU or other devices; inspect each accepted node. ROCm/Ascend runners are not implemented.
 
-Run reference tests with `--backend torch` in a separate environment containing the same upstream version. Install its native Torch requirements independently. The runner rejects shim contamination and package-version/source mismatches. Upstream assertions remain unchanged. Optional upstream pytest addopts (doctests/plugins) are cleared for explicit file selection; conftest and fixtures remain active. Offline assets or optional packages required by a chosen file must be prepared; missing prerequisites are recorded as errors or skips.
+Run reference tests with `--backend torch` in a separate environment containing the same upstream version. Install its native Torch requirements independently. The runner rejects shim contamination and package-version/source mismatches. Upstream assertions remain unchanged. The runner stages original tests, conftest and pyproject outside the checkout, loading the official pytest configuration and required xdist/pytest-env plugins. The complete installed package is checked against the pinned official wheel before and after execution. Offline assets or optional packages required by a chosen file must be prepared; missing prerequisites are recorded as errors or skips.
 
 Evidence records collected nodes, per-phase outcomes, runtime identity and parent fallback counters. An all-skipped/xfail run fails the execution gate. Review results and follow [support records](../support/README.en.md).
 
@@ -55,3 +55,5 @@ These controlled cases validate private adapter and tooling boundaries only.
 **Every applicable level requires device placement and zero fallback.** Compare CPU with native CPU; CUDA, ROCm and Ascend each need separate evidence on exact recorded hardware. Record placement for each node and subprocess.
 
 `bounded_pass` means the recorded nodes passed their official assertions.
+
+The selected CPU recipe covers nine ModelOutput construction/indexing/dictionary and PyTree registration/serialization nodes. The export-serialization node retains the upstream `@unittest.skip("CPU OOM")`; model inference and training use separate test selections.

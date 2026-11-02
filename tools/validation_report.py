@@ -72,7 +72,7 @@ def support(tasks,results,english):
         title=task['title']['en' if english else 'zh'];url=task['url'] or 'testing'+suffix+'.md'
         cells=['['+label(status(task['cases'],device),english)+'](validation'+suffix+'.md#'+anchor(task['id'])+')' for device in DEVICES]
         lines.append('| ['+title+']('+url+') | '+' | '.join(cells)+' |')
-    return '\n'.join(lines)+'\n'
+    return '\n'.join(lines).rstrip()+'\n'
 
 def validation(tasks,results,english,preface=''):
     validate(tasks,results)
@@ -104,7 +104,7 @@ def validation(tasks,results,english,preface=''):
         lines+=['<a id="execution-'+anchor(key)+'"></a>','','### '+inline(key),'',
                 '| '+('Field | Recorded value' if english else '字段 | 记录值')+' |','|---|---|']
         counts=Counter(r.get('outcome') for r in run.get('reports',[]) if r.get('when')=='call')
-        summary={'backend':run.get('backend'),'device':run.get('device'),'hardware':run.get('hardware'),'exit_code':run.get('exit_code'),'collected_nodes':len(set(run.get('collected',[]))),'call_results':dict(counts),'versions':run.get('versions') or {k:v for k,v in run.items() if k.endswith('_version')},'upstream_commit':run.get('upstream_commit'),'framework_source_commit':run.get('framework_source_commit'),'fallback_before':run.get('fallback_before'),'fallback_after':run.get('fallback_after'),'placement_scope':run.get('placement_scope'),'command':run.get('command'),'error':run.get('error')}
+        summary={'backend':run.get('backend'),'device':run.get('device'),'hardware':run.get('hardware'),'exit_code':run.get('exit_code'),'collected_nodes':len(set(run.get('collected',[]))),'call_results':dict(counts),'versions':run.get('versions') or {k:v for k,v in run.items() if k.endswith('_version')},'upstream_commit':run.get('upstream_commit'),'framework_source_commit':run.get('framework_source_commit'),'compat_source_commit':run.get('compat_source_commit'),'fallback_before':run.get('fallback_before'),'fallback_after':run.get('fallback_after'),'placement_scope':run.get('placement_scope'),'command':run.get('command'),'error':run.get('error')}
         for field,value in summary.items():lines.append('| '+field+' | '+inline(value)+' |')
         lines+=['',('Original selected nodes:' if english else '原始选定节点：'),'']+['- `'+inline(node)+'`' for node in run.get('collected',[])]+['']
-    return '\n'.join(lines)+'\n'
+    return '\n'.join(lines).rstrip()+'\n'

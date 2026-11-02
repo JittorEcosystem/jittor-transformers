@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from upstream_inventory import check, ROOT
 from feature_inventory import refresh, sections
+import framework_identity
 
 DEVICES=('cpu','cuda','rocm','ascend')
 
@@ -13,7 +14,12 @@ def validate_evidence(record, case, device, lock):
         raise ValueError('evidence backend/device differs from claim')
     if record.get('upstream_commit')!=lock['commit']:
         raise ValueError('evidence has a different upstream commit')
+    if record.get('framework_payload_sha256')!=framework_identity.expected_digests():raise ValueError('framework runtime payload differs')
     config=json.loads((ROOT/'compatibility.json').read_text())
+    wheel=json.loads((ROOT/'upstream/runtime-wheel.json').read_text())
+    if record.get('versions',{}).get('transformers')!=wheel['version'] or record.get('upstream_runtime_files_sha256')!=wheel['files']:
+        raise ValueError('installed upstream version or complete payload differs')
+    if record.get('compat_source_commit')!=config['framework_source'].get('compat_commit',config['framework_source']['commit']):raise ValueError('compat source differs')
     if record.get('framework_source_commit')!=config['framework_source']['commit']:
         raise ValueError('framework source differs from the declared integration')
     if record.get('versions',{}).get(config['package'])!=config['version']:

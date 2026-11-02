@@ -9,10 +9,11 @@ Integrate a pinned **Transformers** release with **Jittor + jittor-compat**. Aft
 | Component | Compatible version |
 |---|---|
 | Transformers | 5.9.0 |
-| Jittor / jittor-compat | 2.0.2 |
+| Jittor core | 2.0.2 / `0a23c24` |
+| jittor-compat | 2.0.2 / `f175b12` |
 | Adapter | 2.0.0.dev1 (development release) |
 
-**78 host contract and tool tests pass**. No official candidate runtime tests, numerical device acceptance or performance results have been recorded. The [feature and hardware support matrix](docs/support.en.md) combines one unit-test summary with executable examples.
+**125 host contract/tool tests and 9 official CPU ModelOutput/PyTree tests pass**, with the same selection also passing in an independent native PyTorch reference. The [feature and hardware support matrix](docs/support.en.md) combines one unit-test summary with executable examples.
 
 ## Getting started
 

@@ -48,6 +48,11 @@ def check(update=False):
     compat = json.loads((ROOT/'compatibility.json').read_text())
     if compat['upstream']['default_version'] != lock['version']:
         raise ValueError('snapshot version differs from installation default')
+    wheel=json.loads((ROOT/'upstream/runtime-wheel.json').read_text())
+    if wheel['version']!=lock['version']:raise ValueError('runtime wheel version differs from source snapshot')
+    for name,digest in lock['files'].items():
+        if name.startswith('src/transformers/') and wheel['files'].get(name.removeprefix('src/transformers/'))!=digest:
+            raise ValueError('runtime wheel differs from selected original source: '+name)
     catalog = derive(snapshot, lock)
     path = ROOT/'upstream/catalog.json'
     if update:

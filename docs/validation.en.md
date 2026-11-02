@@ -8,9 +8,11 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 ## Unit tests and current acceptance
 
-Recorded host: 78 passed, 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only; no numerical or device acceptance.
+Recorded host: 125 passed, 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only; no numerical or device acceptance.
 
-Official candidate records: 0; recorded node executions: 0.
+Official candidate records: 1; recorded node executions: 9.
+
+Native reference only: 9 official nodes passed.
 
 Run `python tools/run_host_tests.py`; use [testing and reproduction commands](testing.en.md) for official executions and their limits.
 
@@ -20,7 +22,7 @@ Run `python tools/run_host_tests.py`; use [testing and reproduction commands](te
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | official:test:tests/utils/test_model_output.py; test_nodes: tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree; hardware: AMD EPYC 9554 64-Core Processor | Partially verified | [Execution summary](#execution-official-test-tests-utils-test-model-output-py-cpu) | Other configurations |
 | CUDA | No configuration recorded | Unverified | — | All configurations unverified |
 | ROCM | No configuration recorded | Unverified | — | All configurations unverified |
 | ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
@@ -380,4 +382,36 @@ Run `python tools/run_host_tests.py`; use [testing and reproduction commands](te
 
 ## Execution summaries
 
-No official candidate execution is registered.
+<a id="execution-official-test-tests-utils-test-model-output-py-cpu"></a>
+
+### official:test:tests/utils/test_model_output.py:cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 9554 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 9 |
+| call_results | passed: 9 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 1.26.4; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; peft: 0.18.1; accelerate: 1.10.1; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | f175b127ef388f13f5f9c28c4acfbcd93cdcfdd0 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+Original selected nodes:
+
+- `tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_set_keys`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree`

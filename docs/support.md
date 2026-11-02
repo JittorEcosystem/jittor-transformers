@@ -8,7 +8,7 @@
 
 | 任务 | CPU | CUDA | ROCm | Ascend |
 |---|---|---|---|---|
-| [单测](testing.md) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
+| [单测](testing.md) | [部分验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
 | [三维并行](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/3D_parallel.py) | [未验证](validation.md#examples-3d-parallel-py) | [未验证](validation.md#examples-3d-parallel-py) | [未验证](validation.md#examples-3d-parallel-py) | [未验证](validation.md#examples-3d-parallel-py) |
 | [三维并行检查](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/3d_parallel_checks.py) | [未验证](validation.md#examples-pytorch-3d-parallel-checks-py) | [未验证](validation.md#examples-pytorch-3d-parallel-checks-py) | [未验证](validation.md#examples-pytorch-3d-parallel-checks-py) | [未验证](validation.md#examples-pytorch-3d-parallel-checks-py) |
 | [音频分类](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/audio-classification) | [未验证](validation.md#examples-pytorch-audio-classification) | [未验证](validation.md#examples-pytorch-audio-classification) | [未验证](validation.md#examples-pytorch-audio-classification) | [未验证](validation.md#examples-pytorch-audio-classification) |

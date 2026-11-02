@@ -2,6 +2,8 @@
 import argparse
 import json
 import os
+import shutil
+import tempfile
 from pathlib import Path
 import sys
 
@@ -65,10 +67,15 @@ def main():
             record.update(identity)
             import pytest
             snapshot=ROOT/'upstream'/lock['snapshot']
-            os.chdir(snapshot)
-            sys.path.insert(0,str(snapshot))
-            sys.path.insert(0,str(snapshot/'tests'))
-            code=int(pytest.main(['-q','-o','addopts=','-p','no:cacheprovider',*nodes],plugins=[evidence]))
+            with tempfile.TemporaryDirectory(prefix='transformers-official-',dir=output.parent) as temp:
+                stage=Path(temp)
+                shutil.copytree(snapshot/'tests',stage/'tests')
+                for name in ('conftest.py','pyproject.toml'):
+                    shutil.copy2(snapshot/name,stage/name)
+                os.chdir(stage)
+                sys.path.insert(0,str(stage))
+                sys.path.insert(0,str(stage/'tests'))
+                code=int(pytest.main(['-q','-c','pyproject.toml','-p','xdist.plugin','-p','pytest_env.plugin','-p','no:cacheprovider',*nodes],plugins=[evidence]))
             if code==0 and not has_passing_call(evidence.reports):
                 code=1
                 record['error']='No actual passing test call; skips/xfails are not execution evidence'
