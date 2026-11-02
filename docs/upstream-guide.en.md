@@ -8,4 +8,4 @@ Reuse upstream documentation; this repository explains only Jittor setup and val
 - [Pipelines](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/main_classes/pipelines.md)
 - [Model catalog](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/model_doc/auto.md)
 
-[Discovered official tests/features](../upstream/catalog.json) are candidates for acceptance, not a list of supported capabilities.
+[Official source inventory](../upstream/catalog.json) lists the original upstream tests and feature declarations.

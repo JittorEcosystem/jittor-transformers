@@ -8,4 +8,4 @@
 - [Pipelines](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/main_classes/pipelines.md)
 - [Model catalog](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/docs/source/en/model_doc/auto.md)
 
-[自动发现的官方测试/功能](../upstream/catalog.json) 是待验收候选，不是已支持功能列表。
+[自动发现的官方测试/功能](../upstream/catalog.json) 列出原始上游测试与功能声明。

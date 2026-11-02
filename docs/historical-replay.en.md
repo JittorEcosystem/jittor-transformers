@@ -25,8 +25,8 @@ python tools/provision_replay.py --state /path/outside/checkout/transformers-rep
 ```
 
 The provisioner creates separate candidate and genuine PyTorch environments, pins Torch 2.11.0+cpu, verifies upstream source/wheel identity and executes the complete numerical gate.
-This historical profile explicitly selects admitted Transformers 4.56.2 over the project's default 5.9.0 dependency choice; default installation is unchanged.
-A weekly CPU workflow runs this entry point and uploads raw evidence as CI artifacts. Numerical failures never become host-only successes.
+This profile uses Transformers 4.56.2 in an independent environment.
+A weekly CPU workflow runs this entry point and uploads raw evidence as CI artifacts.
 
 ## Manual CPU / CUDA
 
