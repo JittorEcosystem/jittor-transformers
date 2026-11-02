@@ -34,6 +34,8 @@ These controlled cases validate private adapter and tooling boundaries only; the
 - `loading`: Checkpoint loading
 - `training`: Training/backward
 
+**Representative-configuration acceptance**: Before execution, choose a representative script, model/checkpoint, dtype, device, tolerances and target acceptance level that the current hardware can run, then compare against an independent native PyTorch reference with the same configuration. Metric tasks may omit a model/checkpoint but must identify the metric, inputs and state. Passing every script or model in a directory is not required. Unselected configurations or those without suitable hardware remain unverified, are not failures and do not block acceptance of the selected representative configuration. A pass applies only to the recorded configuration, not other models. “Partial” describes limited task coverage, not failure of the representative configuration.
+
 ## Migrated manual Qwen3 probes
 
 `tools/probes/run_qwen3_transformers.py` retains the Ascend generation probe. `tools/probes/qwen_logits.py` exports complete CPU logits in separate environments using explicit `--model`, `--backend torch|jittor` and external `--output`. Both pin Transformers **4.56.2** in an environment separate from default 5.9.0 official tests. The Ascend probe selects ACL before import and checks materialized parameter/input/output residency and zero fallback; it no longer uses the obsolete `use_acl` alias to select a backend. Hardware acceptance has not been repeated at the new location; a single export is not numerical parity evidence.

@@ -34,6 +34,8 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 - `loading`: 权重加载
 - `training`: 训练与反向传播
 
+**代表配置验收**：每项任务在运行前选择当前硬件可执行的代表脚本、模型/checkpoint、dtype、device、容差及目标验收等级，并与相同配置的独立原生 PyTorch 参考比较。指标任务可不涉及模型/checkpoint，但须声明具体指标、输入和状态。无需跑通整个目录的所有脚本或模型；未选择或缺少硬件的配置保持未验证，不记为失败，也不阻塞已选代表配置的验收。通过结论仅覆盖记录的配置，不外推其他模型。“部分”表示任务覆盖范围有限，不表示代表配置验收失败。
+
 ## 迁入的手动 Qwen3 探针
 
 `tools/probes/run_qwen3_transformers.py` 保留原昇腾生成探针；`tools/probes/qwen_logits.py` 在独立 CPU 环境导出完整 logits，显式指定 `--model`、`--backend torch|jittor` 和仓外 `--output`。两者固定 Transformers **4.56.2**，与默认 5.9.0 官方测试使用独立环境。昇腾探针在导入前显式选择 ACL，并检查参数、输入、生成结果的实际驻留及零 fallback；旧 `use_acl` 别名不再用于选择后端。仅迁移，尚未在新位置重做硬件验收；单侧导出不是数值对拍通过。
