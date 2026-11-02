@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "interpretation": "Runnable selections, not a support declaration. Original fixtures/conftest retained. Some optional suites may need downloads or extra dependencies.",
+  "suites": {
+    "smoke": [
+      "tests/utils/test_model_output.py::ModelOutputTester"
+    ],
+    "generation": [
+      "tests/generation/test_logits_process.py"
+    ]
+  }
+}

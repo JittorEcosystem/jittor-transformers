@@ -2,14 +2,29 @@
 
 [中文](support.md) · [English](support.en.md)
 
-Version admission is a guard, not a full-library guarantee. The following host contracts are maintained; numerical/device acceptance is unverified for this standalone distribution.
+Hardware acceptance requires real execution. Host fixture contracts and discovered features do not grant numerical support.
 
-| Scenario | Admitted versions | Host contracts | CPU numerics | CUDA | ROCm | Ascend |
-|---|---|---|---|---|---|---|
-| Import/backend probes | 4.56.2, 5.5.3, 5.9.0, 5.13.0 | Tested | Unverified | Unverified | Unverified | Unverified |
-| Materialized CPU construction policy (opt-in) | 5.9.0 | Tested | Unverified | Unverified | Unverified | Unverified |
-| Qwen3.5 recurrent fallback/source guards | 5.9.0 | Tested | Unverified | Unverified | Unverified | Unverified |
+Current official candidate runs: 0
 
-The Qwen3.5 chunk callable remains upstream; only the recurrent fallback is replaced. Loading contracts use controlled HF excerpts and fake leaves, not model execution.
+| Scenario | CPU | CUDA | ROCm | Ascend |
+|---|---|---|---|---|
+| Model output contracts | Unverified | Unverified | Unverified | Unverified |
+| Generation/logits policy | Unverified | Unverified | Unverified | Unverified |
+| Causal model generation | Unverified | Unverified | Unverified | Unverified |
+| Sequence classification | Unverified | Unverified | Unverified | Unverified |
+| Checkpoint loading | Unverified | Unverified | Unverified | Unverified |
+| Training/backward | Unverified | Unverified | Unverified | Unverified |
 
-For each new claim, complete `support/case.template.json` with exact upstream commit, test nodes, model/precision, device hardware and raw result references. Never copy support across chips.
+## Host contracts
+
+64 passed; 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only.
+
+## Discovering feature breadth
+
+Pinned upstream discovery: documentation=1261, static_registry=1589, test_module=954
+
+The [catalog](../upstream/catalog.json) is generated from original test paths, documentation and available static registry declarations. Entries overlap; they are neither collected pytest cases nor a support percentage. See [official tests](testing.en.md) for runnable selections.
+
+CPU/CUDA execution tools are available; ROCm/Ascend execution is not implemented and remains unverified. Even CPU/CUDA availability is not evidence until a real run is recorded.
+
+Maintain scope/results under [support](../support/README.en.md), then regenerate this page. Benchmarks are separate from correctness claims.

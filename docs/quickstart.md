@@ -2,9 +2,14 @@
 
 [中文](quickstart.md) · [English](quickstart.en.md)
 
-使用独立 Python 3.11 环境，在本仓目录执行：
+使用 Python 3.11 和独立环境，在本仓目录、同一个终端执行。已有环境变量可以覆盖默认值；模型、缓存与结果均放仓外。
 
 ```bash
+export STATE="${STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/jittor-transformers}"
+VENV_DIR="${VENV_DIR:-$STATE/venv}"
+export JITTOR_HOME="$STATE/jittor"
+export TMPDIR="$STATE/tmp"
+mkdir -p "$JITTOR_HOME" "$TMPDIR"
 python3.11 -m venv "$VENV_DIR"
 "$VENV_DIR/bin/python" -m pip install .
 export PATH="$VENV_DIR/bin:$PATH"
@@ -12,11 +17,20 @@ python -m pip check
 python -m jittor.compat.shim.deploy --target "$STATE/shim"
 export PYTHONPATH="$STATE/shim${PYTHONPATH:+:$PYTHONPATH}"
 export JITTOR_TORCH_SHIM=1 JITTOR_TORCH_KEEP_HOME=1
-export JITTOR_HOME="$STATE/jittor"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export JT_BACKEND=cpu
 ```
 
-执行前将 `VENV_DIR`、`STATE` 设为仓外目录。安装会取得固定版本的框架与下游依赖。设备通过框架配置选择；此配置步骤本身不授予硬件支持。
+安装自动取得固定的框架源码和上游版本，插件自动发现。默认先使用 CPU；CUDA 需要完整配套 SDK，并在导入前设置 `JT_BACKEND=cuda`、`CUDA_HOME`、`JT_BUILD_NVCC_PATH="$CUDA_HOME/bin/nvcc"` 及分配给你的 `CUDA_VISIBLE_DEVICES`。配置步骤不等于硬件验收。
 
-启用前端后照常使用官方库，已安装的插件会被自动发现。
+Transformers 5.9.0 的 materialized 权重加载策略需要在导入前显式开启：
 
-如需启用源码锁定的 5.9.0 materialized-loading 策略，在前端注册前设置 `JITTOR_TRANSFORMERS_MATERIALIZED_INIT=1`。构造过程使用真实 CPU 存储，不是 meta 设备支持；量化、DeepSpeed、hub kernels、远程/自定义加载器与被修改的构造策略会被拒绝或不在支持范围。
+```bash
+export JITTOR_TRANSFORMERS_MATERIALIZED_INIT=1
+export MODEL_DIR="${MODEL_DIR:-$STATE/models/Qwen3-0.6B}"
+python examples/generate.py --model "$MODEL_DIR" --backend jittor --device cpu
+```
+
+该路径必须已有完整权重、配置与 tokenizer，不自动下载模型。materialized 构造使用真实 CPU 存储，不是 meta 支持；自定义加载器、量化和 hub kernels 不在此策略内。
+
+API 用法见[官方教程](upstream-guide.md)，当前边界见[支持表](support.md)。原生 PyTorch 参考侧必须使用另一套环境，不继承候选的 shim 路径。

@@ -1,18 +1,18 @@
-# Development and tests
+# Development and maintenance
 
 [中文](development.md) · [English](development.en.md)
 
-Only library-private policy belongs here. General operators belong in Jittor, public Torch semantics and plugin mechanisms in jittor-compat. Preserve version/source hashes and rollback ownership.
+Runtime/private library policies belong here; generic math and Torch semantics belong in Jittor/compat. Keep version/source guards and ownership rollback. Reuse the official API, not another inference interface.
 
 ```bash
-python -m pip install pytest==7.4.4 build setuptools wheel
+python tools/upstream_inventory.py
+python tools/support_matrix.py
 python tools/run_host_tests.py
 python -m build --outdir "$ARTIFACT_DIR"
 python tools/check_package.py "$ARTIFACT_DIR"
 ```
 
-Host tests locate installed `jittor-compat` without importing native Jittor. An explicit `JITTOR_COMPAT_SOURCE` may select its package source; no sibling checkout is guessed. Fixtures are controlled inputs, not original upstream test suites. CI runs only host and packaging checks.
 
-Keep raw logs, artifacts and JIT caches outside the checkout. Separate candidate/reference interpreters and device caches; only real execution on the named hardware can update device support.
+The host runner uses installed `jittor-compat`, or an explicit `JITTOR_COMPAT_SOURCE`, without native initialization. New tools have negative tests for snapshot corruption, wrong runtime/device, fallback, missing test execution and invalid evidence. CI checks these tools and built wheel/sdist boundaries.
 
-Current host validation: **36 passed**, zero skips, Python 3.11 with pytest 7.4.4 and the pinned compatibility source. Reproduce with `python tools/run_host_tests.py`; this count includes packaging/import and boundary contracts, not just downstream behavior.
+Upgrade upstream by importing original files from an exact commit, preserving license headers and fixtures, rebuilding the SHA-256 lock and discovery catalog, then invalidating affected support records. `python tools/upstream_inventory.py --update` only rebuilds the catalog after byte verification; it does not approve changed source bytes. Reports and benchmark artifacts stay outside this checkout.
