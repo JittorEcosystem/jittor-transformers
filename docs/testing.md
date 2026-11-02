@@ -33,3 +33,7 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 - `classification`: 序列分类
 - `loading`: 权重加载
 - `training`: 训练与反向传播
+
+## 迁入的手动 Qwen3 探针
+
+`tools/probes/run_qwen3_transformers.py` 保留原昇腾生成探针；`tools/probes/qwen_logits.py` 在独立 CPU 环境导出完整 logits，显式指定 `--model`、`--backend torch|jittor` 和仓外 `--output`。两者固定 Transformers **4.56.2**，与默认 5.9.0 官方测试使用独立环境。昇腾探针在导入前显式选择 ACL，并检查参数、输入、生成结果的实际驻留及零 fallback；旧 `use_acl` 别名不再用于选择后端。仅迁移，尚未在新位置重做硬件验收；单侧导出不是数值对拍通过。

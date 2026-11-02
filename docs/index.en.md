@@ -8,3 +8,5 @@
 - [Benchmarks](benchmarks.en.md)
 - [Official tutorials](upstream-guide.en.md)
 - [Maintenance](development.en.md)
+
+- [Complete pinned-version numerical replay](historical-replay.en.md)
