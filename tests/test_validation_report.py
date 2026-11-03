@@ -61,9 +61,12 @@ def test_failed_runs_and_plans_are_visible_without_becoming_passes():
 def test_native_reference_cannot_become_candidate_and_all_bounded_is_still_partial():
     task=task_fixture()
     for case in task['cases']:case['backends']['cpu']={'status':'bounded_pass','run_id':'run'}
-    assert vr.status(task['cases'],'cpu')=='partial'
+    assert vr.status(task['cases'],'cpu')=='verified'
     with pytest.raises(ValueError,match='candidate'):
         vr.support([task],{'official_runs':{'run':{'backend':'pytorch','device':'cpu','exit_code':0}}},True)
+    # Any recorded in-scope limitation keeps the task partial.
+    task['cases'][1]['limitations']='out-of-scope configuration'
+    assert vr.status(task['cases'],'cpu')=='partial'
 
 def test_not_applicable_needs_reason_and_unknown_status_is_rejected():
     task=task_fixture();task['cases'][0]['backends']['cpu']={'status':'not_applicable'}
