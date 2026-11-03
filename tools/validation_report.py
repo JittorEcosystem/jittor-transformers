@@ -43,14 +43,30 @@ def make_tasks(scope,lock,names):
 def runs(results):return results.get('official_runs',results.get('runtime_runs',{}))
 def registered(cases,device):
     return [case for case in cases if claim(case,device)['status']!='unverified' or claim(case,device).get('selection') or claim(case,device).get('run_id') or case.get('limitations')]
+def task_complete(cases):
+    # The declared representative scope is fully covered when no in-scope
+    # limitation is recorded. Device availability is judged per cell: an absent
+    # accelerator must not block a CPU/CUDA configuration whose own evidence
+    # passes, so other devices are deliberately not consulted here.
+    return not any(case.get('limitations') for case in cases)
 def status(cases,device):
     states={claim(c,device)['status'] for c in cases}
-    if states&PASS:return 'partial'
+    claimed=states-{'unverified'}
+    if claimed&PASS:
+        # An example task whose declared representative configuration is fully
+        # covered shows Verified; unverified variants are outside that declared
+        # scope and any recorded limitation keeps the task partial. The
+        # unit-test aggregate spans the whole official corpus, so it is never
+        # promoted this way.
+        if (claimed<=PASS and task_complete(cases) and cases
+                and all(case.get('group')=='examples' for case in cases)):
+            return 'verified'
+        return 'partial'
     # A failure or incompatibility in one selected configuration is not a task-wide conclusion.
     if states and len(states)==1 and next(iter(states)) in {'not_applicable','blocked'}:return next(iter(states))
     return 'unverified'
 def label(state,english):
-    labels={'partial':('部分验证','Partially verified'),'unverified':('未验证','Unverified'),'blocked':('阻塞','Blocked'),'unsupported':('未支持','Unsupported'),'not_applicable':('不适用','Not applicable'),'failed':('失败','Failed')}
+    labels={'verified':('验证','Verified'),'partial':('部分验证','Partially verified'),'unverified':('未验证','Unverified'),'blocked':('阻塞','Blocked'),'unsupported':('未支持','Unsupported'),'not_applicable':('不适用','Not applicable'),'failed':('失败','Failed')}
     return labels[state][int(english)]
 def validate(tasks,results):
     records=runs(results)
@@ -63,6 +79,7 @@ def validate(tasks,results):
                 if c.get('run_id') and not run:raise ValueError('Missing execution record')
                 if c['status'] in PASS and (not run or run.get('backend')!='jittor' or run.get('device')!=device or run.get('exit_code')!=0):raise ValueError('Accepted record is not matching candidate execution')
                 if c['status']=='not_applicable' and not (case.get('limitations') or c.get('scope')):raise ValueError('Not applicable requires a reason')
+                if c['status']=='blocked' and not c.get('scope'):raise ValueError('Blocked status requires a reason')
 
 def support(tasks,results,english):
     validate(tasks,results);suffix='.en' if english else ''
@@ -92,7 +109,7 @@ def validation(tasks,results,english,preface=''):
             if not cases:
                 lines.append('| '+DEVICE_NAMES[device]+' | '+('No configuration recorded' if english else '尚未登记配置')+' | '+label('unverified',english)+' | — | '+('All configurations unverified' if english else '全部配置未验证')+' |');continue
             for case in cases:
-                c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state='partial' if c['status'] in PASS else c['status']
+                c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state=('verified' if c['status'] in PASS and task_complete(task['cases']) and task['cases'] and all(x.get('group')=='examples' for x in task['cases']) else 'partial') if c['status'] in PASS else c['status']
                 if run and run.get('exit_code') not in (None,0):state='failed'
                 selected={k:c[k] for k in ('selection','scope','test_nodes','hardware') if c.get(k)}
                 selected.update({k:case[k] for k in ('models','parameters','oracle','tolerances') if case.get(k)})
