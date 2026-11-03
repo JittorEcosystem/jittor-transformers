@@ -1169,7 +1169,7 @@
     }
   },
   "jittor-compat": {
-    "commit": "35e1651bab0a81bc60ef10d319770a51cf0b7685",
+    "commit": "45b9842a47fd050f8817a416bf920e3d78dc38ae",
     "files": {
       "__init__.py": "47970d6ecfa5b44aec048a42fa76163e44859e9d1a41860e4b7afc6c3b377a43",
       "_aliases.py": "4daadba7e2e2d134cc92b3b679de50abc465f9db066426c92b67c867c0feb58b",
@@ -1280,7 +1280,7 @@
       "torch/installers/core.py": "f04edc41864a767f705be98f6d1462edf5f26b0b3acf437b2d4887c697bf5322",
       "torch/installers/cuda/__init__.py": "86a4f521482159f8dccb6615b858cf262539c7febd89f10e10260180444bb711",
       "torch/installers/cuda/api.py": "fcd39093763e93a43aef85fdef1be6ea6a87465e3be65a4cfaeb326206919485",
-      "torch/installers/cuda/bindings.py": "32059cf4f95bce32ce8ce0225e1f057b9d39681c8dc536b6bb97d397850c4330",
+      "torch/installers/cuda/bindings.py": "46d1e5d3095cce837a012ae154a1e7fb8c54abb276ba1df70896478293d607a9",
       "torch/installers/data.py": "eb30c9085f651a090d863a87a6f327d2e826ef9a9eb2b40b4b57361151494826",
       "torch/installers/distributed.py": "bc4e7aaab0c3233d3a6bb5f2ca2922f08eb799de4cb1d912500c68bdccff5d44",
       "torch/installers/distributions.py": "f6f81d2e2c04693935d90a1b7a4adb31e88cf18d7d4cccb73ed56812bee34e9d",
@@ -1295,7 +1295,7 @@
       "torch/installers/nn/norm_utils.py": "5adf8202aa247266ecc10f8b25f49893ac66d16ac5a63c374db03f6264bdb9f3",
       "torch/installers/nn/parity.py": "2b3e7ca0dd051049f74f96f2ea83557b409a6b6994088ad7e017304e6b61053f",
       "torch/installers/nn/rnn.py": "9196dc5f9169679a3c9566ea75d79769925196917cc40baef88da2937e3e0811",
-      "torch/installers/nn_init.py": "03d5b56e0f71462abfe8e9aacb7d327799b0ba294fae3c2dc27200c8e7969616",
+      "torch/installers/nn_init.py": "e8bcd3e7c1e222564e79a0ec3652fdff103b5c26b43ed1038640539b885006d4",
       "torch/installers/npu.py": "051c8ac0761cce4bdf88fcdb9dc0f3b86e276b24c5cc05d86ea940e1f87d4c8c",
       "torch/installers/numerical/__init__.py": "7a6d7aa34fe8c4e65f1078de79fd4eda4b0a980b70c0548b078bfb7f97406370",
       "torch/installers/numerical/batching.py": "69dcb089c4faa4440ffc1b0fd2f7c21c2230b617a29af85adb563995b185e2aa",
@@ -1310,7 +1310,7 @@
       "torch/installers/numerical/shape.py": "492480a977de5ec009fdc8df5d7ffd9b71b607634a4a35d28ec0b62443261e65",
       "torch/installers/numerical/signal.py": "290adc5d9cc885c755321fd404b074a4e7f6a3cbdf18cc9a8722eedb8f479a48",
       "torch/installers/numerical/sparse.py": "b95a4c8f3709f6d5422e70ed1d1204e0caeb97307808cc63b4984a6728432dcd",
-      "torch/installers/tensor/__init__.py": "0c660344fb35102b9630e9177d0c5e2fa1022ef566021bf76a39c7ff2dcd98ec",
+      "torch/installers/tensor/__init__.py": "04a48f3991c917e8232e63e6aadd941a4d4d646a2579ed2561382e5de550f295",
       "torch/installers/tensor/arithmetic.py": "18e59e22558d6eef229e0ed34ae58cf8b40b324f7708ff213aa30c2087d71a92",
       "torch/installers/tensor/autograd_api.py": "ce91098a3188dcd54fd67fd6c9bb679e92a473e402201935fe335b679422d834",
       "torch/installers/tensor/distributed.py": "b94974b50db7125c05114bdcc326ddf2de34a3bd2c5786781f4bd5df648d1011",
