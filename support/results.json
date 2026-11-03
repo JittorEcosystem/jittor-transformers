@@ -88891,13 +88891,13 @@
         "/home/yizhang/.local/state/jittor-transformers/cb_example_local.py",
         "cpu"
       ],
-      "script": "upstream/transformers/examples/pytorch/continuous_batching.py workflow (AutoModelForCausalLM.generate_batch + ContinuousBatchingConfig + GenerationConfig) with the hardcoded Hub model id replaced by the local Qwen3-0.6B checkpoint and fixed prompts",
+      "script": "upstream/transformers/examples/pytorch/continuous_batching.py workflow (AutoModelForCausalLM.generate_batch + ContinuousBatchingConfig + GenerationConfig) with the Hub model id replaced by the local Qwen3-0.6B checkpoint and fixed prompts",
       "model": "/home/yizhang/.cache/jittor-models/Qwen3-0.6B",
-      "output": "requests done 2 OUTPUT: The capital of France is Instructions@@ OUTPUT: Once there is a problem in the market, antique le system thereQuestionelleurrence CB_WORKFLOW_OK cpu",
-      "log": "/home/yizhang/.local/state/jittor-transformers/logs/cb-example-cpu.log",
-      "job_id": "login-cscg-qh00",
-      "node": "cscg-qh00",
-      "hardware": "AMD EPYC 9554 64-Core Processor (cscg-qh00 login node)",
+      "output": "-ed OUTPUT: Once there is a problem in the market, antique le system thereQuestionelleurrence CB_WORKFLOW_OK cpu CB_EXIT=0",
+      "log": "/home/yizhang/.local/state/jittor-transformers/logs/cb-example-cpu-slurm.log",
+      "job_id": "153486",
+      "node": "cscg-qh17",
+      "hardware": "AMD EPYC 7543 32-Core Processor",
       "upstream_commit": "0a2757da521a7a49b8143d9e0c938f08747d682e",
       "compat_source_commit": "13d618abf7db05a11ac881ed419a97bab1320d2b",
       "framework_payload_sha256": {
@@ -88905,7 +88905,7 @@
         "jittor-compat": "5541cd1a12270b9e3c4aa5cbad77628d83c3f15e3c82e16177792e82cee87350"
       },
       "fallback": "not measured (manual workflow run outside the guarded runner)",
-      "scope": "L1 workflow: official continuous-batching example API (model.generate_batch with ContinuousBatchingConfig) accepted two prompts and returned 8 generated tokens per request with the local Qwen3-0.6B checkpoint, exit 0. A CUDA attempt on RTX 4090 was OOM-killed during weight load on the shared node (logs/cb-example-cuda.log), so no CUDA claim is made."
+      "scope": "L1 workflow: documented continuous_batching.py generate_batch workflow with Qwen3-0.6B and two fixed prompts"
     }
   }
 }
