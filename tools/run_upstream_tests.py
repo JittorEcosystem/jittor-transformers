@@ -1,5 +1,6 @@
 """Run byte-preserved official tests in an independently installed runtime."""
 import argparse
+import importlib.util
 import json
 import os
 import shutil
@@ -77,6 +78,17 @@ def main():
                 # snapshot carries it so imports resolve as upstream does.
                 if (snapshot/'utils').is_dir():
                     shutil.copytree(snapshot/'utils',stage/'utils')
+                # Some official tests import the repository source tree
+                # directly (tests/pipelines/test_pipelines_common.py loads
+                # <root>/src/transformers). The snapshot deliberately carries
+                # only the static registry inputs and the installed wheel
+                # supplies the runtime, so alias the installed package there.
+                if not (snapshot/'src/transformers/__init__.py').is_file():
+                    spec = importlib.util.find_spec('transformers')
+                    locations = list(spec.submodule_search_locations or ()) if spec else []
+                    if locations:
+                        (stage/'src').mkdir(exist_ok=True)
+                        (stage/'src/transformers').symlink_to(locations[0], target_is_directory=True)
                 os.chdir(stage)
                 sys.path.insert(0,str(stage))
                 sys.path.insert(0,str(stage/'tests'))
