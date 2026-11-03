@@ -94,3 +94,14 @@ def test_task_tables_precede_host_execution_overview():
         text=vr.validation(tasks,results,english,'HOST_EXECUTION_OVERVIEW')
         assert text.index('<a id="unit-tests">')<text.index('<a id="execution-results">')<text.index('HOST_EXECUTION_OVERVIEW')
         for key in vr.runs(results):assert vr.anchor(key) in text
+
+
+def test_device_labels_and_support_introduction_follow_shared_template():
+    tasks,results=inputs()
+    for english in (False,True):
+        matrix=vr.support(tasks,results,english)
+        ledger=vr.validation(tasks,results,english)
+        assert '| CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |' in matrix
+        for name in ('CPU','NVIDIA / CUDA','AMD / ROCm','Ascend'):
+            assert '| '+name+' |' in ledger
+        assert ('Click a device status to see selected configurations and results.' if english else '点击芯片状态查看已测配置与结果。') in matrix

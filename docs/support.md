@@ -2,11 +2,11 @@
 
 [中文](support.md) · [English](support.en.md)
 
-每项任务按代表配置验收。未验证配置待验收；部分验证的配置范围见验证记录。
+点击芯片状态查看已测配置与结果。
 
 [验证记录](validation.md) · [测试与验收规则](testing.md)
 
-| 任务 | CPU | CUDA | ROCm | Ascend |
+| 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
 | [单测](testing.md) | [部分验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
 | [三维并行](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/3D_parallel.py) | [未验证](validation.md#examples-3d-parallel-py) | [未验证](validation.md#examples-3d-parallel-py) | [未验证](validation.md#examples-3d-parallel-py) | [未验证](validation.md#examples-3d-parallel-py) |

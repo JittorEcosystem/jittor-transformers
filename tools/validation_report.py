@@ -3,6 +3,7 @@ import json
 import re
 from collections import defaultdict, Counter
 DEVICES=('cpu','cuda','rocm','ascend')
+DEVICE_NAMES={'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}
 PASS={'supported','partial','bounded_pass'}
 STATES=PASS|{'unverified','blocked','unsupported','not_applicable','failed'}
 def anchor(value):return re.sub('[^a-z0-9]+','-',value.lower()).strip('-')
@@ -67,9 +68,9 @@ def validate(tasks,results):
 def support(tasks,results,english):
     validate(tasks,results);suffix='.en' if english else ''
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',
-           ('Each task is verified using a representative configuration. Unverified configurations are pending; partial verification covers the configurations listed in the validation record.' if english else '每项任务按代表配置验收。未验证配置待验收；部分验证的配置范围见验证记录。'),'',
+           ('Click a device status to see selected configurations and results.' if english else '点击芯片状态查看已测配置与结果。'),'',
            '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md)','',
-           '| '+('Task' if english else '任务')+' | CPU | CUDA | ROCm | Ascend |','|---|---|---|---|---|']
+           '| '+('Task' if english else '任务')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|---|']
     for task in tasks:
         title=task['title']['en' if english else 'zh'];url=task['url'] or 'testing'+suffix+'.md'
         cells=['['+label(status(task['cases'],device),english)+'](validation'+suffix+'.md#'+anchor(task['id'])+')' for device in DEVICES]
@@ -90,14 +91,14 @@ def validation(tasks,results,english,preface=''):
         for device in DEVICES:
             cases=registered(task['cases'],device)
             if not cases:
-                lines.append('| '+device.upper()+' | '+('No configuration recorded' if english else '尚未登记配置')+' | '+label('unverified',english)+' | — | '+('All configurations unverified' if english else '全部配置未验证')+' |');continue
+                lines.append('| '+DEVICE_NAMES[device]+' | '+('No configuration recorded' if english else '尚未登记配置')+' | '+label('unverified',english)+' | — | '+('All configurations unverified' if english else '全部配置未验证')+' |');continue
             for case in cases:
                 c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state='partial' if c['status'] in PASS else c['status']
                 if run and run.get('exit_code') not in (None,0):state='failed'
                 selected={k:c[k] for k in ('selection','scope','test_nodes','hardware') if c.get(k)}
                 selected.update({k:case[k] for k in ('models','parameters','oracle','tolerances') if case.get(k)})
                 evidence='['+('Execution summary' if english else '执行摘要')+'](#execution-'+anchor(c['run_id'])+')' if c.get('run_id') else '—'
-                lines.append('| '+device.upper()+' | '+inline(case.get('id'))+'; '+(inline(selected) if selected else ('Selection not recorded' if english else '未记录选择细节'))+' | '+label(state,english)+' | '+evidence+' | '+inline(case.get('limitations') or ('Other configurations' if english else '其他配置'))+' |')
+                lines.append('| '+DEVICE_NAMES[device]+' | '+inline(case.get('id'))+'; '+(inline(selected) if selected else ('Selection not recorded' if english else '未记录选择细节'))+' | '+label(state,english)+' | '+evidence+' | '+inline(case.get('limitations') or ('Other configurations' if english else '其他配置'))+' |')
         lines.append('')
     lines+=['<a id="execution-results"></a>','','## '+('Execution summaries' if english else '执行摘要'),'']
     records=runs(results)

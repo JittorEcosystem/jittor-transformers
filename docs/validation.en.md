@@ -13,9 +13,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | official:test:tests/utils/test_model_output.py; test_nodes: tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree; hardware: AMD EPYC 9554 64-Core Processor | Partially verified | [Execution summary](#execution-official-test-tests-utils-test-model-output-py-cpu) | Other configurations |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-3d-parallel-py"></a>
 
@@ -26,9 +26,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-3d-parallel-checks-py"></a>
 <a id="examples-pytorch-context-parallel-py"></a>
@@ -45,9 +45,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-audio-classification"></a>
 
@@ -58,9 +58,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-contrastive-image-text"></a>
 
@@ -71,9 +71,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-image-classification"></a>
 
@@ -84,9 +84,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-image-pretraining"></a>
 
@@ -97,9 +97,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-instance-segmentation"></a>
 
@@ -110,9 +110,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-language-modeling"></a>
 
@@ -123,9 +123,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-multiple-choice"></a>
 
@@ -136,9 +136,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-object-detection"></a>
 
@@ -149,9 +149,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-question-answering"></a>
 
@@ -162,9 +162,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-semantic-segmentation"></a>
 
@@ -175,9 +175,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-speech-pretraining"></a>
 
@@ -188,9 +188,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-speech-recognition"></a>
 
@@ -201,9 +201,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-summarization"></a>
 
@@ -214,9 +214,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-text-classification"></a>
 
@@ -227,9 +227,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-text-generation"></a>
 
@@ -240,9 +240,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-token-classification"></a>
 
@@ -253,9 +253,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-translation"></a>
 
@@ -266,9 +266,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-quantization"></a>
 
@@ -279,9 +279,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-run-on-remote-py"></a>
 
@@ -292,9 +292,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-scheduler"></a>
 
@@ -305,9 +305,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-training"></a>
 
@@ -318,9 +318,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="execution-results"></a>
 

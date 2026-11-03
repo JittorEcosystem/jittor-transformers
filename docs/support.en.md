@@ -2,11 +2,11 @@
 
 [中文](support.md) · [English](support.en.md)
 
-Each task is verified using a representative configuration. Unverified configurations are pending; partial verification covers the configurations listed in the validation record.
+Click a device status to see selected configurations and results.
 
 [Validation records](validation.en.md) · [Testing and acceptance rules](testing.en.md)
 
-| Task | CPU | CUDA | ROCm | Ascend |
+| Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
 | [Unit tests](testing.en.md) | [Partially verified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) |
 | [3D parallelism](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/3D_parallel.py) | [Unverified](validation.en.md#examples-3d-parallel-py) | [Unverified](validation.en.md#examples-3d-parallel-py) | [Unverified](validation.en.md#examples-3d-parallel-py) | [Unverified](validation.en.md#examples-3d-parallel-py) |
