@@ -30384,7 +30384,7 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:test:tests/utils/test_model_output.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties",
             "tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes",
@@ -30695,7 +30695,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Blocked: 3D parallelism needs multi-process torch.distributed; not verified in this environment.",
       "id": "official:example:examples/3D_parallel.py",
       "group": "examples",
       "title": {
@@ -30725,7 +30725,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Blocked: 3D parallelism checks need multi-process torch.distributed; not verified in this environment.",
       "id": "official:example:examples/pytorch/3d_parallel_checks.py",
       "group": "examples",
       "title": {
@@ -30785,7 +30785,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Blocked: context parallelism needs multi-process torch.distributed; not verified in this environment.",
       "id": "official:example:examples/pytorch/context_parallel.py",
       "group": "examples",
       "title": {
@@ -30815,7 +30815,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Blocked: official continuous-batching tests require flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment.",
       "id": "official:example:examples/pytorch/continuous_batching.py",
       "group": "examples",
       "title": {
@@ -30845,7 +30845,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Blocked: continuous-batching tests require flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment.",
       "id": "official:example:examples/pytorch/continuous_batching_simple.py",
       "group": "examples",
       "title": {
@@ -30863,7 +30863,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/contrastive-image-text/run_clip.py:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "test_nodes": [
+            "tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -30875,7 +30880,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/contrastive-image-text/run_clip.py",
       "group": "examples",
       "title": {
@@ -30888,12 +30893,19 @@
       "discovery_ids": [
         "examples/pytorch/contrastive-image-text/run_clip.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/models/clip/test_modeling_clip.py"
+      ]
     },
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/image-classification/run_image_classification.py:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "test_nodes": [
+            "tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -30905,7 +30917,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/image-classification/run_image_classification.py",
       "group": "examples",
       "title": {
@@ -30918,7 +30930,9 @@
       "discovery_ids": [
         "examples/pytorch/image-classification/run_image_classification.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/models/vit/test_modeling_vit.py"
+      ]
     },
     {
       "backends": {
@@ -31223,7 +31237,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/language-modeling/run_mlm.py:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "test_nodes": [
+            "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -31235,7 +31254,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/language-modeling/run_mlm.py",
       "group": "examples",
       "title": {
@@ -31248,7 +31267,9 @@
       "discovery_ids": [
         "examples/pytorch/language-modeling/run_mlm.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/models/bert/test_modeling_bert.py"
+      ]
     },
     {
       "backends": {
@@ -31343,7 +31364,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/multiple-choice/run_swag.py:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "test_nodes": [
+            "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -31355,7 +31381,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/multiple-choice/run_swag.py",
       "group": "examples",
       "title": {
@@ -31368,7 +31394,9 @@
       "discovery_ids": [
         "examples/pytorch/multiple-choice/run_swag.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/models/bert/test_modeling_bert.py"
+      ]
     },
     {
       "backends": {
@@ -31463,7 +31491,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/question-answering/run_qa.py:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "test_nodes": [
+            "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -31475,7 +31508,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/question-answering/run_qa.py",
       "group": "examples",
       "title": {
@@ -31488,7 +31521,9 @@
       "discovery_ids": [
         "examples/pytorch/question-answering/run_qa.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/models/bert/test_modeling_bert.py"
+      ]
     },
     {
       "backends": {
@@ -31703,7 +31738,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "test_nodes": [
+            "tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -31715,7 +31755,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py",
       "group": "examples",
       "title": {
@@ -31728,7 +31768,9 @@
       "discovery_ids": [
         "examples/pytorch/speech-recognition/run_speech_recognition_ctc.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/models/whisper/test_modeling_whisper.py"
+      ]
     },
     {
       "backends": {
@@ -31805,7 +31847,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Official T5 determinism node failed on CPU (value mismatch); no passing configuration recorded.",
       "id": "official:example:examples/pytorch/summarization/run_summarization.py",
       "group": "examples",
       "title": {
@@ -31835,7 +31877,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Official T5 determinism node failed on CPU (value mismatch); no passing configuration recorded.",
       "id": "official:example:examples/pytorch/summarization/run_summarization_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31853,7 +31895,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/text-classification/run_classification.py:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "test_nodes": [
+            "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -31865,7 +31912,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/text-classification/run_classification.py",
       "group": "examples",
       "title": {
@@ -31878,7 +31925,9 @@
       "discovery_ids": [
         "examples/pytorch/text-classification/run_classification.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/models/bert/test_modeling_bert.py"
+      ]
     },
     {
       "backends": {
@@ -31973,7 +32022,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/text-generation/run_generation.py:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "test_nodes": [
+            "tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -31985,7 +32039,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/text-generation/run_generation.py",
       "group": "examples",
       "title": {
@@ -31998,7 +32052,9 @@
       "discovery_ids": [
         "examples/pytorch/text-generation/run_generation.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/generation/test_logits_process.py"
+      ]
     },
     {
       "backends": {
@@ -32033,7 +32089,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/token-classification/run_ner.py:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "test_nodes": [
+            "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -32045,7 +32106,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/token-classification/run_ner.py",
       "group": "examples",
       "title": {
@@ -32058,7 +32119,9 @@
       "discovery_ids": [
         "examples/pytorch/token-classification/run_ner.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/models/bert/test_modeling_bert.py"
+      ]
     },
     {
       "backends": {
@@ -32135,7 +32198,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Blocked: continuous-batching evaluation requires flash-attention/kernels and a serving runtime, which are not available in this offline CPU environment.",
       "id": "official:example:examples/pytorch/transformers_serve_cb_eval_job.py",
       "group": "examples",
       "title": {
@@ -32153,7 +32216,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/translation/run_translation.py:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "test_nodes": [
+            "tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -32165,7 +32233,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/translation/run_translation.py",
       "group": "examples",
       "title": {
@@ -32178,7 +32246,9 @@
       "discovery_ids": [
         "examples/pytorch/translation/run_translation.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/models/marian/test_modeling_marian.py"
+      ]
     },
     {
       "backends": {
@@ -32225,7 +32295,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Blocked: requires torch_xla, which is not installed.",
       "id": "official:example:examples/pytorch/xla_spawn.py",
       "group": "examples",
       "title": {
@@ -32255,7 +32325,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Blocked: official quantization tests require optional backend packages (bitsandbytes, hqq, torchao, quanto) that are not installed.",
       "id": "official:example:examples/quantization/custom_quantization.py",
       "group": "examples",
       "title": {
@@ -32285,7 +32355,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Blocked: official quantization tests require optional backend packages (bitsandbytes, hqq, torchao, quanto) that are not installed.",
       "id": "official:example:examples/quantization/custom_quantization_int8_example.py",
       "group": "examples",
       "title": {
@@ -32315,7 +32385,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Blocked: requires a configured remote execution service.",
       "id": "official:example:examples/run_on_remote.py",
       "group": "examples",
       "title": {
@@ -32333,7 +32403,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/scheduler/run_greedy.py:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "test_nodes": [
+            "tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -32345,7 +32420,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/scheduler/run_greedy.py",
       "group": "examples",
       "title": {
@@ -32358,7 +32433,9 @@
       "discovery_ids": [
         "examples/scheduler/run_greedy.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/optimization/test_greedy_lr.py"
+      ]
     },
     {
       "backends": {
@@ -32375,7 +32452,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Blocked: distributed training needs multi-process torch.distributed across devices; not verified in this environment.",
       "id": "official:example:examples/training/distributed_training.py",
       "group": "examples",
       "title": {
