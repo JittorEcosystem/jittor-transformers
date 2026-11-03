@@ -103,7 +103,7 @@ def render_details(scope, results, lock, catalog, english=False):
     runs=results['official_runs']
     node_count=sum(len(set(run.get('collected',[]))) for run in runs.values())
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'',
-           '[中文](support.md) · [English](support.en.md)','',
+           '[中文](support.md) · [English](support.en.md)', '', ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
            '## '+('Unit tests and current acceptance' if english else '单测与当前验收'),'',
            (f"Recorded host: {host.get('passed',0)} passed, {host.get('skipped',0)} skipped. Controlled fixtures, package/import boundaries and tool negative tests only; no numerical or device acceptance." if english else f"已记录 Host：{host.get('passed',0)} 项通过、{host.get('skipped',0)} 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。"),'',
            (f'Official candidate records: {len(runs)}; recorded node executions: {node_count}.' if english else f'官方候选端记录：{len(runs)} 份；记录内节点执行数：{node_count}。'),'']

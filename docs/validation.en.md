@@ -2,6 +2,8 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
+Unit tests first; then common workflows, extensions, scaling and specialized tasks.
+
 Generated from the same scope and evidence as the support matrix. Each task has a stable section.
 
 [Support matrix](support.en.md) · [Testing](testing.en.md)
@@ -17,11 +19,232 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
-<a id="examples-3d-parallel-py"></a>
+<a id="examples-pytorch-text-generation"></a>
 
-## 3D parallelism
+## Text generation
 
-[Official task](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/3D_parallel.py)
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-generation)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-language-modeling"></a>
+
+## Language modeling
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-text-classification"></a>
+
+## Text classification
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-question-answering"></a>
+
+## Question answering
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-summarization"></a>
+
+## Summarization
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/summarization)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-translation"></a>
+
+## Translation
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/translation)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-token-classification"></a>
+
+## Token classification
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/token-classification)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-image-classification"></a>
+
+## Image classification
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-classification)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-speech-recognition"></a>
+
+## Speech recognition
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-recognition)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-contrastive-image-text"></a>
+
+## Contrastive image-text learning
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/contrastive-image-text)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-object-detection"></a>
+
+## Object detection
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/object-detection)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-semantic-segmentation"></a>
+
+## Semantic segmentation
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/semantic-segmentation)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-instance-segmentation"></a>
+
+## Instance segmentation
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/instance-segmentation)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-audio-classification"></a>
+
+## Audio classification
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/audio-classification)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-multiple-choice"></a>
+
+## Multiple choice
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/multiple-choice)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-image-pretraining"></a>
+
+## Image pretraining
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-pretraining)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-speech-pretraining"></a>
+
+## Speech pretraining
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-pretraining)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-quantization"></a>
+
+## Quantization
+
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/quantization)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -49,24 +272,11 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
-<a id="examples-pytorch-audio-classification"></a>
+<a id="examples-training"></a>
 
-## Audio classification
+## Distributed training
 
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/audio-classification)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-contrastive-image-text"></a>
-
-## Contrastive image-text learning
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/contrastive-image-text)
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/training)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -75,219 +285,11 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
-<a id="examples-pytorch-image-classification"></a>
+<a id="examples-3d-parallel-py"></a>
 
-## Image classification
+## 3D parallelism
 
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-classification)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-image-pretraining"></a>
-
-## Image pretraining
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-pretraining)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-instance-segmentation"></a>
-
-## Instance segmentation
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/instance-segmentation)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-language-modeling"></a>
-
-## Language modeling
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-multiple-choice"></a>
-
-## Multiple choice
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/multiple-choice)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-object-detection"></a>
-
-## Object detection
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/object-detection)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-question-answering"></a>
-
-## Question answering
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-semantic-segmentation"></a>
-
-## Semantic segmentation
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/semantic-segmentation)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-speech-pretraining"></a>
-
-## Speech pretraining
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-pretraining)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-speech-recognition"></a>
-
-## Speech recognition
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-recognition)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-summarization"></a>
-
-## Summarization
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/summarization)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-text-classification"></a>
-
-## Text classification
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-text-generation"></a>
-
-## Text generation
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-generation)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-token-classification"></a>
-
-## Token classification
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/token-classification)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-translation"></a>
-
-## Translation
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/translation)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-quantization"></a>
-
-## Quantization
-
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/quantization)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-run-on-remote-py"></a>
-
-## Remote execution
-
-[Official task](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/run_on_remote.py)
+[Official task](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/3D_parallel.py)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -309,11 +311,11 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
-<a id="examples-training"></a>
+<a id="examples-run-on-remote-py"></a>
 
-## Distributed training
+## Remote execution
 
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/training)
+[Official task](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/run_on_remote.py)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|

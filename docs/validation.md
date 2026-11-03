@@ -2,6 +2,8 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
+单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。
+
 与支持表由同一份范围和证据生成，每项任务有固定章节。
 
 [支持范围](support.md) · [测试说明](testing.md)
@@ -17,11 +19,232 @@
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
-<a id="examples-3d-parallel-py"></a>
+<a id="examples-pytorch-text-generation"></a>
 
-## 三维并行
+## 文本生成
 
-[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/3D_parallel.py)
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-generation)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-language-modeling"></a>
+
+## 语言模型训练
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-text-classification"></a>
+
+## 文本分类
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-question-answering"></a>
+
+## 问答
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-summarization"></a>
+
+## 文本摘要
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/summarization)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-translation"></a>
+
+## 机器翻译
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/translation)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-token-classification"></a>
+
+## 词元分类
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/token-classification)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-image-classification"></a>
+
+## 图像分类
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-classification)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-speech-recognition"></a>
+
+## 语音识别
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-recognition)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-contrastive-image-text"></a>
+
+## 图文对比学习
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/contrastive-image-text)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-object-detection"></a>
+
+## 目标检测
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/object-detection)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-semantic-segmentation"></a>
+
+## 语义分割
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/semantic-segmentation)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-instance-segmentation"></a>
+
+## 实例分割
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/instance-segmentation)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-audio-classification"></a>
+
+## 音频分类
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/audio-classification)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-multiple-choice"></a>
+
+## 多项选择
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/multiple-choice)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-image-pretraining"></a>
+
+## 图像预训练
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-pretraining)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-speech-pretraining"></a>
+
+## 语音预训练
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-pretraining)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-quantization"></a>
+
+## 模型量化
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/quantization)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -49,24 +272,11 @@
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
-<a id="examples-pytorch-audio-classification"></a>
+<a id="examples-training"></a>
 
-## 音频分类
+## 分布式训练
 
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/audio-classification)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-contrastive-image-text"></a>
-
-## 图文对比学习
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/contrastive-image-text)
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/training)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -75,219 +285,11 @@
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
-<a id="examples-pytorch-image-classification"></a>
+<a id="examples-3d-parallel-py"></a>
 
-## 图像分类
+## 三维并行
 
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-classification)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-image-pretraining"></a>
-
-## 图像预训练
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/image-pretraining)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-instance-segmentation"></a>
-
-## 实例分割
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/instance-segmentation)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-language-modeling"></a>
-
-## 语言模型训练
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-multiple-choice"></a>
-
-## 多项选择
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/multiple-choice)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-object-detection"></a>
-
-## 目标检测
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/object-detection)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-question-answering"></a>
-
-## 问答
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/question-answering)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-semantic-segmentation"></a>
-
-## 语义分割
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/semantic-segmentation)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-speech-pretraining"></a>
-
-## 语音预训练
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-pretraining)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-speech-recognition"></a>
-
-## 语音识别
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/speech-recognition)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-summarization"></a>
-
-## 文本摘要
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/summarization)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-text-classification"></a>
-
-## 文本分类
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-classification)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-text-generation"></a>
-
-## 文本生成
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-generation)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-token-classification"></a>
-
-## 词元分类
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/token-classification)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-translation"></a>
-
-## 机器翻译
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/translation)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-quantization"></a>
-
-## 模型量化
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/quantization)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-run-on-remote-py"></a>
-
-## 远程任务执行
-
-[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/run_on_remote.py)
+[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/3D_parallel.py)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -309,11 +311,11 @@
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
-<a id="examples-training"></a>
+<a id="examples-run-on-remote-py"></a>
 
-## 分布式训练
+## 远程任务执行
 
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/training)
+[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/run_on_remote.py)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
