@@ -32321,8 +32321,11 @@
     {
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": "Blocked: hqq installs and imports under the shim, but the official hqq nodes require RUN_SLOW plus an accelerator; bitsandbytes, torchao and quanto are not installed."
+          "status": "bounded_pass",
+          "workflow": true,
+          "run_id": "workflow:quantization-example:cpu",
+          "hardware": "cscg-qh11 compute node (128 cores; CPU model not captured in the run log)",
+          "scope": "L1 workflow acceptance: upstream examples/quantization/custom_quantization.py representative configuration - custom quantizer via from_pretrained(quantization_config=CustomConfig()) and generate() with the local Qwen3-0.6B checkpoint (Hub model id substituted), exit 0. Framework pin 2.0-refactor-zy b7b64aa9b. The hqq official unit nodes remain uncovered (RUN_SLOW + accelerator required); fallback counters were not instrumented for this manual run."
         },
         "cuda": {
           "status": "unverified"
@@ -32351,8 +32354,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": "Blocked: hqq installs and imports under the shim, but the official hqq nodes require RUN_SLOW plus an accelerator; bitsandbytes, torchao and quanto are not installed."
+          "status": "not_applicable",
+          "scope": "Variant outside the declared representative scope; the quantization task declares the custom_quantization.py workflow."
         },
         "cuda": {
           "status": "unverified"

@@ -70,8 +70,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/quantization/custom_quantization.py; scope: Blocked: hqq installs and imports under the shim, but the official hqq nodes require RUN_SLOW plus an accelerator; bitsandbytes, torchao and quanto are not installed. | Blocked | — | Other configurations |
-| CPU | official:example:examples/quantization/custom_quantization_int8_example.py; scope: Blocked: hqq installs and imports under the shim, but the official hqq nodes require RUN_SLOW plus an accelerator; bitsandbytes, torchao and quanto are not installed. | Blocked | — | Other configurations |
+| CPU | official:example:examples/quantization/custom_quantization.py; scope: L1 workflow acceptance: upstream examples/quantization/custom_quantization.py representative configuration - custom quantizer via from_pretrained(quantization_config=CustomConfig()) and generate() with the local Qwen3-0.6B checkpoint (Hub model id substituted), exit 0. Framework pin 2.0-refactor-zy b7b64aa9b. The hqq official unit nodes remain uncovered (RUN_SLOW + accelerator required); fallback counters were not instrumented for this manual run.; hardware: cscg-qh11 compute node (128 cores; CPU model not captured in the run log) | Verified | [Execution summary](#execution-workflow-quantization-example-cpu) | Other configurations |
+| CPU | official:example:examples/quantization/custom_quantization_int8_example.py; scope: Variant outside the declared representative scope; the quantization task declares the custom_quantization.py workflow. | Not applicable | — | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
@@ -355,6 +355,31 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 <a id="execution-results"></a>
 
 ## Execution summaries
+
+<a id="execution-workflow-quantization-example-cpu"></a>
+
+### workflow:quantization-example:cpu
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | cscg-qh11 compute node (128 cores; CPU model not captured in the run log) |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions | schema_version: 1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | — |
+| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| fallback_before | — |
+| fallback_after | — |
+| placement_scope | — |
+| command | timeout, 900, python, /home/yizhang/.local/state/jittor-transformers/quant_example_local.py |
+| error | — |
+
+Original selected nodes:
+
 
 <a id="execution-official-test-tests-utils-test-model-output-py-cpu"></a>
 

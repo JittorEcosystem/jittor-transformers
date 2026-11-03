@@ -60,13 +60,36 @@ def validate(scope, results, lock):
         if set(case['backends'])!=set(DEVICES):
             raise ValueError('scenario must list every hardware backend')
         for device,claim in case['backends'].items():
-            if claim['status'] not in ('unverified','bounded_pass','blocked'):
+            if claim['status'] not in ('unverified','bounded_pass','blocked','not_applicable'):
                 raise ValueError('invalid support status')
+            if claim['status']=='not_applicable':
+                if not (claim.get('scope') or case.get('limitations')):
+                    raise ValueError('not applicable status requires a reason')
+                continue
             if claim['status']=='blocked':
                 if not claim.get('scope'):
                     raise ValueError('blocked status requires a reason')
                 continue
             if claim['status']=='bounded_pass':
+                if claim.get('workflow'):
+                    # Representative workflow executions (the documented example
+                    # under the installed runtime) are recorded separately from
+                    # official pytest evidence and bind the same locked identity.
+                    run=results.get('workflow_runs',{}).get(claim.get('run_id'))
+                    if run is None:
+                        raise ValueError('workflow claim has no execution record')
+                    config=json.loads((ROOT/'compatibility.json').read_text())
+                    if run.get('case')!=case['id'] or run.get('backend')!='jittor' or run.get('device')!=device or run.get('exit_code')!=0:
+                        raise ValueError('workflow evidence did not complete successfully for this scenario')
+                    if not run.get('hardware') or run.get('upstream_commit')!=lock['commit']:
+                        raise ValueError('workflow evidence lacks locked upstream/hardware identity')
+                    if run.get('framework_payload_sha256')!=framework_identity.expected_digests():
+                        raise ValueError('workflow framework runtime payload differs')
+                    if run.get('compat_source_commit')!=config['framework_source'].get('compat_commit',config['framework_source']['commit']):
+                        raise ValueError('workflow compat source differs')
+                    if claim.get('hardware')!=run['hardware']:
+                        raise ValueError('workflow claim hardware differs from the record')
+                    continue
                 run=results['official_runs'].get(claim.get('run_id'))
                 if run is None:
                     raise ValueError('accepted claim has no execution record')
