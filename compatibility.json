@@ -7,7 +7,7 @@
     "repository": "https://github.com/Jittor/jittor",
     "commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
     "version": "2.0.2",
-    "compat_commit": "35e1651bab0a81bc60ef10d319770a51cf0b7685"
+    "compat_commit": "45b9842a47fd050f8817a416bf920e3d78dc38ae"
   },
   "upstream": {
     "package": "transformers",
