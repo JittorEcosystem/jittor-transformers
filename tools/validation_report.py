@@ -40,7 +40,11 @@ def make_tasks(scope,lock,names):
     if len(set(ids))!=len(ids) or not all(ids):raise ValueError('Task anchors collide')
     return tasks
 
-def runs(results):return results.get('official_runs',results.get('runtime_runs',{}))
+def runs(results):
+    records=dict(results.get('runtime_runs',{}))
+    records.update(results.get('workflow_runs',{}))
+    records.update(results.get('official_runs',{}))
+    return records
 def registered(cases,device):
     return [case for case in cases if claim(case,device)['status']!='unverified' or claim(case,device).get('selection') or claim(case,device).get('run_id') or case.get('limitations')]
 def task_complete(cases):
@@ -51,7 +55,7 @@ def task_complete(cases):
     return not any(case.get('limitations') for case in cases)
 def status(cases,device):
     states={claim(c,device)['status'] for c in cases}
-    claimed=states-{'unverified'}
+    claimed=states-{'unverified','not_applicable'}
     if claimed&PASS:
         # A task whose declared representative configuration is fully covered
         # shows Verified; unverified variants are outside that declared scope

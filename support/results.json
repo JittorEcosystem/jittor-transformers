@@ -44510,5 +44510,35 @@
       ],
       "collection_errors": []
     }
+  },
+  "workflow_runs": {
+    "workflow:quantization-example:cpu": {
+      "schema_version": 1,
+      "case": "official:example:examples/quantization/custom_quantization.py",
+      "backend": "jittor",
+      "device": "cpu",
+      "exit_code": 0,
+      "command": [
+        "timeout",
+        "900",
+        "python",
+        "/home/yizhang/.local/state/jittor-transformers/quant_example_local.py"
+      ],
+      "script": "upstream/transformers/examples/quantization/custom_quantization.py with the model id replaced by the local checkpoint",
+      "model": "/home/yizhang/.cache/jittor-models/Qwen3-0.6B",
+      "output": "once there isClass Question FinalQuestion **Questionarent:",
+      "log": "/home/yizhang/.local/state/jittor-transformers/logs/sbatch-quant-example.out",
+      "job_id": "152655",
+      "node": "cscg-qh11",
+      "hardware": "cscg-qh11 compute node (128 cores; CPU model not captured in the run log)",
+      "upstream_commit": "0a2757da521a7a49b8143d9e0c938f08747d682e",
+      "compat_source_commit": "b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5",
+      "framework_payload_sha256": {
+        "jittor": "b15070d9b69d534952b3316466f26ffd667bc8d207cfc77ec9730c817b4815bb",
+        "jittor-compat": "6acb2aebde6ac1beb8a12ba3f4e8fe9da18503fc6d03711e83538cc87a6623ab"
+      },
+      "fallback": "not measured (manual workflow run outside the guarded runner)",
+      "scope": "L1 workflow: custom quantizer via from_pretrained(quantization_config=...) and generate() with the local Qwen3-0.6B checkpoint"
+    }
   }
 }
