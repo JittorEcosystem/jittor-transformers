@@ -32360,7 +32360,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Blocked: official quantization tests require optional backend packages (bitsandbytes, hqq, torchao, quanto) that are not installed.",
+      "limitations": "Blocked: hqq 0.2.8 and its pure-Python dependencies install and import under the shim, but the official hqq tests are skipped without RUN_SLOW plus an accelerator (one node) and Hub assets; bitsandbytes, torchao and quanto are not installed. No passing configuration recorded.",
       "id": "official:example:examples/quantization/custom_quantization.py",
       "group": "examples",
       "title": {
@@ -32390,7 +32390,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Blocked: official quantization tests require optional backend packages (bitsandbytes, hqq, torchao, quanto) that are not installed.",
+      "limitations": "Blocked: hqq 0.2.8 and its pure-Python dependencies install and import under the shim, but the official hqq tests are skipped without RUN_SLOW plus an accelerator (one node) and Hub assets; bitsandbytes, torchao and quanto are not installed. No passing configuration recorded.",
       "id": "official:example:examples/quantization/custom_quantization_int8_example.py",
       "group": "examples",
       "title": {
