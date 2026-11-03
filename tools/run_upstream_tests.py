@@ -74,7 +74,11 @@ def main():
                     shutil.copy2(snapshot/name,stage/name)
                 os.chdir(stage)
                 sys.path.insert(0,str(stage))
-                sys.path.insert(0,str(stage/'tests'))
+                # The staged tests are imported as the ``tests`` package, as
+                # upstream does. Adding stage/tests exposes its plain
+                # directories as top-level namespace packages; tests/kernels
+                # would then shadow the real ``kernels`` distribution and
+                # break transformers' is_kernels_available() version probe.
                 code=int(pytest.main(['-q','-c','pyproject.toml','-p','xdist.plugin','-p','pytest_env.plugin','-p','no:cacheprovider',*nodes],plugins=[evidence]))
             if code==0 and not has_passing_call(evidence.reports):
                 code=1
