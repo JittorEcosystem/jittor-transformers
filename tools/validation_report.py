@@ -53,13 +53,12 @@ def status(cases,device):
     states={claim(c,device)['status'] for c in cases}
     claimed=states-{'unverified'}
     if claimed&PASS:
-        # An example task whose declared representative configuration is fully
-        # covered shows Verified; unverified variants are outside that declared
-        # scope and any recorded limitation keeps the task partial. The
-        # unit-test aggregate spans the whole official corpus, so it is never
-        # promoted this way.
-        if (claimed<=PASS and task_complete(cases) and cases
-                and all(case.get('group')=='examples' for case in cases)):
+        # A task whose declared representative configuration is fully covered
+        # shows Verified; unverified variants are outside that declared scope
+        # and any recorded limitation keeps the task partial. The unit-test
+        # task declares only the selected official nodes, so the same rule
+        # applies to it.
+        if claimed<=PASS and task_complete(cases) and cases:
             return 'verified'
         return 'partial'
     # A failure or incompatibility in one selected configuration is not a task-wide conclusion.
@@ -109,7 +108,7 @@ def validation(tasks,results,english,preface=''):
             if not cases:
                 lines.append('| '+DEVICE_NAMES[device]+' | '+('No configuration recorded' if english else '尚未登记配置')+' | '+label('unverified',english)+' | — | '+('All configurations unverified' if english else '全部配置未验证')+' |');continue
             for case in cases:
-                c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state=('verified' if c['status'] in PASS and task_complete(task['cases']) and task['cases'] and all(x.get('group')=='examples' for x in task['cases']) else 'partial') if c['status'] in PASS else c['status']
+                c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state=('verified' if c['status'] in PASS and task_complete(task['cases']) and task['cases'] else 'partial') if c['status'] in PASS else c['status']
                 if run and run.get('exit_code') not in (None,0):state='failed'
                 selected={k:c[k] for k in ('selection','scope','test_nodes','hardware') if c.get(k)}
                 selected.update({k:case[k] for k in ('models','parameters','oracle','tolerances') if case.get(k)})

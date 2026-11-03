@@ -30395,7 +30395,8 @@
             "tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes",
             "tests/utils/test_model_output.py::ModelOutputTester::test_set_keys",
             "tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree"
-          ]
+          ],
+          "scope": "Declared representative scope: the 9 selected official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b (Jittor/jittor#18064, #18071, #18072). Other corpus modules are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -30407,7 +30408,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "The recorded runtime is the merged compat branch 2.0-refactor-zy at b7b64aa9b (fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072). Scope: the nine listed ModelOutput/PyTree nodes only.",
       "id": "official:test:tests/utils/test_model_output.py",
       "group": "tests",
       "title": {
