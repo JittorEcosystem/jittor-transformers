@@ -44,6 +44,8 @@ def refresh(scope,catalog):
 
 def example_task(source):
     """Keep semantic task directories; direct launcher files are individual tasks."""
+    if source == 'examples/pytorch/3d_parallel_checks.py':
+        return 'examples/3D_parallel.py', 'blob'
     parts=source.split('/')
     if parts[:2]==['examples','pytorch'] and len(parts)==3:
         if source in ('examples/pytorch/continuous_batching_simple.py',

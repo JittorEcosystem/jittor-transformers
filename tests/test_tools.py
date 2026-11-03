@@ -375,10 +375,26 @@ def test_root_examples_keep_independent_task_boundaries():
     import feature_inventory as fi
     import validation_report as vr
     prefix = 'examples/pytorch/'
-    for file in ('context_parallel.py', '3d_parallel_checks.py', 'xla_spawn.py'):
+    for file in ('context_parallel.py', 'xla_spawn.py'):
         assert fi.example_task(prefix + file) == (prefix + file, 'blob')
         assert vr.task_key(prefix + file) == fi.example_task(prefix + file)
     for file in ('continuous_batching.py', 'continuous_batching_simple.py',
                  'transformers_serve_cb_eval_job.py'):
         assert vr.task_key(prefix + file) == (prefix + 'continuous_batching.py', 'blob')
     assert vr.task_key(prefix + 'new_scenario.py') == (prefix + 'new_scenario.py', 'blob')
+
+
+def test_complete_example_task_membership_and_parallel_variants():
+    import validation_report as vr
+    import json
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    names=json.loads((ROOT/'support/tasks.json').read_text())
+    lock=json.loads((ROOT/'upstream/lock.json').read_text())
+    tasks=vr.make_tasks(scope,lock,names)[1:]
+    expected=[r['id'] for r in scope['upstream_features'] if r['group']=='examples']
+    assigned=[r['id'] for t in tasks for r in t['cases']]
+    assert sorted(assigned)==sorted(expected)
+    assert len(assigned)==len(set(assigned))
+    parallel=next(t for t in tasks if t['id']=='examples/3D_parallel.py')
+    assert {r['sources'][0] for r in parallel['cases']}=={'examples/3D_parallel.py','examples/pytorch/3d_parallel_checks.py'}
+    assert list(names)[:4]==['examples/pytorch/text-generation','examples/pytorch/language-modeling','examples/pytorch/continuous_batching.py','examples/quantization']

@@ -45,6 +45,34 @@
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
+<a id="examples-pytorch-continuous-batching-simple-py"></a>
+<a id="examples-pytorch-transformers-serve-cb-eval-job-py"></a>
+<a id="examples-pytorch-continuous-batching-py"></a>
+
+## 连续批处理推理
+
+[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching.py)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-quantization"></a>
+
+## 模型量化
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/quantization)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
 <a id="examples-pytorch-text-classification"></a>
 
 ## 文本分类
@@ -214,6 +242,46 @@
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
+<a id="examples-training"></a>
+
+## 分布式训练
+
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/training)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-context-parallel-py"></a>
+
+## 上下文并行
+
+[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/context_parallel.py)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-3d-parallel-checks-py"></a>
+<a id="examples-3d-parallel-py"></a>
+
+## 三维并行
+
+[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/3D_parallel.py)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
 <a id="examples-pytorch-image-pretraining"></a>
 
 ## 图像预训练
@@ -240,102 +308,9 @@
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
-<a id="examples-quantization"></a>
-
-## 模型量化
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/quantization)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-continuous-batching-simple-py"></a>
-<a id="examples-pytorch-transformers-serve-cb-eval-job-py"></a>
-<a id="examples-pytorch-continuous-batching-py"></a>
-
-## 连续批处理推理
-
-[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching.py)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-context-parallel-py"></a>
-
-## 上下文并行
-
-[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/context_parallel.py)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-3d-parallel-checks-py"></a>
-
-## 三维并行校验
-
-[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/3d_parallel_checks.py)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-xla-spawn-py"></a>
-
-## XLA 多进程启动
-
-[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/xla_spawn.py)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-training"></a>
-
-## 分布式训练
-
-[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/training)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-3d-parallel-py"></a>
-
-## 三维并行
-
-[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/3D_parallel.py)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
 <a id="examples-scheduler"></a>
 
-## 任务调度
+## GreedyLR 学习率调度训练
 
 [官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/scheduler)
 
@@ -351,6 +326,19 @@
 ## 远程任务执行
 
 [官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/run_on_remote.py)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+
+<a id="examples-pytorch-xla-spawn-py"></a>
+
+## XLA 多进程启动
+
+[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/xla_spawn.py)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|

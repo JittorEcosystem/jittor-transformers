@@ -7,6 +7,14 @@
     "zh": "语言模型训练",
     "en": "Language modeling"
   },
+  "examples/pytorch/continuous_batching.py": {
+    "zh": "连续批处理推理",
+    "en": "Continuous batching inference"
+  },
+  "examples/quantization": {
+    "zh": "模型量化",
+    "en": "Quantization"
+  },
   "examples/pytorch/text-classification": {
     "zh": "文本分类",
     "en": "Text classification"
@@ -59,6 +67,18 @@
     "zh": "多项选择",
     "en": "Multiple choice"
   },
+  "examples/training": {
+    "zh": "分布式训练",
+    "en": "Distributed training"
+  },
+  "examples/pytorch/context_parallel.py": {
+    "zh": "上下文并行",
+    "en": "Context parallelism"
+  },
+  "examples/3D_parallel.py": {
+    "zh": "三维并行",
+    "en": "3D parallelism"
+  },
   "examples/pytorch/image-pretraining": {
     "zh": "图像预训练",
     "en": "Image pretraining"
@@ -67,40 +87,16 @@
     "zh": "语音预训练",
     "en": "Speech pretraining"
   },
-  "examples/quantization": {
-    "zh": "模型量化",
-    "en": "Quantization"
-  },
-  "examples/pytorch/continuous_batching.py": {
-    "zh": "连续批处理推理",
-    "en": "Continuous batching inference"
-  },
-  "examples/pytorch/context_parallel.py": {
-    "zh": "上下文并行",
-    "en": "Context parallelism"
-  },
-  "examples/pytorch/3d_parallel_checks.py": {
-    "zh": "三维并行校验",
-    "en": "3D parallelism checks"
-  },
-  "examples/pytorch/xla_spawn.py": {
-    "zh": "XLA 多进程启动",
-    "en": "XLA multiprocess launch"
-  },
-  "examples/training": {
-    "zh": "分布式训练",
-    "en": "Distributed training"
-  },
-  "examples/3D_parallel.py": {
-    "zh": "三维并行",
-    "en": "3D parallelism"
-  },
   "examples/scheduler": {
-    "zh": "任务调度",
-    "en": "Scheduling"
+    "zh": "GreedyLR 学习率调度训练",
+    "en": "Training with GreedyLR learning-rate scheduling"
   },
   "examples/run_on_remote.py": {
     "zh": "远程任务执行",
     "en": "Remote execution"
+  },
+  "examples/pytorch/xla_spawn.py": {
+    "zh": "XLA 多进程启动",
+    "en": "XLA multiprocess launch"
   }
 }
