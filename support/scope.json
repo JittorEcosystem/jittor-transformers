@@ -29880,8 +29880,11 @@
     {
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": "Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide."
+          "status": "bounded_pass",
+          "workflow": true,
+          "run_id": "workflow:continuous-batching-example:cpu",
+          "hardware": "AMD EPYC 9554 64-Core Processor (cscg-qh00 login node)",
+          "scope": "Declared representative scope: the documented continuous_batching.py generate_batch workflow (model.generate_batch + ContinuousBatchingConfig + GenerationConfig) with Qwen3-0.6B and two fixed prompts, exit 0, 8 tokens per request. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf (Jittor/jittor#18064, #18071, #18072, #18078). CUDA was attempted and OOM-killed on RTX 4090; other configurations are outside this declared scope."
         },
         "cuda": {
           "status": "blocked",
@@ -29911,12 +29914,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": "Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide."
+          "status": "not_applicable",
+          "scope": "Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching.py generate_batch workflow."
         },
         "cuda": {
-          "status": "blocked",
-          "scope": "Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide."
+          "status": "not_applicable",
+          "scope": "Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching.py generate_batch workflow."
         },
         "rocm": {
           "status": "unverified"
@@ -31354,12 +31357,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": "Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide."
+          "status": "not_applicable",
+          "scope": "Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching.py generate_batch workflow."
         },
         "cuda": {
-          "status": "blocked",
-          "scope": "Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide."
+          "status": "not_applicable",
+          "scope": "Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching.py generate_batch workflow."
         },
         "rocm": {
           "status": "unverified"

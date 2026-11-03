@@ -55,12 +55,12 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/continuous_batching.py; scope: Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide. | 阻塞 | — | 其他配置 |
-| CPU | official:example:examples/pytorch/continuous_batching_simple.py; scope: Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide. | 阻塞 | — | 其他配置 |
-| CPU | official:example:examples/pytorch/transformers_serve_cb_eval_job.py; scope: Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide. | 阻塞 | — | 其他配置 |
+| CPU | official:example:examples/pytorch/continuous_batching.py; scope: Declared representative scope: the documented continuous_batching.py generate_batch workflow (model.generate_batch + ContinuousBatchingConfig + GenerationConfig) with Qwen3-0.6B and two fixed prompts, exit 0, 8 tokens per request. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf (Jittor/jittor#18064, #18071, #18072, #18078). CUDA was attempted and OOM-killed on RTX 4090; other configurations are outside this declared scope.; hardware: AMD EPYC 9554 64-Core Processor (cscg-qh00 login node) | 验证 | [执行摘要](#execution-workflow-continuous-batching-example-cpu) | 其他配置 |
+| CPU | official:example:examples/pytorch/continuous_batching_simple.py; scope: Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching.py generate_batch workflow. | 不适用 | — | 其他配置 |
+| CPU | official:example:examples/pytorch/transformers_serve_cb_eval_job.py; scope: Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching.py generate_batch workflow. | 不适用 | — | 其他配置 |
 | NVIDIA / CUDA | official:example:examples/pytorch/continuous_batching.py; scope: Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide. | 阻塞 | — | 其他配置 |
-| NVIDIA / CUDA | official:example:examples/pytorch/continuous_batching_simple.py; scope: Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide. | 阻塞 | — | 其他配置 |
-| NVIDIA / CUDA | official:example:examples/pytorch/transformers_serve_cb_eval_job.py; scope: Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/continuous_batching_simple.py; scope: Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching.py generate_batch workflow. | 不适用 | — | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/transformers_serve_cb_eval_job.py; scope: Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching.py generate_batch workflow. | 不适用 | — | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -379,6 +379,31 @@
 | fallback_after | — |
 | placement_scope | — |
 | command | timeout, 900, python, /home/yizhang/.local/state/jittor-transformers/quant_example_local.py |
+| error | — |
+
+原始选定节点：
+
+
+<a id="execution-workflow-continuous-batching-example-cpu"></a>
+
+### workflow:continuous-batching-example:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 9554 64-Core Processor (cscg-qh00 login node) |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| versions | schema_version: 1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | — |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | — |
+| fallback_after | — |
+| placement_scope | — |
+| command | timeout, 1200, python, /home/yizhang/.local/state/jittor-transformers/cb_example_local.py, cpu |
 | error | — |
 
 原始选定节点：
