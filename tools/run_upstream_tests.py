@@ -72,6 +72,11 @@ def main():
                 shutil.copytree(snapshot/'tests',stage/'tests')
                 for name in ('conftest.py','pyproject.toml'):
                     shutil.copy2(snapshot/name,stage/name)
+                # Tests append <repository>/utils to sys.path for fixtures such
+                # as test_module.custom_configuration; stage that tree when the
+                # snapshot carries it so imports resolve as upstream does.
+                if (snapshot/'utils').is_dir():
+                    shutil.copytree(snapshot/'utils',stage/'utils')
                 os.chdir(stage)
                 sys.path.insert(0,str(stage))
                 sys.path.insert(0,str(stage/'tests'))
