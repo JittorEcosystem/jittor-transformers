@@ -4,7 +4,7 @@
   "version": "5.9.0",
   "commit": "0a2757da521a7a49b8143d9e0c938f08747d682e",
   "snapshot": "transformers",
-  "selection": "Unmodified official tests, fixtures, requirements, test configuration, licenses, documentation and static registry inputs; installed package supplies runtime. External downloads required by some tests are not included. Official examples and their adjacent instructions/configuration are included; only executable Python entries become support rows.",
+  "selection": "Unmodified official tests, fixtures, requirements, test configuration, licenses, documentation and static registry inputs; installed package supplies runtime. External downloads required by some tests are not included. Official examples and their adjacent instructions/configuration are included; only executable Python entries become support rows. Upstream test fixtures under utils/test_module/ and the CI helper utils/fetch_hub_objects_for_ci.py are included so official tests that import them run unchanged; they were omitted from the initial snapshot selection.",
   "files": {
     "LICENSE": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
     "conftest.py": "3fa785bd56004082972952e67b56b3396c8e87ad5c1267a0732600b55bda4732",
@@ -2982,6 +2982,17 @@
     "examples/run_on_remote.py": "d88987b3ddc00f06c17c0ed35600e1d04a859fad36257fbce34c5cf5e4b0df7e",
     "examples/scheduler/README.md": "8cd6c951d7bbdde8dbf5161005eb004fa573604fee07b85f6e53628caf0ee44a",
     "examples/scheduler/run_greedy.py": "69f2f7f890740ae2cd986d69ca0eb3db668611afb51458b46b28364ae89f0358",
-    "examples/training/distributed_training.py": "6e163758bbb8a1d3eb3c30a73fc1a776b078a69b10f55ecde650c90ce96bb090"
+    "examples/training/distributed_training.py": "6e163758bbb8a1d3eb3c30a73fc1a776b078a69b10f55ecde650c90ce96bb090",
+    "utils/test_module/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "utils/test_module/custom_configuration.py": "993703cf0d9c8330510382303d7fec33512d00f410bea266d6a4fe18f389a351",
+    "utils/test_module/custom_feature_extraction.py": "1440f60120af3936a58bf513544ce2d223de58fec8415fad052325b14922c6bc",
+    "utils/test_module/custom_image_processing.py": "6597be707e4e669bbeab804b506c1e1205288283eeec11c13c1d0e70b14745bf",
+    "utils/test_module/custom_modeling.py": "4b985d08e5253c0b385adf25c843c35fe56314756e5f79b26e670e07c77615d5",
+    "utils/test_module/custom_pipeline.py": "7a35ae08c8deb6a9ad846f21fa5fd6548573fb8a380e088b43a3d60332dac924",
+    "utils/test_module/custom_processing.py": "30267f86e50cfee1a7acc6c09724cfb8fcad8427669fd444e22b11269ed53cda",
+    "utils/test_module/custom_tokenization.py": "5993b075e86e640564800fd099c42cf67c24990c580e93c84327def8aeebda1c",
+    "utils/test_module/custom_tokenization_fast.py": "746ec27953507349755c1dec6bd24f959f0fb546343d56fe628ff26779c39f55",
+    "utils/test_module/custom_video_processing.py": "3a88790e7945afbe6f82f2983c0ae471c18cb083952a44e0cc20838f14ccecd0",
+    "utils/fetch_hub_objects_for_ci.py": "8e2197433c8c2dca179ae82c716a2ad1a8fc28a1ee7dbabb0177f28a7f99060f"
   }
 }

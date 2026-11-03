@@ -72,6 +72,23 @@ def main():
                 shutil.copytree(snapshot/'tests',stage/'tests')
                 for name in ('conftest.py','pyproject.toml'):
                     shutil.copy2(snapshot/name,stage/name)
+                # Tests append <repository>/utils to sys.path for fixtures such
+                # as test_module.custom_configuration; stage that tree when the
+                # snapshot carries it so imports resolve as upstream does.
+                if (snapshot/'utils').is_dir():
+                    shutil.copytree(snapshot/'utils',stage/'utils')
+                # Some official tests load the repository source tree directly
+                # (tests/pipelines/test_pipelines_common.py executes
+                # <root>/src/transformers/__init__.py and then returns the
+                # already-imported package). The snapshot deliberately carries
+                # only the static registry inputs and the installed wheel
+                # supplies the runtime, so provide an empty placeholder: the
+                # load succeeds and resolves to the installed package without
+                # re-executing its __init__ under the staged path.
+                if not (snapshot/'src/transformers/__init__.py').is_file():
+                    (stage/'src/transformers').mkdir(parents=True, exist_ok=True)
+                    (stage/'src/transformers/__init__.py').write_text(
+                        '# Placeholder: the installed transformers package is the runtime.\n')
                 os.chdir(stage)
                 sys.path.insert(0,str(stage))
                 # The staged tests are imported as the ``tests`` package, as
