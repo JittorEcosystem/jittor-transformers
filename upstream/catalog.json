@@ -7619,6 +7619,13 @@
       "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/configuration_super.py"
     },
     {
+      "id": "examples/modular-transformers/convert_examples.sh",
+      "kind": "example",
+      "source": "examples/modular-transformers/convert_examples.sh",
+      "runnable": false,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/modular-transformers/convert_examples.sh"
+    },
+    {
       "id": "examples/modular-transformers/image_processing_new_imgproc_model.py",
       "kind": "example",
       "source": "examples/modular-transformers/image_processing_new_imgproc_model.py",
@@ -7846,7 +7853,7 @@
       "id": "examples/pytorch/context_parallel.py",
       "kind": "example",
       "source": "examples/pytorch/context_parallel.py",
-      "runnable": false,
+      "runnable": true,
       "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/context_parallel.py"
     },
     {
@@ -7967,6 +7974,13 @@
       "source": "examples/pytorch/language-modeling/run_plm.py",
       "runnable": true,
       "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling/run_plm.py"
+    },
+    {
+      "id": "examples/pytorch/multiple-choice/run_no_trainer.sh",
+      "kind": "example",
+      "source": "examples/pytorch/multiple-choice/run_no_trainer.sh",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/multiple-choice/run_no_trainer.sh"
     },
     {
       "id": "examples/pytorch/multiple-choice/run_swag.py",
@@ -8165,6 +8179,13 @@
       "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-generation/run_generation.py"
     },
     {
+      "id": "examples/pytorch/token-classification/run.sh",
+      "kind": "example",
+      "source": "examples/pytorch/token-classification/run.sh",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/token-classification/run.sh"
+    },
+    {
       "id": "examples/pytorch/token-classification/run_ner.py",
       "kind": "example",
       "source": "examples/pytorch/token-classification/run_ner.py",
@@ -8177,6 +8198,13 @@
       "source": "examples/pytorch/token-classification/run_ner_no_trainer.py",
       "runnable": true,
       "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/token-classification/run_ner_no_trainer.py"
+    },
+    {
+      "id": "examples/pytorch/token-classification/run_no_trainer.sh",
+      "kind": "example",
+      "source": "examples/pytorch/token-classification/run_no_trainer.sh",
+      "runnable": true,
+      "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/token-classification/run_no_trainer.sh"
     },
     {
       "id": "examples/pytorch/transformers_serve_cb_eval_job.py",
@@ -8210,7 +8238,7 @@
       "id": "examples/quantization/custom_quantization.py",
       "kind": "example",
       "source": "examples/quantization/custom_quantization.py",
-      "runnable": false,
+      "runnable": true,
       "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/quantization/custom_quantization.py"
     },
     {

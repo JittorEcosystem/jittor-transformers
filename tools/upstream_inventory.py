@@ -3,9 +3,24 @@ import argparse
 import ast
 import hashlib
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+def runnable_example(path):
+    if 'modular-transformers' in path.parts:return False  # Source-generation fixtures, not runtime tasks.
+    if path.suffix=='.sh':return bool(re.search(r'(?m)^\s*(?:exec\s+)?(?:python[0-9.]*|torchrun|accelerate|bash|sh)\s+',path.read_text()))
+    if path.suffix!='.py':return False
+    tree=ast.parse(path.read_text())
+    for node in tree.body:
+        if isinstance(node,ast.If) and isinstance(node.test,ast.Compare):
+            values=[node.test.left,*node.test.comparators]
+            if any(isinstance(v,ast.Name) and v.id=='__name__' for v in values) and any(isinstance(v,ast.Constant) and v.value=='__main__' for v in values):return True
+        if isinstance(node,(ast.Expr,ast.Assign,ast.AnnAssign,ast.With,ast.For)):
+            if any(isinstance(call,ast.Call) and isinstance(call.func,ast.Attribute) and call.func.attr in {'from_pretrained','generate','backward','step','train'} for call in ast.walk(node)):return True
+    return False
+
 
 def derive(snapshot, lock):
     entries = []
@@ -14,10 +29,8 @@ def derive(snapshot, lock):
         path = Path(relative)
         if relative.startswith('tests/') and path.name.startswith('test_') and path.suffix == '.py':
             entries.append(dict(id=relative, kind='test_module', source=relative, category='/'.join(path.parts[1:-1]) or 'root', url=url+relative))
-        elif relative.startswith('examples/') and path.suffix == '.py':
-            tree=ast.parse((snapshot/relative).read_text())
-            runnable=any(isinstance(node,ast.If) and isinstance(node.test,ast.Compare) and any(isinstance(part,ast.Name) and part.id=='__name__' for part in ast.walk(node.test)) and any(isinstance(part,ast.Constant) and part.value=='__main__' for part in ast.walk(node.test)) for node in tree.body)
-            entries.append(dict(id=relative,kind='example',source=relative,runnable=runnable,url=url+relative))
+        elif relative.startswith('examples/') and path.suffix in ('.py','.sh'):
+            entries.append(dict(id=relative,kind='example',source=relative,runnable=runnable_example(snapshot/relative),url=url+relative))
         elif relative.startswith('docs/') and path.suffix in ('.md', '.rst'):
             entries.append(dict(id=relative, kind='documentation', source=relative, url=url+relative))
         elif relative.startswith('src/') and path.suffix == '.py':

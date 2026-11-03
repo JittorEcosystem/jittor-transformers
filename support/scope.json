@@ -30786,6 +30786,36 @@
         }
       },
       "limitations": "",
+      "id": "official:example:examples/pytorch/context_parallel.py",
+      "group": "examples",
+      "title": {
+        "zh": "context_parallel — examples/pytorch/context_parallel.py",
+        "en": "context_parallel — examples/pytorch/context_parallel.py"
+      },
+      "sources": [
+        "examples/pytorch/context_parallel.py"
+      ],
+      "discovery_ids": [
+        "examples/pytorch/context_parallel.py"
+      ],
+      "official_paths": []
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "limitations": "",
       "id": "official:example:examples/pytorch/continuous_batching.py",
       "group": "examples",
       "title": {
@@ -31277,6 +31307,36 @@
       ],
       "discovery_ids": [
         "examples/pytorch/language-modeling/run_plm.py"
+      ],
+      "official_paths": []
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "limitations": "",
+      "id": "official:example:examples/pytorch/multiple-choice/run_no_trainer.sh",
+      "group": "examples",
+      "title": {
+        "zh": "run_no_trainer.sh — examples/pytorch/multiple-choice/run_no_trainer.sh",
+        "en": "run_no_trainer.sh — examples/pytorch/multiple-choice/run_no_trainer.sh"
+      },
+      "sources": [
+        "examples/pytorch/multiple-choice/run_no_trainer.sh"
+      ],
+      "discovery_ids": [
+        "examples/pytorch/multiple-choice/run_no_trainer.sh"
       ],
       "official_paths": []
     },
@@ -31956,6 +32016,36 @@
         }
       },
       "limitations": "",
+      "id": "official:example:examples/pytorch/token-classification/run.sh",
+      "group": "examples",
+      "title": {
+        "zh": "run.sh — examples/pytorch/token-classification/run.sh",
+        "en": "run.sh — examples/pytorch/token-classification/run.sh"
+      },
+      "sources": [
+        "examples/pytorch/token-classification/run.sh"
+      ],
+      "discovery_ids": [
+        "examples/pytorch/token-classification/run.sh"
+      ],
+      "official_paths": []
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "limitations": "",
       "id": "official:example:examples/pytorch/token-classification/run_ner.py",
       "group": "examples",
       "title": {
@@ -31997,6 +32087,36 @@
       ],
       "discovery_ids": [
         "examples/pytorch/token-classification/run_ner_no_trainer.py"
+      ],
+      "official_paths": []
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "limitations": "",
+      "id": "official:example:examples/pytorch/token-classification/run_no_trainer.sh",
+      "group": "examples",
+      "title": {
+        "zh": "run_no_trainer.sh — examples/pytorch/token-classification/run_no_trainer.sh",
+        "en": "run_no_trainer.sh — examples/pytorch/token-classification/run_no_trainer.sh"
+      },
+      "sources": [
+        "examples/pytorch/token-classification/run_no_trainer.sh"
+      ],
+      "discovery_ids": [
+        "examples/pytorch/token-classification/run_no_trainer.sh"
       ],
       "official_paths": []
     },
@@ -32117,6 +32237,36 @@
       ],
       "discovery_ids": [
         "examples/pytorch/xla_spawn.py"
+      ],
+      "official_paths": []
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "limitations": "",
+      "id": "official:example:examples/quantization/custom_quantization.py",
+      "group": "examples",
+      "title": {
+        "zh": "custom_quantization — examples/quantization/custom_quantization.py",
+        "en": "custom_quantization — examples/quantization/custom_quantization.py"
+      },
+      "sources": [
+        "examples/quantization/custom_quantization.py"
+      ],
+      "discovery_ids": [
+        "examples/quantization/custom_quantization.py"
       ],
       "official_paths": []
     },

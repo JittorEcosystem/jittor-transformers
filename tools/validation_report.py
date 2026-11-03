@@ -21,6 +21,7 @@ def claim(case,device):
 def task_key(source):
     parts=source.split('/')
     if not source.startswith('examples/'):return source,'blob'
+    if parts[:2]==['examples','pytorch'] and len(parts)==3:return 'examples/pytorch','tree'
     depth=3 if parts[:2]==['examples','pytorch'] else 2
     return ('/'.join(parts[:depth]),'tree') if len(parts)>depth else (source,'blob')
 def make_tasks(scope,lock,names):
@@ -33,7 +34,8 @@ def make_tasks(scope,lock,names):
     for (key,kind),cases in sorted(groups.items()):
         title=names[key]
         if set(title)!={'zh','en'} or any(not isinstance(x,str) or not x.strip() or len(x)>80 or re.search(r'[\n|\[\]<>]',x) for x in title.values()):raise ValueError('Invalid bilingual task name')
-        tasks.append(dict(id=key,title=title,url=lock['repository']+'/'+kind+'/'+lock['commit']+'/'+key,cases=cases))
+        tasks.append(dict(id=key,title=title,url=lock['repository']+'/'+kind+'/'+lock['commit']+'/'+key,cases=cases,
+                          aliases=[anchor(c['sources'][0]) for c in cases if key=='examples/pytorch']))
     ids=[anchor(t['id']) for t in tasks]
     if len(set(ids))!=len(ids) or not all(ids):raise ValueError('Task anchors collide')
     return tasks
@@ -81,6 +83,7 @@ def validation(tasks,results,english,preface=''):
            ('Generated from the same scope and evidence as the support matrix. Each task has a stable section.' if english else '与支持表由同一份范围和证据生成，每项任务有固定章节。'),'',
            '['+('Support matrix' if english else '支持范围')+'](support'+suffix+'.md) · ['+('Testing' if english else '测试说明')+'](testing'+suffix+'.md)','']
     for task in tasks:
+        lines += ['<a id="'+alias+'"></a>' for alias in task.get('aliases',[])]
         lines+=['<a id="'+anchor(task['id'])+'"></a>','','## '+task['title']['en' if english else 'zh'],'']
         if task['url']:lines+=['['+('Official task' if english else '官方任务')+']('+task['url']+')','']
         lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']

@@ -3,21 +3,9 @@
     "zh": "三维并行",
     "en": "3D parallelism"
   },
-  "examples/pytorch/3d_parallel_checks.py": {
-    "zh": "三维并行检查",
-    "en": "3D parallel checks"
-  },
   "examples/pytorch/audio-classification": {
     "zh": "音频分类",
     "en": "Audio classification"
-  },
-  "examples/pytorch/continuous_batching.py": {
-    "zh": "连续批处理",
-    "en": "Continuous batching"
-  },
-  "examples/pytorch/continuous_batching_simple.py": {
-    "zh": "简化连续批处理",
-    "en": "Simple continuous batching"
   },
   "examples/pytorch/contrastive-image-text": {
     "zh": "图文对比学习",
@@ -79,17 +67,9 @@
     "zh": "词元分类",
     "en": "Token classification"
   },
-  "examples/pytorch/transformers_serve_cb_eval_job.py": {
-    "zh": "推理服务批处理评估",
-    "en": "Serving batch evaluation"
-  },
   "examples/pytorch/translation": {
     "zh": "机器翻译",
     "en": "Translation"
-  },
-  "examples/pytorch/xla_spawn.py": {
-    "zh": "XLA 任务启动",
-    "en": "XLA launcher"
   },
   "examples/quantization": {
     "zh": "模型量化",
@@ -106,5 +86,9 @@
   "examples/training": {
     "zh": "分布式训练",
     "en": "Distributed training"
+  },
+  "examples/pytorch": {
+    "zh": "PyTorch 推理与并行训练示例",
+    "en": "PyTorch inference and parallel-training examples"
   }
 }

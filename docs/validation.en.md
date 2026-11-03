@@ -31,10 +31,16 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
 
 <a id="examples-pytorch-3d-parallel-checks-py"></a>
+<a id="examples-pytorch-context-parallel-py"></a>
+<a id="examples-pytorch-continuous-batching-py"></a>
+<a id="examples-pytorch-continuous-batching-simple-py"></a>
+<a id="examples-pytorch-transformers-serve-cb-eval-job-py"></a>
+<a id="examples-pytorch-xla-spawn-py"></a>
+<a id="examples-pytorch"></a>
 
-## 3D parallel checks
+## PyTorch inference and parallel-training examples
 
-[Official task](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/3d_parallel_checks.py)
+[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -48,32 +54,6 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 ## Audio classification
 
 [Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/audio-classification)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-continuous-batching-py"></a>
-
-## Continuous batching
-
-[Official task](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching.py)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-continuous-batching-simple-py"></a>
-
-## Simple continuous batching
-
-[Official task](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching_simple.py)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -277,37 +257,11 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | ROCM | No configuration recorded | Unverified | — | All configurations unverified |
 | ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
 
-<a id="examples-pytorch-transformers-serve-cb-eval-job-py"></a>
-
-## Serving batch evaluation
-
-[Official task](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/transformers_serve_cb_eval_job.py)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
-
 <a id="examples-pytorch-translation"></a>
 
 ## Translation
 
 [Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/translation)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
-
-<a id="examples-pytorch-xla-spawn-py"></a>
-
-## XLA launcher
-
-[Official task](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/xla_spawn.py)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|

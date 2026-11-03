@@ -11,7 +11,7 @@ def discover(catalog):
         source=entry['source']
         if entry['kind']=='test_module':
             group='tests';kind='test';paths=[source]
-        elif entry['kind']=='example' and entry.get('runnable') and source.endswith('.py'):
+        elif entry['kind']=='example' and entry.get('runnable') and source.endswith(('.py','.sh')):
             group='examples';kind='example';paths=[]
         else:continue
         name=source.rsplit('/',1)[-1].removesuffix('.py')
@@ -45,6 +45,7 @@ def refresh(scope,catalog):
 def example_task(source):
     """Keep semantic task directories; direct launcher files are individual tasks."""
     parts=source.split('/')
+    if parts[:2]==['examples','pytorch'] and len(parts)==3:return 'examples/pytorch','tree'
     depth=3 if parts[:2]==['examples','pytorch'] else 2
     if len(parts)>depth:
         return '/'.join(parts[:depth]),'tree'

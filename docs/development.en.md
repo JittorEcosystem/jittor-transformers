@@ -21,3 +21,5 @@ Upgrade upstream by importing original files from an exact commit, preserving li
 `support/framework-runtime.json` pins the source-verified installed file inventories of Jittor core and jittor-compat separately. Runtime checks reject added, removed or changed files before and after execution.
 
 After installing the pinned wheels, run `python tools/lock_framework.py --source-repository "$JITTOR_SOURCE" --write`. It reads the exact pinned Git objects, compares every installed runtime file byte-for-byte and regenerates the framework lock. Omit `--write` to verify it.
+
+Example discovery covers main-guard and module-level workloads plus shell launchers. Group variants under the same task directory. Modular source-conversion fixtures and definition-only helpers are not runtime tasks.

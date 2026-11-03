@@ -31,10 +31,16 @@
 | ASCEND | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-3d-parallel-checks-py"></a>
+<a id="examples-pytorch-context-parallel-py"></a>
+<a id="examples-pytorch-continuous-batching-py"></a>
+<a id="examples-pytorch-continuous-batching-simple-py"></a>
+<a id="examples-pytorch-transformers-serve-cb-eval-job-py"></a>
+<a id="examples-pytorch-xla-spawn-py"></a>
+<a id="examples-pytorch"></a>
 
-## 三维并行检查
+## PyTorch 推理与并行训练示例
 
-[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/3d_parallel_checks.py)
+[官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -48,32 +54,6 @@
 ## 音频分类
 
 [官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/audio-classification)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| ROCM | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| ASCEND | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-continuous-batching-py"></a>
-
-## 连续批处理
-
-[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching.py)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| ROCM | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| ASCEND | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-continuous-batching-simple-py"></a>
-
-## 简化连续批处理
-
-[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching_simple.py)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -277,37 +257,11 @@
 | ROCM | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | ASCEND | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
-<a id="examples-pytorch-transformers-serve-cb-eval-job-py"></a>
-
-## 推理服务批处理评估
-
-[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/transformers_serve_cb_eval_job.py)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| ROCM | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| ASCEND | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
 <a id="examples-pytorch-translation"></a>
 
 ## 机器翻译
 
 [官方任务](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/translation)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| ROCM | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| ASCEND | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-
-<a id="examples-pytorch-xla-spawn-py"></a>
-
-## XLA 任务启动
-
-[官方任务](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/xla_spawn.py)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|

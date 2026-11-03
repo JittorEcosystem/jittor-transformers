@@ -353,3 +353,19 @@ def test_framework_payload_changes_are_detected(tmp_path,mutation,monkeypatch):
     elif mutation=='missing':p.unlink()
     else:p.write_text('changed')
     with pytest.raises(RuntimeError,match='added, missing or changed'):framework_identity.verify({'jittor':'fixed'})
+
+
+def test_top_level_workloads_and_shell_variants_are_in_task_inventory():
+    import feature_inventory
+    lock,catalog=upstream_inventory.check()
+    rows=feature_inventory.discover(catalog)
+    sources={row['sources'][0] for row in rows if row['group']=='examples'}
+    assert {'examples/pytorch/context_parallel.py','examples/quantization/custom_quantization.py',
+            'examples/pytorch/multiple-choice/run_no_trainer.sh','examples/pytorch/token-classification/run.sh'} <= sources
+    assert not any(p.startswith('examples/modular-transformers/') for p in sources)
+    assert feature_inventory.example_task('examples/pytorch/context_parallel.py')==('examples/pytorch','tree')
+
+
+def test_helper_definitions_do_not_become_top_level_workloads(tmp_path):
+    path=tmp_path/'helper.py';path.write_text('def helper():\n    model.train()\n')
+    assert not upstream_inventory.runnable_example(path)

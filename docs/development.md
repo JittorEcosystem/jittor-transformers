@@ -21,3 +21,5 @@ host 执行器读取已安装的 `jittor-compat` 或显式的 `JITTOR_COMPAT_SOU
 `support/framework-runtime.json` 分别锁定 Jittor 核心与 jittor-compat 经源码逐字节核对的安装文件清单；执行前后拒绝新增、丢失或变更文件。
 
 安装固定 wheel 后运行 `python tools/lock_framework.py --source-repository "$JITTOR_SOURCE" --write`；工具读取固定提交的 Git 原件，逐字节比较每个已安装运行时文件后生成锁。去掉 `--write` 可仅校验。
+
+示例发现覆盖 main 入口、模块顶层工作负载及 shell 启动脚本，变体归入同一任务目录。模块化源码转换 fixture 与只有定义的辅助文件不列为运行任务。
