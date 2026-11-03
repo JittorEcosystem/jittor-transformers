@@ -32463,4 +32463,16 @@
       "id": "official:example:examples/training/distributed_training.py",
       "group": "examples",
       "title": {
-        "zh": "distributed_training — examples/training/distributed
+        "zh": "distributed_training — examples/training/distributed_training.py",
+        "en": "distributed_training — examples/training/distributed_training.py"
+      },
+      "sources": [
+        "examples/training/distributed_training.py"
+      ],
+      "discovery_ids": [
+        "examples/training/distributed_training.py"
+      ],
+      "official_paths": []
+    }
+  ]
+}
