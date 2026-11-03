@@ -14,8 +14,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:test:tests/utils/test_model_output.py; scope: Declared representative scope: the 9 selected official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b (Jittor/jittor#18064, #18071, #18072). Other corpus modules are outside this declared scope and are not claimed.; test_nodes: tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-utils-test-model-output-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:test:tests/utils/test_model_output.py; scope: Declared representative scope: the 9 selected official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-utils-test-model-output-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:test:tests/utils/test_model_output.py; scope: Declared representative scope: the 9 selected official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-test-tests-utils-test-model-output-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -27,8 +27,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/text-generation/run_generation.py; scope: Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor; hardware: AMD EPYC 7543 32-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-text-generation-run-generation-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/text-generation/run_generation.py; scope: Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-text-generation-run-generation-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/text-generation/run_generation.py; scope: Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-text-generation-run-generation-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -40,8 +40,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/language-modeling/run_mlm.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-language-modeling-run-mlm-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/language-modeling/run_mlm.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-language-modeling-run-mlm-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/language-modeling/run_mlm.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-language-modeling-run-mlm-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -55,10 +55,12 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/continuous_batching.py; scope: Blocked: official continuous-batching tests need flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. | 阻塞 | — | 其他配置 |
-| CPU | official:example:examples/pytorch/continuous_batching_simple.py; scope: Blocked: official continuous-batching tests need flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. | 阻塞 | — | 其他配置 |
-| CPU | official:example:examples/pytorch/transformers_serve_cb_eval_job.py; scope: Blocked: official continuous-batching tests need flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. | 阻塞 | — | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/continuous_batching.py; scope: Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide. | 阻塞 | — | 其他配置 |
+| CPU | official:example:examples/pytorch/continuous_batching_simple.py; scope: Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide. | 阻塞 | — | 其他配置 |
+| CPU | official:example:examples/pytorch/transformers_serve_cb_eval_job.py; scope: Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/continuous_batching.py; scope: Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/continuous_batching_simple.py; scope: Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/transformers_serve_cb_eval_job.py; scope: Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide. | 阻塞 | — | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -70,7 +72,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/quantization/custom_quantization.py; scope: L1 workflow acceptance: upstream examples/quantization/custom_quantization.py representative configuration - custom quantizer via from_pretrained(quantization_config=CustomConfig()) and generate() with the local Qwen3-0.6B checkpoint (Hub model id substituted), exit 0. Framework pin 2.0-refactor-zy b7b64aa9b. The hqq official unit nodes remain uncovered (RUN_SLOW + accelerator required); fallback counters were not instrumented for this manual run.; hardware: cscg-qh11 compute node (128 cores; CPU model not captured in the run log) | 验证 | [执行摘要](#execution-workflow-quantization-example-cpu) | 其他配置 |
+| CPU | official:example:examples/quantization/custom_quantization.py; scope: Declared representative scope: official node(s) . Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; hardware: cscg-qh11 compute node (128 cores; CPU model not captured in the run log) | 验证 | [执行摘要](#execution-workflow-quantization-example-cpu) | 其他配置 |
 | CPU | official:example:examples/quantization/custom_quantization_int8_example.py; scope: Variant outside the declared representative scope; the quantization task declares the custom_quantization.py workflow. | 不适用 | — | 其他配置 |
 | NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
@@ -84,8 +86,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/text-classification/run_classification.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-text-classification-run-classification-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/text-classification/run_classification.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-text-classification-run-classification-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/text-classification/run_classification.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-text-classification-run-classification-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -97,8 +99,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/question-answering/run_qa.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-question-answering-run-qa-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/question-answering/run_qa.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-question-answering-run-qa-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/question-answering/run_qa.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-question-answering-run-qa-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -110,8 +112,9 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/summarization/run_summarization.py; scope: Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-summarization-run-summarization-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/summarization/run_summarization.py; scope: Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-summarization-run-summarization-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/summarization/run_summarization.py; scope: Blocked on CUDA: T5ModelTest::test_determinism reaches native jt.where(cond), whose nonzero kernel fails to compile with CUDA 13 (cub::CountingInputIterator removed); a core C++ toolchain issue, evidence logs/t5-fixed.log. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/summarization/run_summarization_no_trainer.py; scope: Blocked on CUDA: T5ModelTest::test_determinism reaches native jt.where(cond), whose nonzero kernel fails to compile with CUDA 13 (cub::CountingInputIterator removed); a core C++ toolchain issue, evidence logs/t5-fixed.log. | 阻塞 | — | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -123,8 +126,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/translation/run_translation.py; scope: Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism; hardware: AMD EPYC 7543 32-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-translation-run-translation-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/translation/run_translation.py; scope: Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-translation-run-translation-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/translation/run_translation.py; scope: Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-translation-run-translation-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -136,8 +139,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/token-classification/run_ner.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-token-classification-run-ner-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/token-classification/run_ner.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-token-classification-run-ner-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/token-classification/run_ner.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-token-classification-run-ner-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -149,8 +152,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/image-classification/run_image_classification.py; scope: Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-image-classification-run-image-classification-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/image-classification/run_image_classification.py; scope: Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-image-classification-run-image-classification-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/image-classification/run_image_classification.py; scope: Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-image-classification-run-image-classification-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -162,8 +165,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py; scope: Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-speech-recognition-run-speech-recognition-ctc-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py; scope: Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-speech-recognition-run-speech-recognition-ctc-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py; scope: Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-speech-recognition-run-speech-recognition-ctc-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -175,8 +178,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/contrastive-image-text/run_clip.py; scope: Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-contrastive-image-text-run-clip-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/contrastive-image-text/run_clip.py; scope: Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-contrastive-image-text-run-clip-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/contrastive-image-text/run_clip.py; scope: Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-contrastive-image-text-run-clip-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -188,9 +191,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/object-detection/run_object_detection.py; scope: Blocked: the official DETR determinism node fails in jt.randint (int/tuple TypeError); the root cause is owned by the torchmetrics lead's Jittor fix and is not yet available. | 阻塞 | — | 其他配置 |
-| CPU | official:example:examples/pytorch/object-detection/run_object_detection_no_trainer.py; scope: Blocked: the official DETR determinism node fails in jt.randint (int/tuple TypeError); the root cause is owned by the torchmetrics lead's Jittor fix and is not yet available. | 阻塞 | — | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/object-detection/run_object_detection.py; scope: Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-object-detection-run-object-detection-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/object-detection/run_object_detection.py; scope: Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-object-detection-run-object-detection-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -202,8 +204,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; scope: Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism; hardware: AMD EPYC 7543 32-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; scope: Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; scope: Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -215,8 +217,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; scope: Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; scope: Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; scope: Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -228,8 +230,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/audio-classification/run_audio_classification.py; scope: Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/audio-classification/run_audio_classification.py; scope: Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/audio-classification/run_audio_classification.py; scope: Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -241,8 +243,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/multiple-choice/run_swag.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-multiple-choice-run-swag-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/multiple-choice/run_swag.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-multiple-choice-run-swag-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/multiple-choice/run_swag.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-multiple-choice-run-swag-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -254,8 +256,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/training/distributed_training.py; scope: Blocked: the official distributed-training workflow needs multi-process torch.distributed and multiple devices; Jittor's distributed frontend requires jittor.distributed.launch, which torchrun/accelerate-launched official tests do not use. | 阻塞 | — | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/training/distributed_training.py; scope: Blocked: the official distributed example needs multi-process torch.distributed; the Jittor frontend does not implement point-to-point send/recv (NotImplementedError at jittor/compat/torch/installers/distributed.py:688, evidence dist-logs/rank0.log and rank1.log), and its launcher differs from torchrun. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/training/distributed_training.py; scope: Blocked: the official distributed example needs multi-process torch.distributed; the Jittor frontend does not implement point-to-point send/recv (NotImplementedError at jittor/compat/torch/installers/distributed.py:688, evidence dist-logs/rank0.log and rank1.log), and its launcher differs from torchrun. | 阻塞 | — | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -267,8 +269,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/context_parallel.py; scope: Blocked: context parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch. | 阻塞 | — | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/context_parallel.py; scope: Blocked: context parallelism needs multi-process torch.distributed with point-to-point and device-mesh support; the frontend leaves send/recv unimplemented and the workflow needs multiple GPUs. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/context_parallel.py; scope: Blocked: context parallelism needs multi-process torch.distributed with point-to-point and device-mesh support; the frontend leaves send/recv unimplemented and the workflow needs multiple GPUs. | 阻塞 | — | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -281,9 +283,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/3D_parallel.py; scope: Blocked: 3D parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch. | 阻塞 | — | 其他配置 |
-| CPU | official:example:examples/pytorch/3d_parallel_checks.py; scope: Blocked: 3D parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch. | 阻塞 | — | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/3D_parallel.py; scope: Blocked: 3D parallelism needs multi-process torch.distributed, DTensor/device-mesh and point-to-point support that the frontend does not provide. | 阻塞 | — | 其他配置 |
+| CPU | official:example:examples/pytorch/3d_parallel_checks.py; scope: Blocked: 3D parallelism needs multi-process torch.distributed, DTensor/device-mesh and point-to-point support that the frontend does not provide. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/3D_parallel.py; scope: Blocked: 3D parallelism needs multi-process torch.distributed, DTensor/device-mesh and point-to-point support that the frontend does not provide. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/3d_parallel_checks.py; scope: Blocked: 3D parallelism needs multi-process torch.distributed, DTensor/device-mesh and point-to-point support that the frontend does not provide. | 阻塞 | — | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -295,8 +298,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/image-pretraining/run_mae.py; scope: Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-image-pretraining-run-mae-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/image-pretraining/run_mae.py; scope: Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-image-pretraining-run-mae-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/image-pretraining/run_mae.py; scope: Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-pytorch-image-pretraining-run-mae-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -308,8 +311,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py; scope: Blocked: the official Wav2Vec2 determinism node fails on a compat autograd gap (requires_grad change on a non-leaf variable). | 阻塞 | — | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py; scope: Blocked: the official Wav2Vec2 determinism node fails while constructing Wav2Vec2GumbelVectorQuantizer (torch.FloatTensor then requires_grad_(False) on a non-leaf). Fix Jittor/jittor#18084 is open and independently verified; re-run after it merges. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py; scope: Blocked: the official Wav2Vec2 determinism node fails while constructing Wav2Vec2GumbelVectorQuantizer (torch.FloatTensor then requires_grad_(False) on a non-leaf). Fix Jittor/jittor#18084 is open and independently verified; re-run after it merges. | 阻塞 | — | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -321,8 +324,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/scheduler/run_greedy.py; scope: Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-scheduler-run-greedy-py-cpu) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/scheduler/run_greedy.py; scope: Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures).; test_nodes: tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-scheduler-run-greedy-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/scheduler/run_greedy.py; scope: Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.; test_nodes: tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-example-examples-scheduler-run-greedy-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -334,8 +337,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/run_on_remote.py; scope: Blocked: requires a configured remote execution service. | 阻塞 | — | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/run_on_remote.py; scope: Blocked: requires runhouse plus a configured remote execution service/cluster. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/run_on_remote.py; scope: Blocked: requires runhouse plus a configured remote execution service/cluster. | 阻塞 | — | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -348,7 +351,7 @@
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | official:example:examples/pytorch/xla_spawn.py; scope: Blocked: requires torch_xla, which is not installed and is incompatible with the frontend. | 阻塞 | — | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| NVIDIA / CUDA | official:example:examples/pytorch/xla_spawn.py; scope: Blocked: requires torch_xla, which is not installed and is incompatible with the frontend. | 阻塞 | — | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -371,7 +374,7 @@
 | versions | schema_version: 1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | — |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | — |
 | fallback_after | — |
 | placement_scope | — |
@@ -389,14 +392,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7763 64-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 9 |
 | call_results | passed: 9 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -423,14 +426,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7763 64-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -449,14 +452,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7763 64-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -475,14 +478,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7763 64-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -501,14 +504,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7763 64-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -527,14 +530,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7763 64-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -553,14 +556,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7543 32-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -579,14 +582,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7763 64-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -605,14 +608,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7763 64-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -631,14 +634,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7763 64-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -657,14 +660,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7543 32-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -683,14 +686,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7763 64-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -709,14 +712,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7543 32-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -735,14 +738,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7763 64-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -761,14 +764,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7763 64-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -787,14 +790,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 7763 64-Core Processor |
+| hardware | AMD EPYC 9554 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -820,7 +823,7 @@
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
-| compat_source_commit | b7b64aa9bfe456a7f7acabbdd5d8b2171c6d77a5 |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -831,11 +834,487 @@
 
 - `tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load`
 
+<a id="execution-official-example-examples-pytorch-object-detection-run-object-detection-py-cpu"></a>
+
+### official:example:examples/pytorch/object-detection/run_object_detection.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 9554 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism`
+
+<a id="execution-official-test-tests-utils-test-model-output-py-cuda"></a>
+
+### official:test:tests/utils/test_model_output.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 9 |
+| call_results | passed: 9 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_set_keys`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree`
+
+<a id="execution-official-example-examples-pytorch-language-modeling-run-mlm-py-cuda"></a>
+
+### official:example:examples/pytorch/language-modeling/run_mlm.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism`
+
+<a id="execution-official-example-examples-pytorch-text-classification-run-classification-py-cuda"></a>
+
+### official:example:examples/pytorch/text-classification/run_classification.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism`
+
+<a id="execution-official-example-examples-pytorch-question-answering-run-qa-py-cuda"></a>
+
+### official:example:examples/pytorch/question-answering/run_qa.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism`
+
+<a id="execution-official-example-examples-pytorch-token-classification-run-ner-py-cuda"></a>
+
+### official:example:examples/pytorch/token-classification/run_ner.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism`
+
+<a id="execution-official-example-examples-pytorch-multiple-choice-run-swag-py-cuda"></a>
+
+### official:example:examples/pytorch/multiple-choice/run_swag.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism`
+
+<a id="execution-official-example-examples-pytorch-translation-run-translation-py-cuda"></a>
+
+### official:example:examples/pytorch/translation/run_translation.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism`
+
+<a id="execution-official-example-examples-pytorch-image-classification-run-image-classification-py-cuda"></a>
+
+### official:example:examples/pytorch/image-classification/run_image_classification.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism`
+
+<a id="execution-official-example-examples-pytorch-speech-recognition-run-speech-recognition-ctc-py-cuda"></a>
+
+### official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism`
+
+<a id="execution-official-example-examples-pytorch-contrastive-image-text-run-clip-py-cuda"></a>
+
+### official:example:examples/pytorch/contrastive-image-text/run_clip.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism`
+
+<a id="execution-official-example-examples-pytorch-text-generation-run-generation-py-cuda"></a>
+
+### official:example:examples/pytorch/text-generation/run_generation.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor`
+
+<a id="execution-official-example-examples-scheduler-run-greedy-py-cuda"></a>
+
+### official:example:examples/scheduler/run_greedy.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params`
+
+<a id="execution-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cuda"></a>
+
+### official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism`
+
+<a id="execution-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cuda"></a>
+
+### official:example:examples/pytorch/audio-classification/run_audio_classification.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism`
+
+<a id="execution-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cuda"></a>
+
+### official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism`
+
+<a id="execution-official-example-examples-pytorch-image-pretraining-run-mae-py-cuda"></a>
+
+### official:example:examples/pytorch/image-pretraining/run_mae.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load`
+
+<a id="execution-official-example-examples-pytorch-object-detection-run-object-detection-py-cuda"></a>
+
+### official:example:examples/pytorch/object-detection/run_object_detection.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cuda |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 13d618abf7db05a11ac881ed419a97bab1320d2b |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism`
+
 ## 单测与当前验收
 
-已记录 Host：125 项通过、0 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。
+已记录 Host：132 项通过、0 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。
 
-官方候选端记录：17 份；记录内节点执行数：25。
+官方候选端记录：35 份；记录内节点执行数：51。
 
 仅原生参考：9 个官方节点通过。
 
