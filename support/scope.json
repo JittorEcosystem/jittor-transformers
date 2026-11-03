@@ -30407,7 +30407,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "The recorded runtime is the integration branch of the open Jittor PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072; the pin follows it until they merge. Scope: the nine listed ModelOutput/PyTree nodes only.",
+      "limitations": "The recorded runtime is the merged compat branch 2.0-refactor-zy at b7b64aa9b (fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072). Scope: the nine listed ModelOutput/PyTree nodes only.",
       "id": "official:test:tests/utils/test_model_output.py",
       "group": "tests",
       "title": {
@@ -30760,7 +30760,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/audio-classification/run_audio_classification.py",
       "group": "examples",
       "title": {
@@ -30887,7 +30887,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/contrastive-image-text/run_clip.py",
       "group": "examples",
       "title": {
@@ -30924,7 +30924,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/image-classification/run_image_classification.py",
       "group": "examples",
       "title": {
@@ -30991,7 +30991,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism and outputs-equivalence nodes are skipped upstream by design (random mask per forward); test_save_load is the recorded node.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism and outputs-equivalence nodes are skipped upstream by design (random mask per forward); test_save_load is the recorded node.",
       "id": "official:example:examples/pytorch/image-pretraining/run_mae.py",
       "group": "examples",
       "title": {
@@ -31073,7 +31073,7 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu",
-          "hardware": "AMD EPYC 7543 32-Core Processor",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism"
           ]
@@ -31088,7 +31088,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism node also needs scipy, installed in the runtime environment.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism node also needs scipy, installed in the runtime environment.",
       "id": "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py",
       "group": "examples",
       "title": {
@@ -31275,7 +31275,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/language-modeling/run_mlm.py",
       "group": "examples",
       "title": {
@@ -31402,7 +31402,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/multiple-choice/run_swag.py",
       "group": "examples",
       "title": {
@@ -31529,7 +31529,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/question-answering/run_qa.py",
       "group": "examples",
       "title": {
@@ -31671,7 +31671,7 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism"
           ]
@@ -31686,7 +31686,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py",
       "group": "examples",
       "title": {
@@ -31783,7 +31783,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py",
       "group": "examples",
       "title": {
@@ -31880,7 +31880,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. A manual pytest probe without the runner's CPU runtime scope mixed CPU and accelerator tensors in jt.concat; the official runner records the passing execution.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. A manual pytest probe without the runner's CPU runtime scope mixed CPU and accelerator tensors in jt.concat; the official runner records the passing execution.",
       "id": "official:example:examples/pytorch/summarization/run_summarization.py",
       "group": "examples",
       "title": {
@@ -31947,7 +31947,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/text-classification/run_classification.py",
       "group": "examples",
       "title": {
@@ -32059,7 +32059,7 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/text-generation/run_generation.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor"
           ]
@@ -32074,7 +32074,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/text-generation/run_generation.py",
       "group": "examples",
       "title": {
@@ -32141,7 +32141,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/token-classification/run_ner.py",
       "group": "examples",
       "title": {
@@ -32268,7 +32268,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/translation/run_translation.py",
       "group": "examples",
       "title": {
@@ -32455,7 +32455,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "Depends on the open Jittor compat PRs https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072 through the pinned integration branch; advance the pin when they merge. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
+      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/scheduler/run_greedy.py",
       "group": "examples",
       "title": {
