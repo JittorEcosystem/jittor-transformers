@@ -201,10 +201,14 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/object-detection/run_object_detection.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
+| CPU | official:example:examples/pytorch/object-detection/run_object_detection_no_trainer.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
+| NVIDIA / CUDA | official:example:examples/pytorch/object-detection/run_object_detection.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
+| NVIDIA / CUDA | official:example:examples/pytorch/object-detection/run_object_detection_no_trainer.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
+| AMD / ROCm | official:example:examples/pytorch/object-detection/run_object_detection.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
+| AMD / ROCm | official:example:examples/pytorch/object-detection/run_object_detection_no_trainer.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
+| Ascend | official:example:examples/pytorch/object-detection/run_object_detection.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
+| Ascend | official:example:examples/pytorch/object-detection/run_object_detection_no_trainer.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
 
 <a id="examples-pytorch-semantic-segmentation"></a>
 
@@ -214,10 +218,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; test_nodes: tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cpu) | Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified. |
+| NVIDIA / CUDA | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; 未记录选择细节 | 未验证 | — | Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified. |
+| AMD / ROCm | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; 未记录选择细节 | 未验证 | — | Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified. |
+| Ascend | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; 未记录选择细节 | 未验证 | — | Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified. |
 
 <a id="examples-pytorch-instance-segmentation"></a>
 
@@ -227,10 +231,14 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; 未记录选择细节 | 未验证 | — | Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded. |
+| CPU | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py; 未记录选择细节 | 未验证 | — | Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded. |
+| NVIDIA / CUDA | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; 未记录选择细节 | 未验证 | — | Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded. |
+| NVIDIA / CUDA | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py; 未记录选择细节 | 未验证 | — | Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded. |
+| AMD / ROCm | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; 未记录选择细节 | 未验证 | — | Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded. |
+| AMD / ROCm | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py; 未记录选择细节 | 未验证 | — | Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded. |
+| Ascend | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; 未记录选择细节 | 未验证 | — | Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded. |
+| Ascend | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py; 未记录选择细节 | 未验证 | — | Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded. |
 
 <a id="examples-pytorch-audio-classification"></a>
 
@@ -310,10 +318,18 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:example:examples/pytorch/image-pretraining/run_mae.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
+| CPU | official:example:examples/pytorch/image-pretraining/run_mim.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
+| CPU | official:example:examples/pytorch/image-pretraining/run_mim_no_trainer.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
+| NVIDIA / CUDA | official:example:examples/pytorch/image-pretraining/run_mae.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
+| NVIDIA / CUDA | official:example:examples/pytorch/image-pretraining/run_mim.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
+| NVIDIA / CUDA | official:example:examples/pytorch/image-pretraining/run_mim_no_trainer.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
+| AMD / ROCm | official:example:examples/pytorch/image-pretraining/run_mae.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
+| AMD / ROCm | official:example:examples/pytorch/image-pretraining/run_mim.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
+| AMD / ROCm | official:example:examples/pytorch/image-pretraining/run_mim_no_trainer.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
+| Ascend | official:example:examples/pytorch/image-pretraining/run_mae.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
+| Ascend | official:example:examples/pytorch/image-pretraining/run_mim.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
+| Ascend | official:example:examples/pytorch/image-pretraining/run_mim_no_trainer.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
 
 <a id="examples-pytorch-speech-pretraining"></a>
 
@@ -691,11 +707,37 @@
 
 - `tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params`
 
+<a id="execution-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cpu"></a>
+
+### official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
+| compat_source_commit | 35e1651bab0a81bc60ef10d319770a51cf0b7685 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism`
+
 ## 单测与当前验收
 
 已记录 Host：125 项通过、0 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。
 
-官方候选端记录：12 份；记录内节点执行数：20。
+官方候选端记录：13 份；记录内节点执行数：21。
 
 仅原生参考：9 个官方节点通过。
 

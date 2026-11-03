@@ -30979,7 +30979,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet.",
       "id": "official:example:examples/pytorch/image-pretraining/run_mae.py",
       "group": "examples",
       "title": {
@@ -31009,7 +31009,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet.",
       "id": "official:example:examples/pytorch/image-pretraining/run_mim.py",
       "group": "examples",
       "title": {
@@ -31039,7 +31039,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet.",
       "id": "official:example:examples/pytorch/image-pretraining/run_mim_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31069,7 +31069,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded.",
       "id": "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py",
       "group": "examples",
       "title": {
@@ -31099,7 +31099,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded.",
       "id": "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31443,7 +31443,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded.",
       "id": "official:example:examples/pytorch/object-detection/run_object_detection.py",
       "group": "examples",
       "title": {
@@ -31473,7 +31473,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded.",
       "id": "official:example:examples/pytorch/object-detection/run_object_detection_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31648,7 +31648,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "test_nodes": [
+            "tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -31660,7 +31665,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "Evidence covers the official test node(s) listed for the representative model; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py",
       "group": "examples",
       "title": {
@@ -31673,7 +31678,9 @@
       "discovery_ids": [
         "examples/pytorch/semantic-segmentation/run_semantic_segmentation.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/models/segformer/test_modeling_segformer.py"
+      ]
     },
     {
       "backends": {
@@ -32456,16 +32463,4 @@
       "id": "official:example:examples/training/distributed_training.py",
       "group": "examples",
       "title": {
-        "zh": "distributed_training — examples/training/distributed_training.py",
-        "en": "distributed_training — examples/training/distributed_training.py"
-      },
-      "sources": [
-        "examples/training/distributed_training.py"
-      ],
-      "discovery_ids": [
-        "examples/training/distributed_training.py"
-      ],
-      "official_paths": []
-    }
-  ]
-}
+        "zh": "distributed_training — examples/training/distributed
