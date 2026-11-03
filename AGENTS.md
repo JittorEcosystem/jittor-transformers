@@ -13,3 +13,5 @@
 - Validation pages start with the unit-test task and example tasks. Place host/tooling summaries after task tables in the execution-summary section; do not prepend them to the reader template. Preserve original execution evidence and stable anchors.
 
 - `support/tasks.json` key insertion order is the sole manual task priority. Keep unit tests first, then core workflows, extensions, scaling and specialized tasks; render both languages and both support/validation pages in that order. Explicitly place new tasks; never alphabetize or sort by validation status.
+
+- Group examples by semantic scenario, never a collection parent such as `examples/pytorch`. Keep existing task directories; when upstream provides flat scripts, use a real representative script link for each scenario and group only variants of that same scenario. Both report paths must use the same grouping function.

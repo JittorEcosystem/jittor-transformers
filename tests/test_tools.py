@@ -363,9 +363,22 @@ def test_top_level_workloads_and_shell_variants_are_in_task_inventory():
     assert {'examples/pytorch/context_parallel.py','examples/quantization/custom_quantization.py',
             'examples/pytorch/multiple-choice/run_no_trainer.sh','examples/pytorch/token-classification/run.sh'} <= sources
     assert not any(p.startswith('examples/modular-transformers/') for p in sources)
-    assert feature_inventory.example_task('examples/pytorch/context_parallel.py')==('examples/pytorch','tree')
+    assert feature_inventory.example_task('examples/pytorch/context_parallel.py')==('examples/pytorch/context_parallel.py','blob')
 
 
 def test_helper_definitions_do_not_become_top_level_workloads(tmp_path):
     path=tmp_path/'helper.py';path.write_text('def helper():\n    model.train()\n')
     assert not upstream_inventory.runnable_example(path)
+
+
+def test_root_examples_keep_independent_task_boundaries():
+    import feature_inventory as fi
+    import validation_report as vr
+    prefix = 'examples/pytorch/'
+    for file in ('context_parallel.py', '3d_parallel_checks.py', 'xla_spawn.py'):
+        assert fi.example_task(prefix + file) == (prefix + file, 'blob')
+        assert vr.task_key(prefix + file) == fi.example_task(prefix + file)
+    for file in ('continuous_batching.py', 'continuous_batching_simple.py',
+                 'transformers_serve_cb_eval_job.py'):
+        assert vr.task_key(prefix + file) == (prefix + 'continuous_batching.py', 'blob')
+    assert vr.task_key(prefix + 'new_scenario.py') == (prefix + 'new_scenario.py', 'blob')

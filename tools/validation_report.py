@@ -20,11 +20,8 @@ def claim(case,device):
     return value
 
 def task_key(source):
-    parts=source.split('/')
-    if not source.startswith('examples/'):return source,'blob'
-    if parts[:2]==['examples','pytorch'] and len(parts)==3:return 'examples/pytorch','tree'
-    depth=3 if parts[:2]==['examples','pytorch'] else 2
-    return ('/'.join(parts[:depth]),'tree') if len(parts)>depth else (source,'blob')
+    from feature_inventory import example_task
+    return example_task(source)
 def make_tasks(scope,lock,names):
     groups=defaultdict(list);tests=list(scope.get('cases',[]))
     for row in scope['upstream_features']:
@@ -38,7 +35,7 @@ def make_tasks(scope,lock,names):
         title=names[key]
         if set(title)!={'zh','en'} or any(not isinstance(x,str) or not x.strip() or len(x)>80 or re.search(r'[\n|\[\]<>]',x) for x in title.values()):raise ValueError('Invalid bilingual task name')
         tasks.append(dict(id=key,title=title,url=lock['repository']+'/'+kind+'/'+lock['commit']+'/'+key,cases=cases,
-                          aliases=[anchor(c['sources'][0]) for c in cases if key=='examples/pytorch']))
+                          aliases=[anchor(c['sources'][0]) for c in cases if c['sources'][0] != key and c['sources'][0].startswith('examples/pytorch/') and c['sources'][0].count('/') == 2]))
     ids=[anchor(t['id']) for t in tasks]
     if len(set(ids))!=len(ids) or not all(ids):raise ValueError('Task anchors collide')
     return tasks

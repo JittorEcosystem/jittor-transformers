@@ -253,17 +253,52 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
-<a id="examples-pytorch-3d-parallel-checks-py"></a>
-<a id="examples-pytorch-context-parallel-py"></a>
-<a id="examples-pytorch-continuous-batching-py"></a>
 <a id="examples-pytorch-continuous-batching-simple-py"></a>
 <a id="examples-pytorch-transformers-serve-cb-eval-job-py"></a>
+<a id="examples-pytorch-continuous-batching-py"></a>
+
+## Continuous batching inference
+
+[Official task](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching.py)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-context-parallel-py"></a>
+
+## Context parallelism
+
+[Official task](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/context_parallel.py)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
+<a id="examples-pytorch-3d-parallel-checks-py"></a>
+
+## 3D parallelism checks
+
+[Official task](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/3d_parallel_checks.py)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | All configurations unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | All configurations unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+
 <a id="examples-pytorch-xla-spawn-py"></a>
-<a id="examples-pytorch"></a>
 
-## PyTorch inference and parallel-training examples
+## XLA multiprocess launch
 
-[Official task](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch)
+[Official task](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/xla_spawn.py)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
