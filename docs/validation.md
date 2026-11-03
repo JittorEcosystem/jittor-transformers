@@ -6,16 +6,6 @@
 
 [支持范围](support.md) · [测试说明](testing.md)
 
-## 单测与当前验收
-
-已记录 Host：125 项通过、0 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。
-
-官方候选端记录：1 份；记录内节点执行数：9。
-
-仅原生参考：9 个官方节点通过。
-
-执行 `python tools/run_host_tests.py`；官方测试与复现命令及边界见[测试与验证](testing.md)。
-
 <a id="unit-tests"></a>
 
 ## 单测
@@ -415,3 +405,13 @@
 - `tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes`
 - `tests/utils/test_model_output.py::ModelOutputTester::test_set_keys`
 - `tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree`
+
+## 单测与当前验收
+
+已记录 Host：125 项通过、0 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。
+
+官方候选端记录：1 份；记录内节点执行数：9。
+
+仅原生参考：9 个官方节点通过。
+
+执行 `python tools/run_host_tests.py`；官方测试与复现命令及边界见[测试与验证](testing.md)。

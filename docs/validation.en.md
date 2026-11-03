@@ -6,16 +6,6 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 [Support matrix](support.en.md) · [Testing](testing.en.md)
 
-## Unit tests and current acceptance
-
-Recorded host: 125 passed, 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only; no numerical or device acceptance.
-
-Official candidate records: 1; recorded node executions: 9.
-
-Native reference only: 9 official nodes passed.
-
-Run `python tools/run_host_tests.py`; use [testing and reproduction commands](testing.en.md) for official executions and their limits.
-
 <a id="unit-tests"></a>
 
 ## Unit tests
@@ -415,3 +405,13 @@ Original selected nodes:
 - `tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes`
 - `tests/utils/test_model_output.py::ModelOutputTester::test_set_keys`
 - `tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree`
+
+## Unit tests and current acceptance
+
+Recorded host: 125 passed, 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only; no numerical or device acceptance.
+
+Official candidate records: 1; recorded node executions: 9.
+
+Native reference only: 9 official nodes passed.
+
+Run `python tools/run_host_tests.py`; use [testing and reproduction commands](testing.en.md) for official executions and their limits.

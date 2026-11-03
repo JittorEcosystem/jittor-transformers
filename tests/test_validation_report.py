@@ -86,3 +86,11 @@ def test_acceptance_criteria_live_in_testing_not_execution_ledger():
         assert '| L2' in testing and '| L2' not in ledger
         for phrase in ('不是新跑','These are recorded executions','not newly awarded'):
             assert phrase not in ledger
+
+
+def test_task_tables_precede_host_execution_overview():
+    tasks,results=inputs()
+    for english in (False,True):
+        text=vr.validation(tasks,results,english,'HOST_EXECUTION_OVERVIEW')
+        assert text.index('<a id="unit-tests">')<text.index('<a id="execution-results">')<text.index('HOST_EXECUTION_OVERVIEW')
+        for key in vr.runs(results):assert vr.anchor(key) in text

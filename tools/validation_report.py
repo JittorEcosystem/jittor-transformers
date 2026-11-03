@@ -80,7 +80,6 @@ def validation(tasks,results,english,preface=''):
     lines=['# '+('Validation records' if english else '验证记录'),'','[中文](validation.md) · [English](validation.en.md)','',
            ('Generated from the same scope and evidence as the support matrix. Each task has a stable section.' if english else '与支持表由同一份范围和证据生成，每项任务有固定章节。'),'',
            '['+('Support matrix' if english else '支持范围')+'](support'+suffix+'.md) · ['+('Testing' if english else '测试说明')+'](testing'+suffix+'.md)','']
-    if preface:lines += [preface,'']
     for task in tasks:
         lines+=['<a id="'+anchor(task['id'])+'"></a>','','## '+task['title']['en' if english else 'zh'],'']
         if task['url']:lines+=['['+('Official task' if english else '官方任务')+']('+task['url']+')','']
@@ -107,4 +106,5 @@ def validation(tasks,results,english,preface=''):
         summary={'backend':run.get('backend'),'device':run.get('device'),'hardware':run.get('hardware'),'exit_code':run.get('exit_code'),'collected_nodes':len(set(run.get('collected',[]))),'call_results':dict(counts),'versions':run.get('versions') or {k:v for k,v in run.items() if k.endswith('_version')},'upstream_commit':run.get('upstream_commit'),'framework_source_commit':run.get('framework_source_commit'),'compat_source_commit':run.get('compat_source_commit'),'fallback_before':run.get('fallback_before'),'fallback_after':run.get('fallback_after'),'placement_scope':run.get('placement_scope'),'command':run.get('command'),'error':run.get('error')}
         for field,value in summary.items():lines.append('| '+field+' | '+inline(value)+' |')
         lines+=['',('Original selected nodes:' if english else '原始选定节点：'),'']+['- `'+inline(node)+'`' for node in run.get('collected',[])]+['']
+    if preface:lines += [preface,'']
     return '\n'.join(lines).rstrip()+'\n'

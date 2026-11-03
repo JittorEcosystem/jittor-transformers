@@ -9,3 +9,5 @@
 - Stage explicit task paths. Do not publish credentials.
 
 - Keep the fixed support template: concise matrix only, unit tests first, named task rows, per-device links to stable validation anchors. Generate paired support and validation pages together with `tools/support_matrix.py`; retain underlying scope/evidence and task names. New claims still require the existing source/device/evidence gates. Never hand-edit generated statuses.
+
+- Validation pages start with the unit-test task and example tasks. Place host/tooling summaries after task tables in the execution-summary section; do not prepend them to the reader template. Preserve original execution evidence and stable anchors.
