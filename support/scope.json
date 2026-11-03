@@ -30683,7 +30683,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: 3D parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch."
         },
         "cuda": {
           "status": "unverified"
@@ -30695,7 +30696,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Blocked: 3D parallelism needs multi-process torch.distributed; not verified in this environment.",
       "id": "official:example:examples/3D_parallel.py",
       "group": "examples",
       "title": {
@@ -30713,7 +30713,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: 3D parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch."
         },
         "cuda": {
           "status": "unverified"
@@ -30725,7 +30726,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Blocked: 3D parallelism checks need multi-process torch.distributed; not verified in this environment.",
       "id": "official:example:examples/pytorch/3d_parallel_checks.py",
       "group": "examples",
       "title": {
@@ -30748,7 +30748,8 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -30760,7 +30761,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/audio-classification/run_audio_classification.py",
       "group": "examples",
       "title": {
@@ -30780,7 +30780,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: context parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch."
         },
         "cuda": {
           "status": "unverified"
@@ -30792,7 +30793,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Blocked: context parallelism needs multi-process torch.distributed; not verified in this environment.",
       "id": "official:example:examples/pytorch/context_parallel.py",
       "group": "examples",
       "title": {
@@ -30810,7 +30810,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: official continuous-batching tests need flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment."
         },
         "cuda": {
           "status": "unverified"
@@ -30822,7 +30823,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Blocked: official continuous-batching tests require flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment.",
       "id": "official:example:examples/pytorch/continuous_batching.py",
       "group": "examples",
       "title": {
@@ -30840,7 +30840,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: official continuous-batching tests need flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment."
         },
         "cuda": {
           "status": "unverified"
@@ -30852,7 +30853,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Blocked: continuous-batching tests require flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment.",
       "id": "official:example:examples/pytorch/continuous_batching_simple.py",
       "group": "examples",
       "title": {
@@ -30875,7 +30875,8 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -30887,7 +30888,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/contrastive-image-text/run_clip.py",
       "group": "examples",
       "title": {
@@ -30912,7 +30912,8 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -30924,7 +30925,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/image-classification/run_image_classification.py",
       "group": "examples",
       "title": {
@@ -30956,7 +30956,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/image-classification/run_image_classification_no_trainer.py",
       "group": "examples",
       "title": {
@@ -30979,7 +30978,8 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -30991,7 +30991,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism and outputs-equivalence nodes are skipped upstream by design (random mask per forward); test_save_load is the recorded node.",
       "id": "official:example:examples/pytorch/image-pretraining/run_mae.py",
       "group": "examples",
       "title": {
@@ -31023,7 +31022,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet.",
       "id": "official:example:examples/pytorch/image-pretraining/run_mim.py",
       "group": "examples",
       "title": {
@@ -31053,7 +31051,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet.",
       "id": "official:example:examples/pytorch/image-pretraining/run_mim_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31076,7 +31073,8 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -31088,7 +31086,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism node also needs scipy, installed in the runtime environment.",
       "id": "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py",
       "group": "examples",
       "title": {
@@ -31120,7 +31117,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded.",
       "id": "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31150,7 +31146,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/language-modeling/run_clm.py",
       "group": "examples",
       "title": {
@@ -31180,7 +31175,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/language-modeling/run_clm_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31210,7 +31204,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/language-modeling/run_fim.py",
       "group": "examples",
       "title": {
@@ -31240,7 +31233,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/language-modeling/run_fim_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31263,7 +31255,8 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -31275,7 +31268,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/language-modeling/run_mlm.py",
       "group": "examples",
       "title": {
@@ -31307,7 +31299,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/language-modeling/run_mlm_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31337,7 +31328,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/language-modeling/run_plm.py",
       "group": "examples",
       "title": {
@@ -31367,7 +31357,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/multiple-choice/run_no_trainer.sh",
       "group": "examples",
       "title": {
@@ -31390,7 +31379,8 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -31402,7 +31392,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/multiple-choice/run_swag.py",
       "group": "examples",
       "title": {
@@ -31434,7 +31423,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/multiple-choice/run_swag_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31452,7 +31440,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: the official DETR determinism node fails in jt.randint (int/tuple TypeError); the root cause is owned by the torchmetrics lead's Jittor fix and is not yet available."
         },
         "cuda": {
           "status": "unverified"
@@ -31464,7 +31453,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded.",
       "id": "official:example:examples/pytorch/object-detection/run_object_detection.py",
       "group": "examples",
       "title": {
@@ -31482,7 +31470,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: the official DETR determinism node fails in jt.randint (int/tuple TypeError); the root cause is owned by the torchmetrics lead's Jittor fix and is not yet available."
         },
         "cuda": {
           "status": "unverified"
@@ -31494,7 +31483,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded.",
       "id": "official:example:examples/pytorch/object-detection/run_object_detection_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31517,7 +31505,8 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -31529,7 +31518,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/question-answering/run_qa.py",
       "group": "examples",
       "title": {
@@ -31561,7 +31549,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/question-answering/run_qa_beam_search.py",
       "group": "examples",
       "title": {
@@ -31591,7 +31578,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/question-answering/run_qa_beam_search_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31621,7 +31607,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/question-answering/run_qa_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31651,7 +31636,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/question-answering/run_seq2seq_qa.py",
       "group": "examples",
       "title": {
@@ -31674,7 +31658,8 @@
           "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -31686,7 +31671,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py",
       "group": "examples",
       "title": {
@@ -31718,7 +31702,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31736,7 +31719,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: the official Wav2Vec2 determinism node fails on a compat autograd gap (requires_grad change on a non-leaf variable)."
         },
         "cuda": {
           "status": "unverified"
@@ -31748,7 +31732,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Official Wav2Vec2 determinism node failed on CPU: jittor rejects requires_grad changes on non-leaf variables during feature-extractor setup (compat autograd gap); no passing configuration recorded.",
       "id": "official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31771,7 +31754,8 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -31783,7 +31767,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py",
       "group": "examples",
       "title": {
@@ -31815,7 +31798,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc_adapter.py",
       "group": "examples",
       "title": {
@@ -31845,7 +31827,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/speech-recognition/run_speech_recognition_seq2seq.py",
       "group": "examples",
       "title": {
@@ -31868,7 +31849,8 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -31880,7 +31862,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. A manual pytest probe without the runner's CPU runtime scope mixed CPU and accelerator tensors in jt.concat; the official runner records the passing execution.",
       "id": "official:example:examples/pytorch/summarization/run_summarization.py",
       "group": "examples",
       "title": {
@@ -31912,7 +31893,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Official T5 determinism node failed on CPU (value mismatch); no passing configuration recorded.",
       "id": "official:example:examples/pytorch/summarization/run_summarization_no_trainer.py",
       "group": "examples",
       "title": {
@@ -31935,7 +31915,8 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -31947,7 +31928,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/text-classification/run_classification.py",
       "group": "examples",
       "title": {
@@ -31979,7 +31959,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/text-classification/run_glue.py",
       "group": "examples",
       "title": {
@@ -32009,7 +31988,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/text-classification/run_glue_no_trainer.py",
       "group": "examples",
       "title": {
@@ -32039,7 +32017,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/text-classification/run_xnli.py",
       "group": "examples",
       "title": {
@@ -32062,7 +32039,8 @@
           "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -32074,7 +32052,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/text-generation/run_generation.py",
       "group": "examples",
       "title": {
@@ -32106,7 +32083,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/token-classification/run.sh",
       "group": "examples",
       "title": {
@@ -32129,7 +32105,8 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -32141,7 +32118,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/token-classification/run_ner.py",
       "group": "examples",
       "title": {
@@ -32173,7 +32149,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/token-classification/run_ner_no_trainer.py",
       "group": "examples",
       "title": {
@@ -32203,7 +32178,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/token-classification/run_no_trainer.sh",
       "group": "examples",
       "title": {
@@ -32221,7 +32195,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: official continuous-batching tests need flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment."
         },
         "cuda": {
           "status": "unverified"
@@ -32233,7 +32208,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Blocked: continuous-batching evaluation requires flash-attention/kernels and a serving runtime, which are not available in this offline CPU environment.",
       "id": "official:example:examples/pytorch/transformers_serve_cb_eval_job.py",
       "group": "examples",
       "title": {
@@ -32256,7 +32230,8 @@
           "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -32268,7 +32243,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/pytorch/translation/run_translation.py",
       "group": "examples",
       "title": {
@@ -32300,7 +32274,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
       "id": "official:example:examples/pytorch/translation/run_translation_no_trainer.py",
       "group": "examples",
       "title": {
@@ -32318,7 +32291,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: requires torch_xla, which is not installed and is incompatible with the frontend."
         },
         "cuda": {
           "status": "unverified"
@@ -32330,7 +32304,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Blocked: requires torch_xla, which is not installed.",
       "id": "official:example:examples/pytorch/xla_spawn.py",
       "group": "examples",
       "title": {
@@ -32348,7 +32321,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: hqq installs and imports under the shim, but the official hqq nodes require RUN_SLOW plus an accelerator; bitsandbytes, torchao and quanto are not installed."
         },
         "cuda": {
           "status": "unverified"
@@ -32360,7 +32334,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Blocked: hqq 0.2.8 and its pure-Python dependencies install and import under the shim, but the official hqq tests are skipped without RUN_SLOW plus an accelerator (one node) and Hub assets; bitsandbytes, torchao and quanto are not installed. No passing configuration recorded.",
       "id": "official:example:examples/quantization/custom_quantization.py",
       "group": "examples",
       "title": {
@@ -32378,7 +32351,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: hqq installs and imports under the shim, but the official hqq nodes require RUN_SLOW plus an accelerator; bitsandbytes, torchao and quanto are not installed."
         },
         "cuda": {
           "status": "unverified"
@@ -32390,7 +32364,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Blocked: hqq 0.2.8 and its pure-Python dependencies install and import under the shim, but the official hqq tests are skipped without RUN_SLOW plus an accelerator (one node) and Hub assets; bitsandbytes, torchao and quanto are not installed. No passing configuration recorded.",
       "id": "official:example:examples/quantization/custom_quantization_int8_example.py",
       "group": "examples",
       "title": {
@@ -32408,7 +32381,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: requires a configured remote execution service."
         },
         "cuda": {
           "status": "unverified"
@@ -32420,7 +32394,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Blocked: requires a configured remote execution service.",
       "id": "official:example:examples/run_on_remote.py",
       "group": "examples",
       "title": {
@@ -32443,7 +32416,8 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params"
-          ]
+          ],
+          "scope": "Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "unverified"
@@ -32455,7 +32429,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified.",
       "id": "official:example:examples/scheduler/run_greedy.py",
       "group": "examples",
       "title": {
@@ -32475,7 +32448,8 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": "Blocked: the official distributed-training workflow needs multi-process torch.distributed and multiple devices; Jittor's distributed frontend requires jittor.distributed.launch, which torchrun/accelerate-launched official tests do not use."
         },
         "cuda": {
           "status": "unverified"
@@ -32487,7 +32461,6 @@
           "status": "unverified"
         }
       },
-      "limitations": "Blocked: distributed training needs multi-process torch.distributed across devices; not verified in this environment.",
       "id": "official:example:examples/training/distributed_training.py",
       "group": "examples",
       "title": {

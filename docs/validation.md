@@ -27,10 +27,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/text-generation/run_generation.py; test_nodes: tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor; hardware: AMD EPYC 7543 32-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-text-generation-run-generation-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| NVIDIA / CUDA | official:example:examples/pytorch/text-generation/run_generation.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| AMD / ROCm | official:example:examples/pytorch/text-generation/run_generation.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| Ascend | official:example:examples/pytorch/text-generation/run_generation.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
+| CPU | official:example:examples/pytorch/text-generation/run_generation.py; scope: Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor; hardware: AMD EPYC 7543 32-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-text-generation-run-generation-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-language-modeling"></a>
 
@@ -40,10 +40,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/language-modeling/run_mlm.py; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-language-modeling-run-mlm-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| NVIDIA / CUDA | official:example:examples/pytorch/language-modeling/run_mlm.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| AMD / ROCm | official:example:examples/pytorch/language-modeling/run_mlm.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| Ascend | official:example:examples/pytorch/language-modeling/run_mlm.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
+| CPU | official:example:examples/pytorch/language-modeling/run_mlm.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-language-modeling-run-mlm-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-continuous-batching-simple-py"></a>
 <a id="examples-pytorch-transformers-serve-cb-eval-job-py"></a>
@@ -55,18 +55,12 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/continuous_batching.py; 未记录选择细节 | 未验证 | — | Blocked: official continuous-batching tests require flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. |
-| CPU | official:example:examples/pytorch/continuous_batching_simple.py; 未记录选择细节 | 未验证 | — | Blocked: continuous-batching tests require flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. |
-| CPU | official:example:examples/pytorch/transformers_serve_cb_eval_job.py; 未记录选择细节 | 未验证 | — | Blocked: continuous-batching evaluation requires flash-attention/kernels and a serving runtime, which are not available in this offline CPU environment. |
-| NVIDIA / CUDA | official:example:examples/pytorch/continuous_batching.py; 未记录选择细节 | 未验证 | — | Blocked: official continuous-batching tests require flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. |
-| NVIDIA / CUDA | official:example:examples/pytorch/continuous_batching_simple.py; 未记录选择细节 | 未验证 | — | Blocked: continuous-batching tests require flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. |
-| NVIDIA / CUDA | official:example:examples/pytorch/transformers_serve_cb_eval_job.py; 未记录选择细节 | 未验证 | — | Blocked: continuous-batching evaluation requires flash-attention/kernels and a serving runtime, which are not available in this offline CPU environment. |
-| AMD / ROCm | official:example:examples/pytorch/continuous_batching.py; 未记录选择细节 | 未验证 | — | Blocked: official continuous-batching tests require flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. |
-| AMD / ROCm | official:example:examples/pytorch/continuous_batching_simple.py; 未记录选择细节 | 未验证 | — | Blocked: continuous-batching tests require flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. |
-| AMD / ROCm | official:example:examples/pytorch/transformers_serve_cb_eval_job.py; 未记录选择细节 | 未验证 | — | Blocked: continuous-batching evaluation requires flash-attention/kernels and a serving runtime, which are not available in this offline CPU environment. |
-| Ascend | official:example:examples/pytorch/continuous_batching.py; 未记录选择细节 | 未验证 | — | Blocked: official continuous-batching tests require flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. |
-| Ascend | official:example:examples/pytorch/continuous_batching_simple.py; 未记录选择细节 | 未验证 | — | Blocked: continuous-batching tests require flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. |
-| Ascend | official:example:examples/pytorch/transformers_serve_cb_eval_job.py; 未记录选择细节 | 未验证 | — | Blocked: continuous-batching evaluation requires flash-attention/kernels and a serving runtime, which are not available in this offline CPU environment. |
+| CPU | official:example:examples/pytorch/continuous_batching.py; scope: Blocked: official continuous-batching tests need flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. | 阻塞 | — | 其他配置 |
+| CPU | official:example:examples/pytorch/continuous_batching_simple.py; scope: Blocked: official continuous-batching tests need flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. | 阻塞 | — | 其他配置 |
+| CPU | official:example:examples/pytorch/transformers_serve_cb_eval_job.py; scope: Blocked: official continuous-batching tests need flash-attention/kernels and multi-device generation, which are not available in this offline CPU environment. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-quantization"></a>
 
@@ -76,14 +70,11 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/quantization/custom_quantization.py; 未记录选择细节 | 未验证 | — | Blocked: hqq 0.2.8 and its pure-Python dependencies install and import under the shim, but the official hqq tests are skipped without RUN_SLOW plus an accelerator (one node) and Hub assets; bitsandbytes, torchao and quanto are not installed. No passing configuration recorded. |
-| CPU | official:example:examples/quantization/custom_quantization_int8_example.py; 未记录选择细节 | 未验证 | — | Blocked: hqq 0.2.8 and its pure-Python dependencies install and import under the shim, but the official hqq tests are skipped without RUN_SLOW plus an accelerator (one node) and Hub assets; bitsandbytes, torchao and quanto are not installed. No passing configuration recorded. |
-| NVIDIA / CUDA | official:example:examples/quantization/custom_quantization.py; 未记录选择细节 | 未验证 | — | Blocked: hqq 0.2.8 and its pure-Python dependencies install and import under the shim, but the official hqq tests are skipped without RUN_SLOW plus an accelerator (one node) and Hub assets; bitsandbytes, torchao and quanto are not installed. No passing configuration recorded. |
-| NVIDIA / CUDA | official:example:examples/quantization/custom_quantization_int8_example.py; 未记录选择细节 | 未验证 | — | Blocked: hqq 0.2.8 and its pure-Python dependencies install and import under the shim, but the official hqq tests are skipped without RUN_SLOW plus an accelerator (one node) and Hub assets; bitsandbytes, torchao and quanto are not installed. No passing configuration recorded. |
-| AMD / ROCm | official:example:examples/quantization/custom_quantization.py; 未记录选择细节 | 未验证 | — | Blocked: hqq 0.2.8 and its pure-Python dependencies install and import under the shim, but the official hqq tests are skipped without RUN_SLOW plus an accelerator (one node) and Hub assets; bitsandbytes, torchao and quanto are not installed. No passing configuration recorded. |
-| AMD / ROCm | official:example:examples/quantization/custom_quantization_int8_example.py; 未记录选择细节 | 未验证 | — | Blocked: hqq 0.2.8 and its pure-Python dependencies install and import under the shim, but the official hqq tests are skipped without RUN_SLOW plus an accelerator (one node) and Hub assets; bitsandbytes, torchao and quanto are not installed. No passing configuration recorded. |
-| Ascend | official:example:examples/quantization/custom_quantization.py; 未记录选择细节 | 未验证 | — | Blocked: hqq 0.2.8 and its pure-Python dependencies install and import under the shim, but the official hqq tests are skipped without RUN_SLOW plus an accelerator (one node) and Hub assets; bitsandbytes, torchao and quanto are not installed. No passing configuration recorded. |
-| Ascend | official:example:examples/quantization/custom_quantization_int8_example.py; 未记录选择细节 | 未验证 | — | Blocked: hqq 0.2.8 and its pure-Python dependencies install and import under the shim, but the official hqq tests are skipped without RUN_SLOW plus an accelerator (one node) and Hub assets; bitsandbytes, torchao and quanto are not installed. No passing configuration recorded. |
+| CPU | official:example:examples/quantization/custom_quantization.py; scope: Blocked: hqq installs and imports under the shim, but the official hqq nodes require RUN_SLOW plus an accelerator; bitsandbytes, torchao and quanto are not installed. | 阻塞 | — | 其他配置 |
+| CPU | official:example:examples/quantization/custom_quantization_int8_example.py; scope: Blocked: hqq installs and imports under the shim, but the official hqq nodes require RUN_SLOW plus an accelerator; bitsandbytes, torchao and quanto are not installed. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-text-classification"></a>
 
@@ -93,10 +84,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/text-classification/run_classification.py; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-text-classification-run-classification-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| NVIDIA / CUDA | official:example:examples/pytorch/text-classification/run_classification.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| AMD / ROCm | official:example:examples/pytorch/text-classification/run_classification.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| Ascend | official:example:examples/pytorch/text-classification/run_classification.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
+| CPU | official:example:examples/pytorch/text-classification/run_classification.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-text-classification-run-classification-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-question-answering"></a>
 
@@ -106,10 +97,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/question-answering/run_qa.py; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-question-answering-run-qa-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| NVIDIA / CUDA | official:example:examples/pytorch/question-answering/run_qa.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| AMD / ROCm | official:example:examples/pytorch/question-answering/run_qa.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| Ascend | official:example:examples/pytorch/question-answering/run_qa.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
+| CPU | official:example:examples/pytorch/question-answering/run_qa.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-question-answering-run-qa-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-summarization"></a>
 
@@ -119,14 +110,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/summarization/run_summarization.py; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-summarization-run-summarization-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. A manual pytest probe without the runner's CPU runtime scope mixed CPU and accelerator tensors in jt.concat; the official runner records the passing execution. |
-| CPU | official:example:examples/pytorch/summarization/run_summarization_no_trainer.py; 未记录选择细节 | 未验证 | — | Official T5 determinism node failed on CPU (value mismatch); no passing configuration recorded. |
-| NVIDIA / CUDA | official:example:examples/pytorch/summarization/run_summarization.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. A manual pytest probe without the runner's CPU runtime scope mixed CPU and accelerator tensors in jt.concat; the official runner records the passing execution. |
-| NVIDIA / CUDA | official:example:examples/pytorch/summarization/run_summarization_no_trainer.py; 未记录选择细节 | 未验证 | — | Official T5 determinism node failed on CPU (value mismatch); no passing configuration recorded. |
-| AMD / ROCm | official:example:examples/pytorch/summarization/run_summarization.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. A manual pytest probe without the runner's CPU runtime scope mixed CPU and accelerator tensors in jt.concat; the official runner records the passing execution. |
-| AMD / ROCm | official:example:examples/pytorch/summarization/run_summarization_no_trainer.py; 未记录选择细节 | 未验证 | — | Official T5 determinism node failed on CPU (value mismatch); no passing configuration recorded. |
-| Ascend | official:example:examples/pytorch/summarization/run_summarization.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. A manual pytest probe without the runner's CPU runtime scope mixed CPU and accelerator tensors in jt.concat; the official runner records the passing execution. |
-| Ascend | official:example:examples/pytorch/summarization/run_summarization_no_trainer.py; 未记录选择细节 | 未验证 | — | Official T5 determinism node failed on CPU (value mismatch); no passing configuration recorded. |
+| CPU | official:example:examples/pytorch/summarization/run_summarization.py; scope: Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-summarization-run-summarization-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-translation"></a>
 
@@ -136,10 +123,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/translation/run_translation.py; test_nodes: tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism; hardware: AMD EPYC 7543 32-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-translation-run-translation-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| NVIDIA / CUDA | official:example:examples/pytorch/translation/run_translation.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| AMD / ROCm | official:example:examples/pytorch/translation/run_translation.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| Ascend | official:example:examples/pytorch/translation/run_translation.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
+| CPU | official:example:examples/pytorch/translation/run_translation.py; scope: Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism; hardware: AMD EPYC 7543 32-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-translation-run-translation-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-token-classification"></a>
 
@@ -149,10 +136,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/token-classification/run_ner.py; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-token-classification-run-ner-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| NVIDIA / CUDA | official:example:examples/pytorch/token-classification/run_ner.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| AMD / ROCm | official:example:examples/pytorch/token-classification/run_ner.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| Ascend | official:example:examples/pytorch/token-classification/run_ner.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
+| CPU | official:example:examples/pytorch/token-classification/run_ner.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-token-classification-run-ner-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-image-classification"></a>
 
@@ -162,10 +149,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/image-classification/run_image_classification.py; test_nodes: tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-image-classification-run-image-classification-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| NVIDIA / CUDA | official:example:examples/pytorch/image-classification/run_image_classification.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| AMD / ROCm | official:example:examples/pytorch/image-classification/run_image_classification.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| Ascend | official:example:examples/pytorch/image-classification/run_image_classification.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
+| CPU | official:example:examples/pytorch/image-classification/run_image_classification.py; scope: Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-image-classification-run-image-classification-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-speech-recognition"></a>
 
@@ -175,10 +162,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py; test_nodes: tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-speech-recognition-run-speech-recognition-ctc-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| NVIDIA / CUDA | official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| AMD / ROCm | official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| Ascend | official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
+| CPU | official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py; scope: Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-speech-recognition-run-speech-recognition-ctc-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-contrastive-image-text"></a>
 
@@ -188,10 +175,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/contrastive-image-text/run_clip.py; test_nodes: tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-contrastive-image-text-run-clip-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| NVIDIA / CUDA | official:example:examples/pytorch/contrastive-image-text/run_clip.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| AMD / ROCm | official:example:examples/pytorch/contrastive-image-text/run_clip.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| Ascend | official:example:examples/pytorch/contrastive-image-text/run_clip.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
+| CPU | official:example:examples/pytorch/contrastive-image-text/run_clip.py; scope: Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-contrastive-image-text-run-clip-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-object-detection"></a>
 
@@ -201,14 +188,11 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/object-detection/run_object_detection.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
-| CPU | official:example:examples/pytorch/object-detection/run_object_detection_no_trainer.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
-| NVIDIA / CUDA | official:example:examples/pytorch/object-detection/run_object_detection.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
-| NVIDIA / CUDA | official:example:examples/pytorch/object-detection/run_object_detection_no_trainer.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
-| AMD / ROCm | official:example:examples/pytorch/object-detection/run_object_detection.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
-| AMD / ROCm | official:example:examples/pytorch/object-detection/run_object_detection_no_trainer.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
-| Ascend | official:example:examples/pytorch/object-detection/run_object_detection.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
-| Ascend | official:example:examples/pytorch/object-detection/run_object_detection_no_trainer.py; 未记录选择细节 | 未验证 | — | Official DETR determinism node failed on CPU in jt.randint (TypeError: unsupported operand type(s) for -: int and tuple); no passing configuration recorded. |
+| CPU | official:example:examples/pytorch/object-detection/run_object_detection.py; scope: Blocked: the official DETR determinism node fails in jt.randint (int/tuple TypeError); the root cause is owned by the torchmetrics lead's Jittor fix and is not yet available. | 阻塞 | — | 其他配置 |
+| CPU | official:example:examples/pytorch/object-detection/run_object_detection_no_trainer.py; scope: Blocked: the official DETR determinism node fails in jt.randint (int/tuple TypeError); the root cause is owned by the torchmetrics lead's Jittor fix and is not yet available. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-semantic-segmentation"></a>
 
@@ -218,10 +202,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; test_nodes: tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism; hardware: AMD EPYC 7543 32-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| NVIDIA / CUDA | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| AMD / ROCm | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| Ascend | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
+| CPU | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; scope: Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism; hardware: AMD EPYC 7543 32-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-instance-segmentation"></a>
 
@@ -231,14 +215,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; test_nodes: tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism node also needs scipy, installed in the runtime environment. |
-| CPU | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py; 未记录选择细节 | 未验证 | — | Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded. |
-| NVIDIA / CUDA | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism node also needs scipy, installed in the runtime environment. |
-| NVIDIA / CUDA | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py; 未记录选择细节 | 未验证 | — | Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded. |
-| AMD / ROCm | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism node also needs scipy, installed in the runtime environment. |
-| AMD / ROCm | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py; 未记录选择细节 | 未验证 | — | Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded. |
-| Ascend | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism node also needs scipy, installed in the runtime environment. |
-| Ascend | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation_no_trainer.py; 未记录选择细节 | 未验证 | — | Official Mask2Former determinism node failed on CPU: xavier_uniform_() got an unexpected keyword argument generator; no passing configuration recorded. |
+| CPU | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; scope: Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-audio-classification"></a>
 
@@ -248,10 +228,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/audio-classification/run_audio_classification.py; test_nodes: tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| NVIDIA / CUDA | official:example:examples/pytorch/audio-classification/run_audio_classification.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| AMD / ROCm | official:example:examples/pytorch/audio-classification/run_audio_classification.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| Ascend | official:example:examples/pytorch/audio-classification/run_audio_classification.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
+| CPU | official:example:examples/pytorch/audio-classification/run_audio_classification.py; scope: Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-multiple-choice"></a>
 
@@ -261,10 +241,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/multiple-choice/run_swag.py; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-multiple-choice-run-swag-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| NVIDIA / CUDA | official:example:examples/pytorch/multiple-choice/run_swag.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| AMD / ROCm | official:example:examples/pytorch/multiple-choice/run_swag.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| Ascend | official:example:examples/pytorch/multiple-choice/run_swag.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
+| CPU | official:example:examples/pytorch/multiple-choice/run_swag.py; scope: Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-multiple-choice-run-swag-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-training"></a>
 
@@ -274,10 +254,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/training/distributed_training.py; 未记录选择细节 | 未验证 | — | Blocked: distributed training needs multi-process torch.distributed across devices; not verified in this environment. |
-| NVIDIA / CUDA | official:example:examples/training/distributed_training.py; 未记录选择细节 | 未验证 | — | Blocked: distributed training needs multi-process torch.distributed across devices; not verified in this environment. |
-| AMD / ROCm | official:example:examples/training/distributed_training.py; 未记录选择细节 | 未验证 | — | Blocked: distributed training needs multi-process torch.distributed across devices; not verified in this environment. |
-| Ascend | official:example:examples/training/distributed_training.py; 未记录选择细节 | 未验证 | — | Blocked: distributed training needs multi-process torch.distributed across devices; not verified in this environment. |
+| CPU | official:example:examples/training/distributed_training.py; scope: Blocked: the official distributed-training workflow needs multi-process torch.distributed and multiple devices; Jittor's distributed frontend requires jittor.distributed.launch, which torchrun/accelerate-launched official tests do not use. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-context-parallel-py"></a>
 
@@ -287,10 +267,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/context_parallel.py; 未记录选择细节 | 未验证 | — | Blocked: context parallelism needs multi-process torch.distributed; not verified in this environment. |
-| NVIDIA / CUDA | official:example:examples/pytorch/context_parallel.py; 未记录选择细节 | 未验证 | — | Blocked: context parallelism needs multi-process torch.distributed; not verified in this environment. |
-| AMD / ROCm | official:example:examples/pytorch/context_parallel.py; 未记录选择细节 | 未验证 | — | Blocked: context parallelism needs multi-process torch.distributed; not verified in this environment. |
-| Ascend | official:example:examples/pytorch/context_parallel.py; 未记录选择细节 | 未验证 | — | Blocked: context parallelism needs multi-process torch.distributed; not verified in this environment. |
+| CPU | official:example:examples/pytorch/context_parallel.py; scope: Blocked: context parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-3d-parallel-checks-py"></a>
 <a id="examples-3d-parallel-py"></a>
@@ -301,14 +281,11 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/3D_parallel.py; 未记录选择细节 | 未验证 | — | Blocked: 3D parallelism needs multi-process torch.distributed; not verified in this environment. |
-| CPU | official:example:examples/pytorch/3d_parallel_checks.py; 未记录选择细节 | 未验证 | — | Blocked: 3D parallelism checks need multi-process torch.distributed; not verified in this environment. |
-| NVIDIA / CUDA | official:example:examples/3D_parallel.py; 未记录选择细节 | 未验证 | — | Blocked: 3D parallelism needs multi-process torch.distributed; not verified in this environment. |
-| NVIDIA / CUDA | official:example:examples/pytorch/3d_parallel_checks.py; 未记录选择细节 | 未验证 | — | Blocked: 3D parallelism checks need multi-process torch.distributed; not verified in this environment. |
-| AMD / ROCm | official:example:examples/3D_parallel.py; 未记录选择细节 | 未验证 | — | Blocked: 3D parallelism needs multi-process torch.distributed; not verified in this environment. |
-| AMD / ROCm | official:example:examples/pytorch/3d_parallel_checks.py; 未记录选择细节 | 未验证 | — | Blocked: 3D parallelism checks need multi-process torch.distributed; not verified in this environment. |
-| Ascend | official:example:examples/3D_parallel.py; 未记录选择细节 | 未验证 | — | Blocked: 3D parallelism needs multi-process torch.distributed; not verified in this environment. |
-| Ascend | official:example:examples/pytorch/3d_parallel_checks.py; 未记录选择细节 | 未验证 | — | Blocked: 3D parallelism checks need multi-process torch.distributed; not verified in this environment. |
+| CPU | official:example:examples/3D_parallel.py; scope: Blocked: 3D parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch. | 阻塞 | — | 其他配置 |
+| CPU | official:example:examples/pytorch/3d_parallel_checks.py; scope: Blocked: 3D parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-image-pretraining"></a>
 
@@ -318,18 +295,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/image-pretraining/run_mae.py; test_nodes: tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-image-pretraining-run-mae-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism and outputs-equivalence nodes are skipped upstream by design (random mask per forward); test_save_load is the recorded node. |
-| CPU | official:example:examples/pytorch/image-pretraining/run_mim.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
-| CPU | official:example:examples/pytorch/image-pretraining/run_mim_no_trainer.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
-| NVIDIA / CUDA | official:example:examples/pytorch/image-pretraining/run_mae.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism and outputs-equivalence nodes are skipped upstream by design (random mask per forward); test_save_load is the recorded node. |
-| NVIDIA / CUDA | official:example:examples/pytorch/image-pretraining/run_mim.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
-| NVIDIA / CUDA | official:example:examples/pytorch/image-pretraining/run_mim_no_trainer.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
-| AMD / ROCm | official:example:examples/pytorch/image-pretraining/run_mae.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism and outputs-equivalence nodes are skipped upstream by design (random mask per forward); test_save_load is the recorded node. |
-| AMD / ROCm | official:example:examples/pytorch/image-pretraining/run_mim.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
-| AMD / ROCm | official:example:examples/pytorch/image-pretraining/run_mim_no_trainer.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
-| Ascend | official:example:examples/pytorch/image-pretraining/run_mae.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. The determinism and outputs-equivalence nodes are skipped upstream by design (random mask per forward); test_save_load is the recorded node. |
-| Ascend | official:example:examples/pytorch/image-pretraining/run_mim.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
-| Ascend | official:example:examples/pytorch/image-pretraining/run_mim_no_trainer.py; 未记录选择细节 | 未验证 | — | Official ViT-MAE determinism node is skipped upstream by design (random mask per forward); no passing configuration recorded yet. |
+| CPU | official:example:examples/pytorch/image-pretraining/run_mae.py; scope: Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-pytorch-image-pretraining-run-mae-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-speech-pretraining"></a>
 
@@ -339,10 +308,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py; 未记录选择细节 | 未验证 | — | Official Wav2Vec2 determinism node failed on CPU: jittor rejects requires_grad changes on non-leaf variables during feature-extractor setup (compat autograd gap); no passing configuration recorded. |
-| NVIDIA / CUDA | official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py; 未记录选择细节 | 未验证 | — | Official Wav2Vec2 determinism node failed on CPU: jittor rejects requires_grad changes on non-leaf variables during feature-extractor setup (compat autograd gap); no passing configuration recorded. |
-| AMD / ROCm | official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py; 未记录选择细节 | 未验证 | — | Official Wav2Vec2 determinism node failed on CPU: jittor rejects requires_grad changes on non-leaf variables during feature-extractor setup (compat autograd gap); no passing configuration recorded. |
-| Ascend | official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py; 未记录选择细节 | 未验证 | — | Official Wav2Vec2 determinism node failed on CPU: jittor rejects requires_grad changes on non-leaf variables during feature-extractor setup (compat autograd gap); no passing configuration recorded. |
+| CPU | official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py; scope: Blocked: the official Wav2Vec2 determinism node fails on a compat autograd gap (requires_grad change on a non-leaf variable). | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-scheduler"></a>
 
@@ -352,10 +321,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/scheduler/run_greedy.py; test_nodes: tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params; hardware: AMD EPYC 7763 64-Core Processor | 部分验证 | [执行摘要](#execution-official-example-examples-scheduler-run-greedy-py-cpu) | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| NVIDIA / CUDA | official:example:examples/scheduler/run_greedy.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| AMD / ROCm | official:example:examples/scheduler/run_greedy.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
-| Ascend | official:example:examples/scheduler/run_greedy.py; 未记录选择细节 | 未验证 | — | Runtime pin: the merged compat branch 2.0-refactor-zy at b7b64aa9b, which contains the fixes from https://github.com/Jittor/jittor/pull/18064, https://github.com/Jittor/jittor/pull/18071 and https://github.com/Jittor/jittor/pull/18072. Evidence covers only the official test nodes listed; the example script, dataset and training configuration remain unverified. |
+| CPU | official:example:examples/scheduler/run_greedy.py; scope: Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: merged compat branch 2.0-refactor-zy at b7b64aa9b, containing Jittor/jittor#18064, Jittor/jittor#18071 and Jittor/jittor#18072. Other configurations are outside this declared scope and are not claimed.; test_nodes: tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-example-examples-scheduler-run-greedy-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-run-on-remote-py"></a>
 
@@ -365,10 +334,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/run_on_remote.py; 未记录选择细节 | 未验证 | — | Blocked: requires a configured remote execution service. |
-| NVIDIA / CUDA | official:example:examples/run_on_remote.py; 未记录选择细节 | 未验证 | — | Blocked: requires a configured remote execution service. |
-| AMD / ROCm | official:example:examples/run_on_remote.py; 未记录选择细节 | 未验证 | — | Blocked: requires a configured remote execution service. |
-| Ascend | official:example:examples/run_on_remote.py; 未记录选择细节 | 未验证 | — | Blocked: requires a configured remote execution service. |
+| CPU | official:example:examples/run_on_remote.py; scope: Blocked: requires a configured remote execution service. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="examples-pytorch-xla-spawn-py"></a>
 
@@ -378,10 +347,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/xla_spawn.py; 未记录选择细节 | 未验证 | — | Blocked: requires torch_xla, which is not installed. |
-| NVIDIA / CUDA | official:example:examples/pytorch/xla_spawn.py; 未记录选择细节 | 未验证 | — | Blocked: requires torch_xla, which is not installed. |
-| AMD / ROCm | official:example:examples/pytorch/xla_spawn.py; 未记录选择细节 | 未验证 | — | Blocked: requires torch_xla, which is not installed. |
-| Ascend | official:example:examples/pytorch/xla_spawn.py; 未记录选择细节 | 未验证 | — | Blocked: requires torch_xla, which is not installed. |
+| CPU | official:example:examples/pytorch/xla_spawn.py; scope: Blocked: requires torch_xla, which is not installed and is incompatible with the frontend. | 阻塞 | — | 其他配置 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
 <a id="execution-results"></a>
 

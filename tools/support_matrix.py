@@ -60,8 +60,12 @@ def validate(scope, results, lock):
         if set(case['backends'])!=set(DEVICES):
             raise ValueError('scenario must list every hardware backend')
         for device,claim in case['backends'].items():
-            if claim['status'] not in ('unverified','bounded_pass'):
+            if claim['status'] not in ('unverified','bounded_pass','blocked'):
                 raise ValueError('invalid support status')
+            if claim['status']=='blocked':
+                if not claim.get('scope'):
+                    raise ValueError('blocked status requires a reason')
+                continue
             if claim['status']=='bounded_pass':
                 run=results['official_runs'].get(claim.get('run_id'))
                 if run is None:
