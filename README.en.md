@@ -13,7 +13,7 @@ Integrate a pinned **Transformers** release with **Jittor + jittor-compat**. Aft
 | jittor-compat | 2.0.2 / `b7b64aa` |
 | Adapter | 2.0.0.dev1 (development release) |
 
-**132 host contract/tool tests pass**; official CPU node evidence covers 9 ModelOutput/PyTree unit-test nodes and representative official tests for 16 example tasks (listed nodes only), plus an L1 workflow run for the quantization example; CUDA (RTX 4090) covers the same unit tests and 16 example tasks. The [feature and hardware support matrix](docs/support.en.md) combines one unit-test summary with executable examples.
+**132 host contract/tool tests pass**; official CPU node evidence covers 9 ModelOutput/PyTree unit-test nodes and representative official tests for 17 example tasks (listed nodes only), plus L1 workflow runs for the quantization and continuous-batching examples; CUDA (RTX 4090) covers the same unit tests and 16 example tasks. The [feature and hardware support matrix](docs/support.en.md) combines one unit-test summary with executable examples.
 
 ## Getting started
 
