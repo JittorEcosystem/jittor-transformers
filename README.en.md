@@ -10,7 +10,7 @@ Integrate a pinned **Transformers** release with **Jittor + jittor-compat**. Aft
 |---|---|
 | Transformers | 5.9.0 |
 | Jittor core | 2.0.2 / `0a23c24` |
-| jittor-compat | 2.0.2 / `45b9842` |
+| jittor-compat | 2.0.2 / `b7b64aa` |
 | Adapter | 2.0.0.dev1 (development release) |
 
 **132 host contract/tool tests pass**; official CPU node evidence covers 9 ModelOutput/PyTree unit-test nodes and representative official tests for 16 example tasks (listed nodes only). The [feature and hardware support matrix](docs/support.en.md) combines one unit-test summary with executable examples.
