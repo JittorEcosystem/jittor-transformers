@@ -86,7 +86,11 @@ def test_acceptance_criteria_live_in_testing_not_execution_ledger():
     for suffix in ('','.en'):
         testing=(ROOT/'docs'/('testing'+suffix+'.md')).read_text()
         ledger=(ROOT/'docs'/('validation'+suffix+'.md')).read_text()
-        assert '| L2' in testing and '| L2' not in ledger
+        # The depth table and its tolerance wording stay in the testing guide.
+        # The ledger may carry L2 comparison records, whose field rows are not
+        # the acceptance-criteria table.
+        assert '| L2' in testing
+        assert '| L2:' not in ledger and '| L2：' not in ledger
         for phrase in ('不是新跑','These are recorded executions','not newly awarded'):
             assert phrase not in ledger
 

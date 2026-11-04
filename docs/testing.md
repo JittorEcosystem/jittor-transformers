@@ -36,6 +36,10 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 
 **代表配置验收**：每项任务在运行前选择当前硬件可执行的代表脚本、模型/checkpoint、dtype、device、容差及目标验收等级，并与相同配置的独立原生 PyTorch 参考比较。指标任务可不涉及模型/checkpoint，但须声明具体指标、输入和状态。以选定配置为验收范围。其他配置保持未验证；部分验证记录已覆盖的配置。
 
+### L2 数值对比
+
+`tools/l2_parity.py` 生成上述独立对比。参考环境安装固定官方 Transformers 载荷与原生 PyTorch 构建，候选侧在 Jittor 环境执行。`weights` 在参考侧为每项任务物化一个微小代表配置；`emit --backend torch|jittor` 在两侧用同一 config 重建模型、加载逐字节相同的参数与 buffer、用同一 numpy seed 生成输入，并采集前向输出；可微任务另做固定权重 loss 的全部参数与输入梯度。`compare` 绑定 config/权重/输入摘要、上游与框架载荷哈希、device/seed/dtype 及零回退区间，再应用声明的逐 dtype 容差（float32 `atol=1e-4`、`rtol=1e-3`）；结构契约与 GreedyLR 学习率轨迹要求精确相等。通过的报告用 `tools/support_matrix.py --l2-record` 导入；失败用例只记为发现，绝不作为证据。
+
 ## 迁入的手动 Qwen3 探针
 
 `tools/probes/run_qwen3_transformers.py` 保留原昇腾生成探针；`tools/probes/qwen_logits.py` 在独立 CPU 环境导出完整 logits，显式指定 `--model`、`--backend torch|jittor` 和仓外 `--output`。两者固定 Transformers **4.56.2**，与默认 5.9.0 官方测试使用独立环境。昇腾探针在导入前显式选择 ACL，并检查参数、输入、生成结果的实际驻留及零 fallback；旧 `use_acl` 别名不再用于选择后端。该探针的硬件验收待完成。

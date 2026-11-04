@@ -96,6 +96,84 @@ def validate(scope, results, lock):
                 nodes=validate_evidence(run,case,device,lock)
                 if nodes!=claim.get('test_nodes') or claim.get('hardware')!=run['hardware']:
                     raise ValueError('claim exceeds evidence or hardware identity is missing')
+    validate_l2(scope,results,lock)
+
+def _canonical_digest(mapping):
+    return hashlib.sha256(json.dumps(mapping,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+def validate_l2(scope,results,lock):
+    """Bind each declared L2 claim to a passed independent-oracle comparison."""
+    checks=results.get('l2_checks',{})
+    config=json.loads((ROOT/'compatibility.json').read_text())
+    wheel=json.loads((ROOT/'upstream/runtime-wheel.json').read_text())
+    expected_upstream=_canonical_digest(wheel['files'])
+    expected_framework=framework_identity.expected_digests()
+    expected_compat=config['framework_source'].get('compat_commit',config['framework_source']['commit'])
+    bound=set()
+    for case in scope['cases']+scope.get('upstream_features',[]):
+        for device,claim in case['backends'].items():
+            if claim.get('level')=='L2' and not claim.get('l2_run_id'):
+                raise ValueError('L2 level requires a comparison record')
+            if claim.get('l2_run_id') and claim.get('l2_failure_id'):
+                raise ValueError('a claim cannot carry both L2 evidence and an L2 finding')
+            failure_id=claim.get('l2_failure_id')
+            if failure_id:
+                failure=(results.get('l2_failures') or {}).get(failure_id)
+                if failure is None:
+                    raise ValueError('L2 finding has no record')
+                if failure_id in bound:
+                    raise ValueError('L2 finding is bound to more than one scenario')
+                bound.add(failure_id)
+                if failure.get('case_id')!=case['id'] or failure.get('device')!=device:
+                    raise ValueError('L2 finding belongs to another scenario or device')
+                if failure.get('passed') is not False:
+                    raise ValueError('L2 finding record is not a failure')
+                if claim.get('level')=='L2':
+                    raise ValueError('a failed L2 comparison cannot claim L2')
+                continue
+            run_id=claim.get('l2_run_id')
+            if not run_id:
+                continue
+            record=checks.get(run_id)
+            if record is None:
+                raise ValueError('L2 claim has no comparison record')
+            if run_id in bound:
+                raise ValueError('L2 record is bound to more than one scenario')
+            bound.add(run_id)
+            if record.get('case_id')!=case['id']:
+                raise ValueError('L2 record belongs to another scenario')
+            if record.get('device')!=device or record.get('backend_pair')!=['torch','jittor']:
+                raise ValueError('L2 backend pair or device differs from the claim')
+            if record.get('passed') is not True:
+                raise ValueError('L2 comparison did not pass')
+            if record.get('upstream_commit')!=lock['commit']:
+                raise ValueError('L2 comparison used a different upstream commit')
+            reference=record.get('reference',{})
+            candidate=record.get('candidate',{})
+            if reference.get('upstream_payload_sha256')!=expected_upstream:
+                raise ValueError('L2 oracle upstream payload differs from the locked wheel')
+            if candidate.get('framework_payload_sha256')!=expected_framework:
+                raise ValueError('L2 candidate framework payload differs from the locked integration')
+            if candidate.get('framework_source_commit')!=config['framework_source']['commit']:
+                raise ValueError('L2 candidate framework source differs')
+            if candidate.get('compat_source_commit')!=expected_compat:
+                raise ValueError('L2 candidate compat source differs')
+            if record.get('versions',{}).get('transformers')!=wheel['version']:
+                raise ValueError('L2 upstream version differs')
+            if record.get('versions',{}).get('jittor-transformers')!=config['version']:
+                raise ValueError('L2 integration package version differs')
+            tolerances=record.get('tolerances') or {}
+            if tolerances.get('exact'):
+                pass
+            elif not (isinstance(tolerances.get('atol'),(int,float))
+                      and isinstance(tolerances.get('rtol'),(int,float))):
+                raise ValueError('L2 record lacks a declared tolerance')
+            for field in ('max_abs_diff_outputs','max_rel_diff_outputs'):
+                if not isinstance(record.get(field),(int,float)):
+                    raise ValueError('L2 record lacks measured differences')
+    if (set(checks)|set(results.get('l2_failures') or {}))-bound:
+        raise ValueError('Unreferenced L2 comparison records: '+', '.join(sorted(
+            (set(checks)|set(results.get('l2_failures') or {}))-bound)))
 
 def acceptance_criteria(english=False):
     if english:
@@ -162,10 +240,79 @@ def render_validation(scope, results, lock, catalog, english=False):
     intro=intro.split("## Acceptance criteria" if english else "## 验收标准",1)[0].rstrip()
     return validation(report_inputs(scope),results,english,intro)
 
+def import_l2(path,scope,results):
+    """Import one independent-oracle comparison: passes as L2, failures as findings."""
+    raw=path.read_bytes();report=json.loads(raw)
+    if report.get('schema_version')!=1 or report.get('backend_pair')!=['torch','jittor']:
+        raise ValueError('not a torch/jittor L2 comparison report')
+    by_id={c['id']:c for c in scope['cases']+scope.get('upstream_features',[])}
+    findings_path=ROOT/'support/l2-findings.json'
+    findings=json.loads(findings_path.read_text()) if findings_path.exists() else {}
+    report_digest=hashlib.sha256(raw).hexdigest()
+    added=0
+    for task,entry in sorted(report['cases'].items()):
+        if entry.get('status')=='not_applicable':
+            continue
+        case=by_id.get(entry.get('case_id'))
+        if case is None:
+            raise ValueError('L2 case is not part of the declared scope: '+str(entry.get('case_id')))
+        device=entry.get('device')
+        if device not in DEVICES:
+            raise ValueError('invalid L2 device')
+        claim=case['backends'][device]
+        if claim['status'] not in ('bounded_pass','unverified'):
+            raise ValueError('L2 cannot upgrade a claim with status '+claim['status'])
+        run_id='l2:'+entry['case_id']+':'+device
+        if entry.get('passed') is not True:
+            results.setdefault('l2_failures',{})[run_id]=dict(
+                schema_version=1,task=task,case_id=entry['case_id'],kind=entry.get('kind'),
+                level='L1',backend_pair=['torch','jittor'],device=device,dtype=entry.get('dtype'),
+                seed=entry.get('seed'),passed=False,error=entry.get('error'),
+                reference=entry.get('reference'),candidate=entry.get('candidate'),
+                versions=entry.get('versions'),upstream_commit=entry.get('upstream_commit'),
+                report_sha256=report_digest,
+                finding=findings.get(entry['case_id'],{}).get('summary'),
+                fix_pr=findings.get(entry['case_id'],{}).get('pr'),
+            )
+            claim['l2_failure_id']=run_id
+            claim['level']='L1'
+            claim.pop('l2_run_id',None)
+            added+=1
+            continue
+        tolerances=dict(entry.get('tolerance') or {})
+        if entry.get('kind') in ('structural','scheduler'):
+            tolerances['exact']=True
+        candidate=entry.get('candidate',{});reference=entry.get('reference',{})
+        results.setdefault('l2_checks',{})[run_id]=dict(
+            schema_version=1,task=task,case_id=entry['case_id'],kind=entry.get('kind'),
+            level='L2',backend_pair=['torch','jittor'],device=device,dtype=entry.get('dtype'),
+            seed=entry.get('seed'),tolerances=tolerances,
+            max_abs_diff_outputs=entry.get('max_abs_diff_outputs'),
+            max_rel_diff_outputs=entry.get('max_rel_diff_outputs'),
+            max_abs_diff_gradients=entry.get('max_abs_diff_gradients'),
+            max_rel_diff_gradients=entry.get('max_rel_diff_gradients'),
+            max_error_ratio_outputs=entry.get('max_error_ratio_outputs'),
+            max_error_ratio_gradients=entry.get('max_error_ratio_gradients'),
+            compared_tensors=entry.get('compared_tensors'),
+            gradient_count=entry.get('gradient_count'),
+            input_gradient_count=entry.get('input_gradient_count'),
+            model_class=entry.get('model_class'),parameters=entry.get('parameters'),
+            passed=True,reference=reference,candidate=candidate,
+            versions=entry.get('versions'),upstream_commit=entry.get('upstream_commit'),
+            digests=entry.get('digests'),hardware=candidate.get('hardware'),
+            report_sha256=report_digest,
+        )
+        claim['l2_run_id']=run_id
+        claim['level']='L2'
+        claim.pop('l2_failure_id',None)
+        added+=1
+    return added
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--update',action='store_true')
     parser.add_argument('--record',type=Path,help='import one completed external evidence JSON')
+    parser.add_argument('--l2-record',type=Path,help='import one passed torch/jittor L2 comparison report')
     parser.add_argument('--case')
     parser.add_argument('--device',choices=DEVICES)
     parser.add_argument('--hardware',help='concrete measured chip/model, not a vendor family')
@@ -174,9 +321,10 @@ def main():
     scope_path=ROOT/'support/scope.json';results_path=ROOT/'support/results.json'
     scope=json.loads(scope_path.read_text());results=json.loads(results_path.read_text())
     refreshed=refresh(scope,catalog)
-    if not args.update and not args.record and refreshed!=scope:
+    if not args.update and not args.record and not args.l2_record and refreshed!=scope:
         raise ValueError('Official capability rows missing or stale; regenerate and review')
     scope=refreshed
+    changed=False
     if args.record:
         if not args.case or not args.device or not args.hardware:
             parser.error('--record needs --case, --device and --hardware')
@@ -189,19 +337,23 @@ def main():
         record['raw_sha256']=hashlib.sha256(raw).hexdigest()
         results['official_runs'][run_id]=record
         case['backends'][args.device]=dict(status='bounded_pass',run_id=run_id,hardware=args.hardware,test_nodes=nodes)
-        validate(scope,results,lock)
+        changed=True
+    if args.l2_record:
+        if import_l2(args.l2_record,scope,results):
+            changed=True
+    validate(scope,results,lock)
+    if changed:
         scope_path.write_text(json.dumps(scope,indent=2,ensure_ascii=False)+'\n')
         results_path.write_text(json.dumps(results,indent=2,ensure_ascii=False)+'\n')
-    validate(scope,results,lock)
     if args.update:
         scope_path.write_text(json.dumps(scope,indent=2,ensure_ascii=False)+'\n')
     for english in (False,True):
         path=ROOT/'docs'/('support.en.md' if english else 'support.md')
         content=render(scope,results,lock,catalog,english)
-        if args.update or args.record:path.write_text(content)
+        if args.update or changed:path.write_text(content)
         elif path.read_text()!=content:raise ValueError('support page is stale; regenerate with --update')
         path=ROOT/'docs'/('validation.en.md' if english else 'validation.md');content=render_validation(scope,results,lock,catalog,english)
-        if args.update or args.record:path.write_text(content)
+        if args.update or changed:path.write_text(content)
         elif not path.exists() or path.read_text()!=content:raise ValueError('validation page is stale; regenerate with --update')
     print('Support source/evidence/table consistency verified')
 

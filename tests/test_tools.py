@@ -398,3 +398,72 @@ def test_complete_example_task_membership_and_parallel_variants():
     parallel=next(t for t in tasks if t['id']=='examples/3D_parallel.py')
     assert {r['sources'][0] for r in parallel['cases']}=={'examples/3D_parallel.py','examples/pytorch/3d_parallel_checks.py'}
     assert list(names)[:4]==['examples/pytorch/text-generation','examples/pytorch/language-modeling','examples/pytorch/continuous_batching.py','examples/quantization']
+
+
+def _l2_scope_and_record(case_id='official:example:examples/demo/run.py'):
+    import hashlib
+    import framework_identity
+    config=json.loads((ROOT/'compatibility.json').read_text())
+    wheel=json.loads((ROOT/'upstream/runtime-wheel.json').read_text())
+    payload=hashlib.sha256(json.dumps(wheel['files'],sort_keys=True,
+                                      separators=(',',':')).encode()).hexdigest()
+    scope={'cases':[{'id':case_id,'official_paths':[],
+                     'backends':{d:{'status':'unverified'} for d in support_matrix.DEVICES}}],
+           'upstream_features':[]}
+    record={'schema_version':1,'task':'demo','case_id':case_id,'level':'L2',
+            'backend_pair':['torch','jittor'],'device':'cpu','dtype':'float32','seed':0,
+            'tolerances':{'atol':1e-4,'rtol':1e-3},
+            'max_abs_diff_outputs':1e-6,'max_rel_diff_outputs':1e-5,
+            'passed':True,'versions':{'transformers':wheel['version'],
+                                     'jittor-transformers':config['version']},
+            'upstream_commit':json.loads((ROOT/'upstream/lock.json').read_text())['commit'],
+            'reference':{'upstream_payload_sha256':payload},
+            'candidate':{'framework_payload_sha256':framework_identity.expected_digests(),
+                         'framework_source_commit':config['framework_source']['commit'],
+                         'compat_source_commit':config['framework_source'].get(
+                             'compat_commit',config['framework_source']['commit'])}}
+    return scope,record
+
+
+def test_l2_level_requires_a_comparison_record():
+    scope,_=_l2_scope_and_record()
+    scope['cases'][0]['backends']['cpu']={'status':'bounded_pass','level':'L2'}
+    lock,_=upstream_inventory.check()
+    with pytest.raises(ValueError,match='comparison record'):
+        support_matrix.validate_l2(scope,{},lock)
+
+
+def test_l2_record_binds_payloads_and_must_pass():
+    scope,record=_l2_scope_and_record()
+    lock,_=upstream_inventory.check()
+    scope['cases'][0]['backends']['cpu']={'status':'bounded_pass','level':'L2','l2_run_id':'l2:x'}
+    support_matrix.validate_l2(scope,{'l2_checks':{'l2:x':record}},lock)
+    for field,value,match in (
+            ('passed',False,'did not pass'),
+            ('reference',{'upstream_payload_sha256':'bad'},'upstream payload'),
+            ('candidate',{'framework_payload_sha256':'bad'},'framework payload')):
+        broken=copy.deepcopy(record);broken[field]=value
+        with pytest.raises(ValueError,match=match):
+            support_matrix.validate_l2(scope,{'l2_checks':{'l2:x':broken}},lock)
+
+
+def test_failed_l2_is_recorded_as_a_finding_not_evidence():
+    scope,_=_l2_scope_and_record()
+    lock,_=upstream_inventory.check()
+    scope['cases'][0]['backends']['cpu']={'status':'bounded_pass','l2_failure_id':'l2:x'}
+    failure={'case_id':'official:example:examples/demo/run.py','device':'cpu',
+             'passed':False,'error':'frontend API gap'}
+    support_matrix.validate_l2(scope,{'l2_failures':{'l2:x':failure}},lock)
+    scope['cases'][0]['backends']['cpu']['level']='L2'
+    with pytest.raises(ValueError,match='requires a comparison record'):
+        support_matrix.validate_l2(scope,{'l2_failures':{'l2:x':failure}},lock)
+    scope['cases'][0]['backends']['cpu']={'status':'bounded_pass','l2_failure_id':'l2:x'}
+    with pytest.raises(ValueError,match='finding has no record'):
+        support_matrix.validate_l2(scope,{},lock)
+
+
+def test_unreferenced_l2_records_are_rejected():
+    scope,record=_l2_scope_and_record()
+    lock,_=upstream_inventory.check()
+    with pytest.raises(ValueError,match='Unreferenced L2'):
+        support_matrix.validate_l2(scope,{'l2_checks':{'l2:x':record}},lock)
