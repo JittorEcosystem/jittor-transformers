@@ -9,11 +9,11 @@ Integrate a pinned **Transformers** release with **Jittor + jittor-compat**. Aft
 | Component | Compatible version |
 |---|---|
 | Transformers | 5.9.0 |
-| Jittor core | 2.0.2 / `c1817bf` (uyzhang/jittor integration branch) |
-| jittor-compat | 2.0.2 / `c1817bf` (uyzhang/jittor integration branch) |
+| Jittor core | 2.0.2 / `3b47a65` (uyzhang/jittor integration branch) |
+| jittor-compat | 2.0.2 / `3b47a65` (uyzhang/jittor integration branch) |
 | Adapter | 2.0.0.dev1 (development release) |
 
-**132 host contract/tool tests pass**; official CPU node evidence covers 9 ModelOutput/PyTree unit-test nodes and representative official tests for 18 example tasks (listed nodes only), plus L1 workflow runs for the quantization, continuous-batching and emulated-XLA examples (the XLA row is an APPROXIMATE Jittor torch_xla emulation, not TPU/XLA; real torch_xla is not used because its wheel requires libtorch). CUDA (RTX 4090) covers the unit tests, 18 example tasks, the emulated-XLA workflow, the official distributed-training example as a two-rank NCCL point-to-point workflow, and the official context_parallel example as a one-rank workflow (CP is an APPROXIMATE sequence-sharding + K/V all-gather implementation, not ring attention; the two-rank official run is limited by DDP buffer placement, documented in the validation record; torch.fx and NCCL send/recv come from the integration fork). The [feature and hardware support matrix](docs/support.en.md) combines one unit-test summary with executable examples.
+**132 host contract/tool tests pass**; official CPU node evidence covers 9 ModelOutput/PyTree unit-test nodes and representative official tests for 18 example tasks (listed nodes only), plus L1 workflow runs for the quantization, continuous-batching and emulated-XLA examples (the XLA row is an APPROXIMATE Jittor torch_xla emulation, not TPU/XLA; real torch_xla is not used because its wheel requires libtorch). CUDA (RTX 4090) covers the unit tests, 18 example tasks, the emulated-XLA workflow, the official distributed-training example as a two-rank NCCL point-to-point workflow, and the official context_parallel example as one- and two-rank workflows (CP is an APPROXIMATE sequence-sharding + K/V all-gather implementation, not ring attention; the two-rank run completes forward, backward and `optimizer.step`, with `[1,64,151936]` logits on both ranks; torch.fx, NCCL send/recv and CP come from the integration fork). The [feature and hardware support matrix](docs/support.en.md) combines one unit-test summary with executable examples.
 
 ## Getting started
 

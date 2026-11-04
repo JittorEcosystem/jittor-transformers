@@ -42,12 +42,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -2459,7 +2459,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "b635805714694bfc860a5fabb48a353a37ec90b9f0cb573bdb73e9511ce25225"
+      "raw_sha256": "364ae3e09fc6fe64770a500d2490640ae1219a7c21d05db50fbea0785ace2bca"
     },
     "official:example:examples/pytorch/text-classification/run_classification.py:cpu": {
       "schema_version": 1,
@@ -2495,12 +2495,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -4912,7 +4912,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "b635805714694bfc860a5fabb48a353a37ec90b9f0cb573bdb73e9511ce25225"
+      "raw_sha256": "364ae3e09fc6fe64770a500d2490640ae1219a7c21d05db50fbea0785ace2bca"
     },
     "official:example:examples/pytorch/question-answering/run_qa.py:cpu": {
       "schema_version": 1,
@@ -4948,12 +4948,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -7365,7 +7365,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "b635805714694bfc860a5fabb48a353a37ec90b9f0cb573bdb73e9511ce25225"
+      "raw_sha256": "364ae3e09fc6fe64770a500d2490640ae1219a7c21d05db50fbea0785ace2bca"
     },
     "official:example:examples/pytorch/token-classification/run_ner.py:cpu": {
       "schema_version": 1,
@@ -7401,12 +7401,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -9818,7 +9818,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "b635805714694bfc860a5fabb48a353a37ec90b9f0cb573bdb73e9511ce25225"
+      "raw_sha256": "364ae3e09fc6fe64770a500d2490640ae1219a7c21d05db50fbea0785ace2bca"
     },
     "official:example:examples/pytorch/multiple-choice/run_swag.py:cpu": {
       "schema_version": 1,
@@ -9854,12 +9854,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -12271,7 +12271,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "b635805714694bfc860a5fabb48a353a37ec90b9f0cb573bdb73e9511ce25225"
+      "raw_sha256": "364ae3e09fc6fe64770a500d2490640ae1219a7c21d05db50fbea0785ace2bca"
     },
     "official:test:tests/utils/test_model_output.py:cpu": {
       "schema_version": 1,
@@ -12315,12 +12315,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -14908,7 +14908,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "e7fa1846e828cd0ca36d9edb1d0f19ed769368a876ffa46d1f757d167c73787b"
+      "raw_sha256": "9bc84b74e0002651b423b6629ca4a35974dc3e2e83401badaa15419e15bf14dc"
     },
     "official:example:examples/pytorch/translation/run_translation.py:cpu": {
       "schema_version": 1,
@@ -14944,12 +14944,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -17361,7 +17361,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "e1a5c56f67e273152d822c13ee0f95143708369a9add194327b046ae2e62643f"
+      "raw_sha256": "7704a4b73845f6d9ae3ab1f6e176b7b8ce986c0fc010f7a414c45f030b73a910"
     },
     "official:example:examples/pytorch/image-classification/run_image_classification.py:cpu": {
       "schema_version": 1,
@@ -17397,12 +17397,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -19814,7 +19814,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "9eaef40607a75e80fa614be763152e5619335b2f464eb2bbd7eee68a3c5b4f50"
+      "raw_sha256": "a7255319678266714088f49ca4f6908068d7abf3b4aaa21ef90e571dc4db6e42"
     },
     "official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cpu": {
       "schema_version": 1,
@@ -19850,12 +19850,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -22267,7 +22267,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "b656f7195f025cb8dfe4a5cecf1bcbb014ac9fdbbf9d1595763d915b5b6c8e19"
+      "raw_sha256": "d488d1882a0423dd37cad210466278860f18747010480f058ebc7b0518800a7b"
     },
     "official:example:examples/pytorch/contrastive-image-text/run_clip.py:cpu": {
       "schema_version": 1,
@@ -22303,12 +22303,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -24720,7 +24720,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "bf12db0d07d0da7a526210c4338c006d7c01f0dbdee4df0a0db83bf9fe27e046"
+      "raw_sha256": "4ef29cf9ca7c6106bf109b1043d449a184c17f7bc7390576ad0681ba68dd9783"
     },
     "official:example:examples/pytorch/summarization/run_summarization.py:cpu": {
       "schema_version": 1,
@@ -24756,12 +24756,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -27173,7 +27173,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "84a657e6bb20f62d6b09c9ec1032e08be0b0ab824d5955f86fb6c3a7bdbadc65"
+      "raw_sha256": "836abdaa5842a3598a45bdea122f17af665c826f674090cd2f06f26c586281c4"
     },
     "official:example:examples/pytorch/text-generation/run_generation.py:cpu": {
       "schema_version": 1,
@@ -27209,12 +27209,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -29626,7 +29626,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "e25b5dbf00b0bba2309608c4008ed3b61f2c49991c5a28b154b759d844765267"
+      "raw_sha256": "12b603c2ebef45cf26d8f0bf64a132703a3683ebac2191a61edc1335a8af62cb"
     },
     "official:example:examples/scheduler/run_greedy.py:cpu": {
       "schema_version": 1,
@@ -29662,12 +29662,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -32079,7 +32079,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "3c2f8685f2cf852dc47ee18e46954219d7c5517b6bcc5da134cb7508a8632d1e"
+      "raw_sha256": "8d01e75e5db7073c90a80143341869e1701b025e710bedb29c3e3a42944eb510"
     },
     "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu": {
       "schema_version": 1,
@@ -32115,12 +32115,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -34532,7 +34532,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "5a0bef05b384d25d8dc0df1182da6238cbc89203d99533ab70d70da0e2e5952f"
+      "raw_sha256": "be0d825b272f98b36e73d46e8ddb816cd4258f43b8f979fef0d6319fd8e33e26"
     },
     "official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu": {
       "schema_version": 1,
@@ -34568,12 +34568,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -36985,7 +36985,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "108e9eb508ad84ffb643496f87590795c8eac34cdf263730dc1fae728c2be71e"
+      "raw_sha256": "33a8eb8ae2a4c63a2ae947b111770db16fe8f395d14f5a9a9921be8676d83973"
     },
     "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu": {
       "schema_version": 1,
@@ -37021,12 +37021,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -39438,7 +39438,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "d596faf2f4f5d8a7a82e429e072740e18ca953e53f46873b73bcb01faa1fa3d0"
+      "raw_sha256": "999eab4f331024f9c2041451e7ed368c5a7179afb8cbdc48bc407e2e080d41e8"
     },
     "official:example:examples/pytorch/image-pretraining/run_mae.py:cpu": {
       "schema_version": 1,
@@ -39474,12 +39474,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -41891,7 +41891,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "82ab693bf4c524106754d062a0c607bcdf87adf3525a1be8b2c17dc7d74f83f5"
+      "raw_sha256": "a5566322b83cf08c17b2437cd2b282fa7db7f9f84160393b79299b10db7078e7"
     },
     "official:example:examples/pytorch/object-detection/run_object_detection.py:cpu": {
       "schema_version": 1,
@@ -41927,12 +41927,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -44344,7 +44344,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "7c6afa95460325f9e8064c55e00c76565179f51befc8bf0d80f977f78cd7714a"
+      "raw_sha256": "abb150e94fcc9a5793ec8c8066fd21ef9aec00d909085cb361d1ae5d941aedad"
     },
     "official:example:examples/pytorch/language-modeling/run_mlm.py:cuda": {
       "schema_version": 1,
@@ -44380,12 +44380,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -46797,7 +46797,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "843bdcdbb25147c7ddb406a08ff50768acde31f69373955321dad258e856d3c9"
+      "raw_sha256": "aae278dc67a5a5afdfaeadd4009e2c3e924c65a82b81d0560d2e79c9b3e605d8"
     },
     "official:example:examples/pytorch/text-classification/run_classification.py:cuda": {
       "schema_version": 1,
@@ -46833,12 +46833,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -49250,7 +49250,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "843bdcdbb25147c7ddb406a08ff50768acde31f69373955321dad258e856d3c9"
+      "raw_sha256": "aae278dc67a5a5afdfaeadd4009e2c3e924c65a82b81d0560d2e79c9b3e605d8"
     },
     "official:example:examples/pytorch/question-answering/run_qa.py:cuda": {
       "schema_version": 1,
@@ -49286,12 +49286,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -51703,7 +51703,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "843bdcdbb25147c7ddb406a08ff50768acde31f69373955321dad258e856d3c9"
+      "raw_sha256": "aae278dc67a5a5afdfaeadd4009e2c3e924c65a82b81d0560d2e79c9b3e605d8"
     },
     "official:example:examples/pytorch/token-classification/run_ner.py:cuda": {
       "schema_version": 1,
@@ -51739,12 +51739,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -54156,7 +54156,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "843bdcdbb25147c7ddb406a08ff50768acde31f69373955321dad258e856d3c9"
+      "raw_sha256": "aae278dc67a5a5afdfaeadd4009e2c3e924c65a82b81d0560d2e79c9b3e605d8"
     },
     "official:example:examples/pytorch/multiple-choice/run_swag.py:cuda": {
       "schema_version": 1,
@@ -54192,12 +54192,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -56609,7 +56609,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "843bdcdbb25147c7ddb406a08ff50768acde31f69373955321dad258e856d3c9"
+      "raw_sha256": "aae278dc67a5a5afdfaeadd4009e2c3e924c65a82b81d0560d2e79c9b3e605d8"
     },
     "official:test:tests/utils/test_model_output.py:cuda": {
       "schema_version": 1,
@@ -56653,12 +56653,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -59246,7 +59246,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "b491f4c22c2dec83fe3e91c8d6b41c1557dc60321baf0bc128a0b7ea4fa88a5a"
+      "raw_sha256": "20d286d947f5fb0e1e8f1d3f6d5493b12ce62919710d284e41cce5db0c3ae35f"
     },
     "official:example:examples/pytorch/translation/run_translation.py:cuda": {
       "schema_version": 1,
@@ -59282,12 +59282,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -61699,7 +61699,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "6cb9cfaa6da2857d043945524786d81fec102032a099c38557457c3aaf91203b"
+      "raw_sha256": "861d7b117786bbe7ea9aeae9e6b3355f8dfad9eac566159bb7df8318f723f969"
     },
     "official:example:examples/pytorch/image-classification/run_image_classification.py:cuda": {
       "schema_version": 1,
@@ -61735,12 +61735,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -64152,7 +64152,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "a893dd76b741e717a418c0c31be58fe2e174f1fae601df8952a7e05c4edd22e4"
+      "raw_sha256": "f492655f61a6e2f09375e791a2a01f7de31c095065a9f02663fdb15f6f377df6"
     },
     "official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cuda": {
       "schema_version": 1,
@@ -64188,12 +64188,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -66605,7 +66605,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "9f63c77c5f7681c80d166eeedb0fb971073304212256d59c2e3bd80293efb8d0"
+      "raw_sha256": "98d4e5023b0ed0a4e640fd584d44bace2692d951e42ff21c69a67823b5fd04f4"
     },
     "official:example:examples/pytorch/contrastive-image-text/run_clip.py:cuda": {
       "schema_version": 1,
@@ -66641,12 +66641,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -69058,7 +69058,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "ac7175a58604e5607e25a8f82a89bbccf6b4a3d5cdd2ed6b2364ddc72e26ccf0"
+      "raw_sha256": "d1ce006098cc2ca7b58de04e5fa20b6726c8bdedb196b6db504a5c71732fab52"
     },
     "official:example:examples/pytorch/text-generation/run_generation.py:cuda": {
       "schema_version": 1,
@@ -69094,12 +69094,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -71511,7 +71511,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "3c20d3183979d27bb4b4df16beb99c62367c36f2ea5771dbb68b0922ae21b869"
+      "raw_sha256": "0ece3b8cb73e1b35e34985745118c55378742c54817eb3b99754c13ac2880493"
     },
     "official:example:examples/scheduler/run_greedy.py:cuda": {
       "schema_version": 1,
@@ -71547,12 +71547,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -73964,7 +73964,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "64373c193759fa09efdf04c672428cb8e916aa5058da4edaab7a7780aea3d959"
+      "raw_sha256": "6212fa66b43cad578cd840498f87f32769053b53a83ad9fa2e8ae10c45b0aa0b"
     },
     "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cuda": {
       "schema_version": 1,
@@ -74000,12 +74000,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -76417,7 +76417,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "a4982d4cb3ca5456aa4fd92e569b24af68dc05da5c746fa5350fd3380fc7ec21"
+      "raw_sha256": "72662003e65f170cce9e1999ae137a3ddcc7896a6969f1be0ee7bdcc21030708"
     },
     "official:example:examples/pytorch/audio-classification/run_audio_classification.py:cuda": {
       "schema_version": 1,
@@ -76453,12 +76453,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -78870,7 +78870,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "c095d382770cd979e327feddd9df4ec2ce700f54a13e4cf0c5ffb58484e208fe"
+      "raw_sha256": "e0371b9490c0d60e9f3abbd11c7e38231c3f9ed2844243d34f9004de383b9399"
     },
     "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cuda": {
       "schema_version": 1,
@@ -78906,12 +78906,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -81323,7 +81323,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "a270cd5d318ef99532ba2327dd1784761f081e3692d6ef497fb3cdde8e45014b"
+      "raw_sha256": "ac43f0371654688c3c8b80f7a37b2364917a6cee97526bf53981cecfebab23a6"
     },
     "official:example:examples/pytorch/image-pretraining/run_mae.py:cuda": {
       "schema_version": 1,
@@ -81359,12 +81359,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -83776,7 +83776,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "2123f92b29019880315ee9358dfdcb047a680feb7f48a871166b833ce93d0911"
+      "raw_sha256": "2335cc3a4f407274bdefc8d5ba61cb5f1f3be3fea752f1236b66249d6a5d63db"
     },
     "official:example:examples/pytorch/object-detection/run_object_detection.py:cuda": {
       "schema_version": 1,
@@ -83812,12 +83812,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -86229,7 +86229,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "37999561a7a311ddbdf0df711db0940f53464a423caa9d5906325fabe7de22e7"
+      "raw_sha256": "347ebb295df537d92e849e71729878d4c8480b5941ee6f2611134cecc02895c9"
     },
     "official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu": {
       "schema_version": 1,
@@ -86265,12 +86265,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -88682,7 +88682,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "77f5b184d741596d76277210f1765fd27a9c9a4f08e14e66b4d1567b1cd97d99"
+      "raw_sha256": "ba2747e99ddf98d967363b085d6e52abe04a117de85966795a381580e97a9a84"
     },
     "official:example:examples/pytorch/summarization/run_summarization.py:cuda": {
       "schema_version": 1,
@@ -88718,12 +88718,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -91135,7 +91135,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "483381c1083ffaa23a1f6970a723111037d4925c3a7257fcb64f24368290765a"
+      "raw_sha256": "19268cdcaf86f910f45e9dcbc149d7581312ebcb6ad4abfdbad33b1a83fc4122"
     },
     "official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cuda": {
       "schema_version": 1,
@@ -91171,12 +91171,12 @@
         "jittor-compat": "2.0.2",
         "jittor-transformers": "2.0.0.dev1"
       },
-      "framework_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "framework_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback_before": 0,
       "upstream_runtime_files_sha256": {
@@ -93588,7 +93588,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "ab1fb5a968627a085da4f7d7ea12b7265fd9e3c4661b08e3b0fac694139a5e4b"
+      "raw_sha256": "7d4eea73c7fcf5732cc24d931908bf6646f718a5494da3ce94904c154bac501b"
     }
   },
   "reference_checks": {
@@ -96218,36 +96218,41 @@
       "command": [
         "jtrun",
         "-n",
-        "1",
+        "2",
         "--backend",
         "nccl",
         "--standalone",
         "--log-dir",
-        "/home/yizhang/.local/state/jittor-transformers/cp-logs-1gpu",
+        "/home/yizhang/.local/state/jittor-transformers/cp-logs-2gpu",
         "--",
         "python",
         "upstream/transformers/examples/pytorch/context_parallel.py"
       ],
-      "script": "official examples/pytorch/context_parallel.py with Qwen2.5-Coder-0.5B-Instruct (local Hub cache), DDP, shift_labels ForCausalLMLoss, loss.backward() and an Adam step; one rank",
-      "output": "rank0.log: [1,128,151936,]",
-      "log": "/home/yizhang/.local/state/jittor-transformers/logs/cp-1gpu.log",
-      "job_id": "154590",
+      "script": "official examples/pytorch/context_parallel.py with Qwen2.5-Coder-0.5B-Instruct (local Hub cache), DDP, shift_labels ForCausalLMLoss, loss.backward() and an Adam step; unmodified example, no buffer/DDP workaround; two ranks",
+      "output": "rank0.log: [1,64,151936,]; rank1.log: [1,64,151936,]",
+      "log": "/home/yizhang/.local/state/jittor-transformers/logs/cp-2gpu.log",
+      "job_id": "154933",
       "node": "cscg-qh04",
       "hardware": "NVIDIA GeForce RTX 4090 — AMD EPYC 7763 64-Core Processor",
       "upstream_commit": "0a2757da521a7a49b8143d9e0c938f08747d682e",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fidelity": "APPROXIMATE fidelity: Jittor implements context parallelism as sequence sharding with a differentiable all-gather of the K/V shards and an offset causal mask; values match full-sequence attention up to floating point, but the communication plan is all-gather rather than ring rotation, enable_load_balance is accepted without being applied, and explicit attention masks are refused. Not PyTorch ring attention.",
-      "scope": "L1 workflow: official examples/pytorch/context_parallel.py, one rank under jtrun/NCCL, forward + backward + optimizer step, exit 0",
-      "two_rank_attempt": {
-        "job_id": "154591",
-        "node": "cscg-qh04",
-        "exit_code": 1,
-        "error": "DDP(model, device_ids=[rank]) broadcasts module buffers; model.rotary_emb.inv_freq and original_inv_freq (float32[32]) remain on CPU after from_pretrained(device_map=\"cuda\"), so _jt.sync_all() raises JittorError: No kernel registered for nccl_broadcast on cpu. All 290 parameters are CUDA (probe job 154609)."
-      }
+      "scope": "L1 workflow: official examples/pytorch/context_parallel.py, two ranks under jtrun/NCCL, forward + backward + optimizer step, exit 0",
+      "supporting_runs": [
+        {
+          "ranks": 1,
+          "job_id": "154849",
+          "node": "cscg-qh04",
+          "hardware": "NVIDIA GeForce RTX 4090 — AMD EPYC 7763 64-Core Processor",
+          "exit_code": 0,
+          "log": "/home/yizhang/.local/state/jittor-transformers/logs/cp-1gpu.log",
+          "output": "rank0.log: [1,128,151936,]"
+        }
+      ]
     },
     "workflow:quantization-example:cpu": {
       "schema_version": 1,
@@ -96263,16 +96268,16 @@
       ],
       "script": "upstream/transformers/examples/quantization/custom_quantization.py with the model id replaced by the local checkpoint",
       "model": "/home/yizhang/.cache/jittor-models/Qwen3-0.6B",
-      "output": "[w 1104 15:55:57.371333 04 compile_extern.py:178] use_mkl is on, but oneDNN v3 is not installed and cannot be built here: building it requires cmake, which is not on PATH. CPU matmul and convolution use Jittor's generic kernels. Install cmake, or set JT_BUILD_MKL_INCLUDE_PATH/JT_BUILD_MKL_LIB_PATH, to enable oneDNN; set use_mkl=0 to silence this warning. once there is a lot of noise, the brain is able QUANT_EXIT=0",
+      "output": "[w 1104 17:39:58.002707 92 compile_extern.py:178] use_mkl is on, but oneDNN v3 is not installed and cannot be built here: building it requires cmake, which is not on PATH. CPU matmul and convolution use Jittor's generic kernels. Install cmake, or set JT_BUILD_MKL_INCLUDE_PATH/JT_BUILD_MKL_LIB_PATH, to enable oneDNN; set use_mkl=0 to silence this warning. once there is a problem where you have to find the smallest QUANT_EXIT=0",
       "log": "/home/yizhang/.local/state/jittor-transformers/logs/quant-example-882.log",
-      "job_id": "154722",
-      "node": "cscg-qh04",
+      "job_id": "155057",
+      "node": "cscg-qh06",
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "upstream_commit": "0a2757da521a7a49b8143d9e0c938f08747d682e",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback": "not measured (manual workflow run outside the guarded runner)",
       "scope": "L1 workflow: custom quantizer via from_pretrained(quantization_config=...) and generate() with the local Qwen3-0.6B checkpoint"
@@ -96294,14 +96299,14 @@
       "model": "/home/yizhang/.cache/jittor-models/Qwen3-0.6B",
       "output": "OUTPUT: The capital of France is Paris. The capital of Italy is Rome OUTPUT: Once there is a problem in the market, the market is in a state of chaos CB_WORKFLOW_OK cpu CB_EXIT=0",
       "log": "/home/yizhang/.local/state/jittor-transformers/logs/cb-example-cpu-882.log",
-      "job_id": "154714",
-      "node": "cscg-qh04",
+      "job_id": "155052",
+      "node": "cscg-qh06",
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "upstream_commit": "0a2757da521a7a49b8143d9e0c938f08747d682e",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fallback": "not measured (manual workflow run outside the guarded runner)",
       "scope": "L1 workflow: documented continuous_batching.py generate_batch workflow with Qwen3-0.6B and two fixed prompts"
@@ -96322,14 +96327,14 @@
       "script": "official examples/pytorch/xla_spawn.py launcher with a local XLA-style training script (xm.xla_device/optimizer_step/mark_step/rendezvous/mesh_reduce/save)",
       "output": "world=1 ordinal=0 device=cpu loss=[1.0339668989181519]",
       "log": "/home/yizhang/.local/state/jittor-transformers/logs/xla-workflow-cpu-882.log",
-      "job_id": "154715",
-      "node": "cscg-qh04",
+      "job_id": "155053",
+      "node": "cscg-qh06",
       "hardware": "AMD EPYC 7763 64-Core Processor",
       "upstream_commit": "0a2757da521a7a49b8143d9e0c938f08747d682e",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fidelity": "approximate: emulated torch_xla on Jittor CPU; not TPU/XLA",
       "scope": "L1 workflow: official xla_spawn.py launcher, 1 emulated core on Jittor CPU, exit 0; filesystem collectives"
@@ -96353,14 +96358,14 @@
       "script": "official examples/pytorch/xla_spawn.py launcher with a local XLA-style training script (xm.xla_device/optimizer_step/mark_step/rendezvous/mesh_reduce/save)",
       "output": "world=1 ordinal=0 device=cuda:0 loss=[0.6735830307006836]; world=2 ordinal=0 device=cuda:0 loss=[0.7442678809165955, 1.5209187269210815]; world=2 ordinal=1 device=cuda:0 loss=[0.7442678809165955, 1.5209187269210815]",
       "log": "/home/yizhang/.local/state/jittor-transformers/logs/xla-workflow-882.log",
-      "job_id": "154717",
-      "node": "cscg-qh04",
+      "job_id": "155055",
+      "node": "cscg-qh06",
       "hardware": "NVIDIA GeForce RTX 4090 — AMD EPYC 7763 64-Core Processor",
       "upstream_commit": "0a2757da521a7a49b8143d9e0c938f08747d682e",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fidelity": "approximate: emulated torch_xla on Jittor CUDA; not TPU/XLA",
       "scope": "L1 workflow: official xla_spawn.py launcher, 1 and 2 emulated cores on Jittor CUDA, exit 0; filesystem collectives"
@@ -96387,14 +96392,14 @@
       "script": "official examples/training/distributed_training.py launched with jittor.distributed.launch, 2 ranks (NCCL point-to-point send/recv), OMPI environment mapped for the example",
       "output": "worker_0 sent data to Rank 1; worker_1 has received data from rank 0",
       "log": "/home/yizhang/.local/state/jittor-transformers/logs/dist-fork.log",
-      "job_id": "154716",
-      "node": "cscg-qh04",
+      "job_id": "155054",
+      "node": "cscg-qh06",
       "hardware": "NVIDIA GeForce RTX 4090 — AMD EPYC 7763 64-Core Processor",
       "upstream_commit": "0a2757da521a7a49b8143d9e0c938f08747d682e",
-      "compat_source_commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+      "compat_source_commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
       "framework_payload_sha256": {
         "jittor": "ce76305fa319cb1aeb01fdd68e4c0b543f675a7ad935e98396c3b7f2eb845bba",
-        "jittor-compat": "438090cc1c2da6582aa72f3f484364b0604f3340338f9e885f379f59f6316317"
+        "jittor-compat": "6d03ae6f556ae6ba7461f63e8f52b8051d522cb9ace99493510b883e467a7987"
       },
       "fidelity": "exact API scope: torch.distributed send/recv over Jittor NCCL, two ranks",
       "scope": "L1 workflow: official distributed-training example, 2 ranks, NCCL send/recv, exit 0"
