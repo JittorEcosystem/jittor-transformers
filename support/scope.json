@@ -29439,7 +29439,7 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:test:tests/utils/test_model_output.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties",
             "tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes",
@@ -29451,7 +29451,7 @@
             "tests/utils/test_model_output.py::ModelOutputTester::test_set_keys",
             "tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree"
           ],
-          "scope": "Declared representative scope: the 9 selected official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: the 9 selected official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9. Other corpus modules are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -29468,7 +29468,7 @@
             "tests/utils/test_model_output.py::ModelOutputTester::test_set_keys",
             "tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree"
           ],
-          "scope": "Declared representative scope: the 9 selected official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: the 9 selected official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -29745,7 +29745,7 @@
       "backends": {
         "cpu": {
           "status": "blocked",
-          "scope": "Blocked: 3D parallelism needs multi-process torch.distributed, DTensor/device-mesh and point-to-point support that the frontend does not provide."
+          "scope": "Blocked: 3D parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch."
         },
         "cuda": {
           "status": "blocked",
@@ -29776,7 +29776,7 @@
       "backends": {
         "cpu": {
           "status": "blocked",
-          "scope": "Blocked: 3D parallelism needs multi-process torch.distributed, DTensor/device-mesh and point-to-point support that the frontend does not provide."
+          "scope": "Blocked: 3D parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch."
         },
         "cuda": {
           "status": "blocked",
@@ -29808,11 +29808,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -29821,7 +29821,7 @@
           "test_nodes": [
             "tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -29850,7 +29850,7 @@
       "backends": {
         "cpu": {
           "status": "blocked",
-          "scope": "Blocked: context parallelism needs multi-process torch.distributed with point-to-point and device-mesh support; the frontend leaves send/recv unimplemented and the workflow needs multiple GPUs."
+          "scope": "Blocked: context parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch."
         },
         "cuda": {
           "status": "blocked",
@@ -29947,11 +29947,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/contrastive-image-text/run_clip.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -29960,7 +29960,7 @@
           "test_nodes": [
             "tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -29990,11 +29990,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/image-classification/run_image_classification.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30003,7 +30003,7 @@
           "test_nodes": [
             "tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -30062,11 +30062,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/image-pretraining/run_mae.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30075,7 +30075,7 @@
           "test_nodes": [
             "tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -30163,11 +30163,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30176,7 +30176,7 @@
           "test_nodes": [
             "tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -30351,11 +30351,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/language-modeling/run_mlm.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30364,7 +30364,7 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -30481,11 +30481,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/multiple-choice/run_swag.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30494,7 +30494,7 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -30553,11 +30553,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/object-detection/run_object_detection.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30566,7 +30566,7 @@
           "test_nodes": [
             "tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -30625,11 +30625,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/question-answering/run_qa.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30638,7 +30638,7 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -30784,11 +30784,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30797,7 +30797,7 @@
           "test_nodes": [
             "tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -30854,8 +30854,13 @@
     {
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": "Blocked: the official Wav2Vec2 determinism node fails while constructing Wav2Vec2GumbelVectorQuantizer (torch.FloatTensor then requires_grad_(False) on a non-leaf). Fix Jittor/jittor#18084 is open and independently verified; re-run after it merges."
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
+          "test_nodes": [
+            "tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism"
+          ],
+          "scope": "Declared representative scope: official node(s) tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "blocked",
@@ -30880,18 +30885,20 @@
       "discovery_ids": [
         "examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/models/wav2vec2/test_modeling_wav2vec2.py"
+      ]
     },
     {
       "backends": {
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30900,7 +30907,7 @@
           "test_nodes": [
             "tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -30988,11 +30995,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/summarization/run_summarization.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "blocked",
@@ -31056,11 +31063,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/text-classification/run_classification.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31069,7 +31076,7 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -31186,11 +31193,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/text-generation/run_generation.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor"
           ],
-          "scope": "Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31199,7 +31206,7 @@
           "test_nodes": [
             "tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor"
           ],
-          "scope": "Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -31258,11 +31265,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/token-classification/run_ner.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31271,7 +31278,7 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -31390,11 +31397,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/translation/run_translation.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31403,7 +31410,7 @@
           "test_nodes": [
             "tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -31494,8 +31501,8 @@
           "status": "bounded_pass",
           "workflow": true,
           "run_id": "workflow:quantization-example:cpu",
-          "hardware": "cscg-qh11 compute node (128 cores; CPU model not captured in the run log)",
-          "scope": "Declared representative scope: official node(s) . Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "hardware": "AMD EPYC 7543 32-Core Processor",
+          "scope": "L1 workflow acceptance: official example examples/quantization/custom_quantization.py with a custom quantizer + from_pretrained(quantization_config=CustomConfig()) + generate(), model checkpoint Qwen3-0.6B (Hub id substituted), exit 0. Official hqq unit nodes need RUN_SLOW/accelerator and are outside this declared scope. Out-of-scope observation: the bitsandbytes backend cannot import under the frontend (module torch.library has no attribute define). Framework pin 2.0-refactor-zy at 13d618abf. Fallback counters were not instrumented for this manual run."
         },
         "cuda": {
           "status": "unverified"
@@ -31555,7 +31562,7 @@
       "backends": {
         "cpu": {
           "status": "blocked",
-          "scope": "Blocked: requires runhouse plus a configured remote execution service/cluster."
+          "scope": "Blocked: requires a configured remote execution service."
         },
         "cuda": {
           "status": "blocked",
@@ -31587,11 +31594,11 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/scheduler/run_greedy.py:cpu",
-          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "hardware": "AMD EPYC 7543 32-Core Processor",
           "test_nodes": [
             "tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params"
           ],
-          "scope": "Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures)."
+          "scope": "Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31600,7 +31607,7 @@
           "test_nodes": [
             "tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params"
           ],
-          "scope": "Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: merged compat branch 2.0-refactor-zy at 13d618abf, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: merged compat branch 2.0-refactor-zy at 882aba9, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
         },
         "rocm": {
           "status": "unverified"
@@ -31629,7 +31636,7 @@
       "backends": {
         "cpu": {
           "status": "blocked",
-          "scope": "Blocked: the official distributed example needs multi-process torch.distributed; the Jittor frontend does not implement point-to-point send/recv (NotImplementedError at jittor/compat/torch/installers/distributed.py:688, evidence dist-logs/rank0.log and rank1.log), and its launcher differs from torchrun."
+          "scope": "Blocked: the official distributed-training workflow needs multi-process torch.distributed and multiple devices; Jittor's distributed frontend requires jittor.distributed.launch, which torchrun/accelerate-launched official tests do not use."
         },
         "cuda": {
           "status": "blocked",
