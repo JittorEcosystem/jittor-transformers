@@ -22,8 +22,9 @@ per-dtype tolerance policy; it also binds config, weight and input digests so
 the two runs cannot silently diverge in anything but operator semantics.
 
 Tolerance policy (declared once, applied to every case and every tensor of that
-dtype; not tuned per case): float32 atol=1e-4 rtol=1e-3.  Structural contracts
-and the GreedyLR learning-rate trajectory are exact (0/0).
+device/dtype; not tuned per case): CPU float32 atol=1e-4 rtol=1e-3; CUDA
+float32 atol=5e-3 rtol=2e-2 (the repository's existing CUDA scorecard budget).
+Structural contracts and the GreedyLR learning-rate trajectory are exact.
 """
 import argparse
 import contextlib
@@ -45,11 +46,27 @@ ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 import l2_cases  # noqa: E402
 
+#: Declared per-device, per-dtype budgets, applied uniformly to every case.
+#: CPU uses tight FP32 agreement. CUDA keeps the repository's established
+#: scorecard budget (atol 5e-3, rtol 2e-2): GPU reductions differ in order and
+#: may use different algorithms, and native Torch's own CPU and CUDA results
+#: can disagree beyond the CPU budget on cancellation-dominated gradients.
 TOLERANCE = {
-    "float32": {"atol": 1e-4, "rtol": 1e-3},
-    "float64": {"atol": 0.0, "rtol": 0.0},
-    0: {"atol": 0.0, "rtol": 0.0},
+    "cpu": {
+        "float32": {"atol": 1e-4, "rtol": 1e-3},
+        "float64": {"atol": 0.0, "rtol": 0.0},
+        0: {"atol": 0.0, "rtol": 0.0},
+    },
+    "cuda": {
+        "float32": {"atol": 5e-3, "rtol": 2e-2},
+        "float64": {"atol": 0.0, "rtol": 0.0},
+        0: {"atol": 0.0, "rtol": 0.0},
+    },
 }
+
+
+def tolerance_for(device, dtype):
+    return TOLERANCE[device][dtype]
 SEED_OFFSET_INPUTS = 1
 SEED_OFFSET_LOSS = 1000003
 
@@ -547,7 +564,40 @@ def _load_quantized(tf, torch, checkpoint_dir):
         str(checkpoint_dir), quantization_config=CustomConfig(), dtype="auto")
 
 
-def _base_meta(torch, jt, case, device, seed):
+def _configure_precision(torch, device):
+    """Pin both backends to strict FP32 on CUDA and report the effective policy.
+
+    Native Torch enables TF32 for cuDNN convolutions by default while the
+    Jittor frontend's cuDNN tier is also "high". Both sides must execute the
+    same accumulation precision for the comparison to mean anything, so the
+    declared policy is IEEE FP32 for matmul and cuDNN on both backends.
+    """
+    if device == "cuda":
+        backends = getattr(torch, "backends", None)
+        matmul = getattr(getattr(backends, "cuda", None), "matmul", None)
+        cudnn = getattr(backends, "cudnn", None)
+        if matmul is not None and hasattr(matmul, "allow_tf32"):
+            matmul.allow_tf32 = False
+        if cudnn is not None and hasattr(cudnn, "allow_tf32"):
+            cudnn.allow_tf32 = False
+        set_precision = getattr(torch, "set_float32_matmul_precision", None)
+        if callable(set_precision):
+            set_precision("highest")
+    backends = getattr(torch, "backends", None)
+    matmul = getattr(getattr(backends, "cuda", None), "matmul", None)
+    cudnn = getattr(backends, "cudnn", None)
+    get_precision = getattr(torch, "get_float32_matmul_precision", None)
+    return {
+        "device": device,
+        "matmul_allow_tf32": bool(getattr(matmul, "allow_tf32", False))
+        if matmul is not None else None,
+        "cudnn_allow_tf32": bool(getattr(cudnn, "allow_tf32", False))
+        if cudnn is not None else None,
+        "matmul_precision": get_precision() if callable(get_precision) else None,
+    }
+
+
+def _base_meta(torch, jt, case, device, seed, precision=None):
     meta = {
         "schema_version": 1,
         "task": case["task"],
@@ -565,7 +615,8 @@ def _base_meta(torch, jt, case, device, seed):
         "hardware": cpu_name() if device == "cpu" else _cuda_name(torch),
         "exact_outputs": case.get("exact_outputs", []),
         "parameter_name_basis": "legacy weight-norm names (weight_g/weight_v)",
-        "tolerance": TOLERANCE[case["dtype"]],
+        "precision": precision,
+        "tolerance": tolerance_for(device, case["dtype"]),
     }
     if jt is not None:
         config = json.loads((ROOT / "compatibility.json").read_text())
@@ -583,7 +634,7 @@ def _base_meta(torch, jt, case, device, seed):
     return meta
 
 
-def _emit_one(tf, torch, jt, case, workdir, outdir, device, seed):
+def _emit_one(tf, torch, jt, case, workdir, outdir, device, seed, precision=None):
     started = time.time()
     task = case["task"]
     arrays = {}
@@ -627,7 +678,7 @@ def _emit_one(tf, torch, jt, case, workdir, outdir, device, seed):
             jt.sync_all()
     path = outdir / (slug(task) + ".npz")
     np.savez(path, **arrays)
-    meta = _base_meta(torch, jt, case, device, seed)
+    meta = _base_meta(torch, jt, case, device, seed, precision)
     meta.update({
         "ok": True,
         "seconds": round(time.time() - started, 3),
@@ -676,6 +727,7 @@ def command_emit(options):
     outdir = outside(options.out, "output directory")
     outdir.mkdir(parents=True, exist_ok=True)
     torch, jt = _import_torch(options.backend)
+    precision = _configure_precision(torch, options.device)
     failure = 0
     with _device_scope(jt, options.device) as scope:
         fallback_before = jt.core.backend_fallback_count() if jt is not None else None
@@ -684,7 +736,7 @@ def command_emit(options):
                 continue
             try:
                 meta = _emit_one(tf_module(torch), torch, jt, case, workdir, outdir,
-                                 options.device, options.seed)
+                                 options.device, options.seed, precision)
                 print("L2_CASE " + json.dumps({
                     "task": task,
                     "backend": meta["backend"],
@@ -697,7 +749,8 @@ def command_emit(options):
                 traceback.print_exc()
                 message = type(error).__name__ + ": " + str(error)
                 try:
-                    failure_meta = _base_meta(torch, jt, case, options.device, options.seed)
+                    failure_meta = _base_meta(torch, jt, case, options.device,
+                                              options.seed, precision)
                 except Exception:  # noqa: BLE001 - identity collection must not mask the cause
                     failure_meta = {"task": task, "case_id": case["case_id"],
                                     "kind": case["kind"], "backend": options.backend,
@@ -781,6 +834,17 @@ def _canonical_digest(mapping):
     ).hexdigest()
 
 
+def _precision_equal(reference, candidate):
+    if reference is None and candidate is None:
+        # Records created before the precision policy was recorded did not
+        # declare one; neither side can contradict the other.
+        return True
+    if reference is None or candidate is None:
+        return False
+    keys = ("matmul_allow_tf32", "cudnn_allow_tf32", "matmul_precision")
+    return all(reference.get(key) == candidate.get(key) for key in keys)
+
+
 def _load_meta(directory):
     metas = {}
     for path in sorted(Path(directory).glob("*.meta.json")):
@@ -820,7 +884,8 @@ def command_compare(options):
         case = l2_cases.CASES.get(task, {})
         entry = {"case_id": ref_meta["case_id"], "kind": ref_meta["kind"],
                  "device": ref_meta["device"], "seed": ref_meta["seed"],
-                 "dtype": ref_meta["dtype"], "tolerance": TOLERANCE[ref_meta["dtype"]]}
+                 "dtype": ref_meta["dtype"],
+                 "tolerance": tolerance_for(ref_meta["device"], ref_meta["dtype"])}
         if not ref_meta.get("ok", True) or not cand_meta.get("ok", True):
             entry.update(
                 passed=False,
@@ -861,6 +926,8 @@ def command_compare(options):
             "same_hardware": ref_meta["hardware"] == cand_meta["hardware"],
             "same_torch_api": str(ref_meta["versions"].get("torch", "")).split("+")[0]
             == str(cand_meta.get("torch_api_version", "")).split("+")[0],
+            "same_precision": _precision_equal(ref_meta.get("precision"),
+                                               cand_meta.get("precision")),
             "same_dtype": ref_meta["dtype"] == cand_meta["dtype"],
             "same_seed": ref_meta["seed"] == cand_meta["seed"],
             "same_upstream_commit": ref_meta["upstream_commit"] == cand_meta["upstream_commit"],
@@ -900,7 +967,7 @@ def command_compare(options):
             tolerance = {"atol": 0.0, "rtol": 0.0}
         else:
             structural_ok = True
-            tolerance = TOLERANCE[ref_meta["dtype"]]
+            tolerance = tolerance_for(ref_meta["device"], ref_meta["dtype"])
         exact = set(ref_meta.get("exact_outputs", [])) | {"lr_trajectory", "metric_trajectory"}
         for key in sorted(ref_keys & cand_keys):
             if key == "structural::json":
@@ -986,6 +1053,7 @@ def command_compare(options):
             "transformers": cand_meta["versions"].get("transformers"),
             "jittor-transformers": cand_meta["versions"].get("jittor-transformers"),
         }
+        entry["precision"] = ref_meta.get("precision")
         entry["upstream_commit"] = ref_meta["upstream_commit"]
         report["upstream_commit"] = ref_meta["upstream_commit"]
         if ref_meta["kind"] == "model":

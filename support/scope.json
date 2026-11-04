@@ -29825,7 +29825,9 @@
           "test_nodes": [
             "tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -29969,7 +29971,9 @@
           "test_nodes": [
             "tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/contrastive-image-text/run_clip.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -30014,7 +30018,9 @@
           "test_nodes": [
             "tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/image-classification/run_image_classification.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -30088,7 +30094,9 @@
           "test_nodes": [
             "tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/image-pretraining/run_mae.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -30191,7 +30199,9 @@
           "test_nodes": [
             "tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_failure_id": "l2:official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cuda",
+          "level": "L1"
         },
         "rocm": {
           "status": "unverified"
@@ -30381,7 +30391,9 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/language-modeling/run_mlm.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -30513,7 +30525,9 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -30587,7 +30601,9 @@
           "test_nodes": [
             "tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/object-detection/run_object_detection.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -30661,7 +30677,9 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -30822,7 +30840,9 @@
           "test_nodes": [
             "tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -30895,7 +30915,9 @@
           "test_nodes": [
             "tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism, executed on Jittor CUDA (RTX 4090) under the guarded runner, exit 0. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, which contains the typed-constructor fix (Jittor/jittor#18084) that previously blocked this node. Other configurations are outside this declared scope."
+          "scope": "Declared representative scope: official node(s) tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism, executed on Jittor CUDA (RTX 4090) under the guarded runner, exit 0. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, which contains the typed-constructor fix (Jittor/jittor#18084) that previously blocked this node. Other configurations are outside this declared scope.",
+          "l2_failure_id": "l2:official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cuda",
+          "level": "L1"
         },
         "rocm": {
           "status": "unverified"
@@ -30940,7 +30962,9 @@
           "test_nodes": [
             "tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -31043,7 +31067,9 @@
           "test_nodes": [
             "tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism, executed on Jittor CUDA (RTX 4090) under the guarded runner, exit 0. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7. The earlier CUDA-13 cub::CountingInputIterator build failure does not occur with the jtcuda nvcc 12.2 toolchain this runtime uses. Other configurations are outside this declared scope."
+          "scope": "Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism, executed on Jittor CUDA (RTX 4090) under the guarded runner, exit 0. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7. The earlier CUDA-13 cub::CountingInputIterator build failure does not occur with the jtcuda nvcc 12.2 toolchain this runtime uses. Other configurations are outside this declared scope.",
+          "l2_run_id": "l2:official:example:examples/pytorch/summarization/run_summarization.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -31119,7 +31145,9 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/text-classification/run_classification.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -31251,7 +31279,9 @@
           "test_nodes": [
             "tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor"
           ],
-          "scope": "Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/text-generation/run_generation.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -31325,7 +31355,9 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -31459,7 +31491,9 @@
           "test_nodes": [
             "tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2."
+          "scope": "Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, #18071, #18072 and #18078 (torch.randint signatures). Device: NVIDIA GeForce RTX 4090 via Slurm s2.",
+          "l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"

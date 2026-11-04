@@ -298,6 +298,7 @@ def import_l2(path,scope,results):
             input_gradient_count=entry.get('input_gradient_count'),
             model_class=entry.get('model_class'),parameters=entry.get('parameters'),
             passed=True,reference=reference,candidate=candidate,
+            precision=entry.get('precision'),
             versions=entry.get('versions'),upstream_commit=entry.get('upstream_commit'),
             digests=entry.get('digests'),hardware=candidate.get('hardware'),
             report_sha256=report_digest,
