@@ -1,7 +1,9 @@
 """Generate the reader-facing matrix and validation ledger from existing records."""
 import json
+from pathlib import Path
 import re
 from collections import defaultdict, Counter
+ROOT=Path(__file__).resolve().parents[1]
 DEVICES=('cpu','cuda','rocm','ascend')
 DEVICE_NAMES={'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}
 PASS={'supported','partial','bounded_pass'}
@@ -98,6 +100,24 @@ def support(tasks,results,english):
         lines.append('| ['+title+']('+url+') | '+' | '.join(cells)+' |')
     return '\n'.join(lines).rstrip()+'\n'
 
+def resolved_findings(english):
+    path=ROOT/'support/l2-findings.json'
+    if not path.exists():return []
+    data=json.loads(path.read_text())
+    rows=[]
+    for key,item in data.items():
+        if not item.get('fixed_in') and not item.get('fix_status'):continue
+        rows.append(item)
+    if not rows:return []
+    lines=['<a id="resolved-findings"></a>','','## '+('Resolved L2 findings' if english else '已解决的 L2 发现'),'',
+           '| '+('Finding | PR | Fixed in | Status | Verification' if english else '发现 | PR | 修复提交 | 状态 | 验证')+' |','|---|---|---|---|---|']
+    for item in rows:
+        lines.append('| '+inline(item.get('summary') or '—')+' | '+inline(item.get('pr') or '—')+' | '
+                     +inline(item.get('fixed_in') or '—')+' | '+inline(item.get('fix_status') or '—')+' | '
+                     +inline(item.get('fix_verification_summary') or '—')+' |')
+    lines.append('')
+    return lines
+
 def validation(tasks,results,english,preface=''):
     validate(tasks,results)
     suffix='.en' if english else ''
@@ -182,5 +202,6 @@ def validation(tasks,results,english,preface=''):
                  'report_sha256':check.get('report_sha256')}
         for field,value in summary.items():lines.append('| '+field+' | '+inline(value)+' |')
         lines.append('')
+    lines += resolved_findings(english)
     if preface:lines += [preface,'']
     return '\n'.join(lines).rstrip()+'\n'

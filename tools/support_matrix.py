@@ -267,6 +267,7 @@ def import_l2(path,scope,results):
             raise ValueError('L2 cannot upgrade a claim with status '+claim['status'])
         run_id='l2:'+entry['case_id']+':'+device
         if entry.get('passed') is not True:
+            results.get('l2_checks',{}).pop(run_id,None)
             results.setdefault('l2_failures',{})[run_id]=dict(
                 schema_version=1,task=task,case_id=entry['case_id'],kind=entry.get('kind'),
                 level='L1',backend_pair=['torch','jittor'],device=device,dtype=entry.get('dtype'),
@@ -289,6 +290,7 @@ def import_l2(path,scope,results):
         if entry.get('kind') in ('structural','scheduler'):
             tolerances['exact']=True
         candidate=entry.get('candidate',{});reference=entry.get('reference',{})
+        results.get('l2_failures',{}).pop(run_id,None)
         results.setdefault('l2_checks',{})[run_id]=dict(
             schema_version=1,task=task,case_id=entry['case_id'],kind=entry.get('kind'),
             level='L2',backend_pair=['torch','jittor'],device=device,dtype=entry.get('dtype'),
