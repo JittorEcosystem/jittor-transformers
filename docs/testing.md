@@ -38,7 +38,7 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 
 ### L2 数值对比
 
-`tools/l2_parity.py` 生成上述独立对比。参考环境安装固定官方 Transformers 载荷与原生 PyTorch 构建，候选侧在 Jittor 环境执行。`weights` 在参考侧为每项任务物化一个微小代表配置；`emit --backend torch|jittor` 在两侧用同一 config 重建模型、加载逐字节相同的参数与 buffer、用同一 numpy seed 生成输入，并采集前向输出；可微任务另做固定权重 loss 的全部参数与输入梯度。`compare` 绑定 config/权重/输入摘要、上游与框架载荷哈希、device/seed/dtype 及零回退区间，再应用声明的逐 dtype 容差（float32 `atol=1e-4`、`rtol=1e-3`）；结构契约与 GreedyLR 学习率轨迹要求精确相等。通过的报告用 `tools/support_matrix.py --l2-record` 导入；失败用例只记为发现，绝不作为证据。
+`tools/l2_parity.py` 生成上述独立对比。参考环境安装固定官方 Transformers 载荷与原生 PyTorch 构建，候选侧在 Jittor 环境执行。`weights` 在参考侧为每项任务物化一个微小代表配置；`emit --backend torch|jittor` 在两侧用同一 config 重建模型、加载逐字节相同的参数与 buffer、用同一 numpy seed 生成输入，并采集前向输出；可微任务另做固定权重 loss 的全部参数与输入梯度。`compare` 绑定 config/权重/输入摘要、上游与框架载荷哈希、device/硬件、seed、dtype、torch API 级别、精度策略及零回退区间，再应用声明的逐设备容差：CPU float32 `atol=1e-4`、`rtol=1e-3`；CUDA float32 `atol=5e-3`、`rtol=2e-2`（本仓既有 CUDA scorecard 预算）。CUDA 运行在两侧关闭 matmul 与 cuDNN 的 TF32，并使用 Jittor 自带的 jtcuda nvcc，因为 CUDA 13 的 CCCL 不再提供部分生成内核引用的 `cub::LaneId`。结构契约与 GreedyLR 学习率轨迹要求精确相等。通过的报告用 `tools/support_matrix.py --l2-record` 导入；失败用例只记为发现，绝不作为证据。
 
 ## 迁入的手动 Qwen3 探针
 

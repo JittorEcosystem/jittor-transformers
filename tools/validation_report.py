@@ -150,6 +150,7 @@ def validation(tasks,results,english,preface=''):
                  'backend_pair':check.get('backend_pair'),'device':check.get('device'),
                  'hardware':check.get('hardware'),'dtype':check.get('dtype'),
                  'seed':check.get('seed'),'tolerance':tolerance,
+                 'precision':check.get('precision'),
                  'max_abs_diff_outputs':check.get('max_abs_diff_outputs'),
                  'max_rel_diff_outputs':check.get('max_rel_diff_outputs'),
                  'max_abs_diff_gradients':check.get('max_abs_diff_gradients'),
