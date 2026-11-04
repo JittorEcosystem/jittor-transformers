@@ -10,10 +10,10 @@
 |---|---|
 | Transformers | 5.9.0 |
 | Jittor core | 2.0.2 / `0a23c24` |
-| jittor-compat | 2.0.2 / `882aba9` |
+| jittor-compat | 2.0.2 / `c1c9294` |
 | 本 adapter | 2.0.0.dev1 （开发版） |
 
-已通过 **132 项 host 契约与工具测试**；官方 CPU 节点证据覆盖 **9 项 ModelOutput/PyTree 单测**与 **18 项示例任务**的代表性官方测试（仅限所列节点），另有量化与连续批处理示例的 L1 workflow 证据；CUDA（RTX 4090）覆盖相同的单测与 16 项示例任务。[功能与芯片支持](docs/support.md) 将单测汇总为一行，与可执行示例并列。
+已通过 **132 项 host 契约与工具测试**；官方 CPU 节点证据覆盖 **9 项 ModelOutput/PyTree 单测**与 **18 项示例任务**的代表性官方测试（仅限所列节点），另有量化、连续批处理与模拟 XLA 示例的 L1 workflow 证据（XLA 行为 **APPROXIMATE** 的 Jittor torch_xla 模拟，并非 TPU/XLA；官方 torch_xla wheel 依赖 libtorch，未使用）；CUDA（RTX 4090）覆盖相同的单测、16 项示例任务与模拟 XLA workflow。[功能与芯片支持](docs/support.md) 将单测汇总为一行，与可执行示例并列。
 
 ## 开始使用
 
