@@ -4,10 +4,10 @@
   "module": "jittor_transformers",
   "version": "2.0.0.dev1",
   "framework_source": {
-    "repository": "https://github.com/Jittor/jittor",
-    "commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "repository": "https://github.com/uyzhang/jittor",
+    "commit": "bb10807c5a96c61a6147f693147e55727e6636a3",
     "version": "2.0.2",
-    "compat_commit": "c1c9294273d3815c00f139fdd3173583f4b36549"
+    "compat_commit": "bb10807c5a96c61a6147f693147e55727e6636a3"
   },
   "upstream": {
     "package": "transformers",

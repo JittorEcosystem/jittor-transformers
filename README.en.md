@@ -9,11 +9,11 @@ Integrate a pinned **Transformers** release with **Jittor + jittor-compat**. Aft
 | Component | Compatible version |
 |---|---|
 | Transformers | 5.9.0 |
-| Jittor core | 2.0.2 / `0a23c24` |
-| jittor-compat | 2.0.2 / `c1c9294` |
+| Jittor core | 2.0.2 / `bb10807` (uyzhang/jittor integration branch) |
+| jittor-compat | 2.0.2 / `bb10807` (uyzhang/jittor integration branch) |
 | Adapter | 2.0.0.dev1 (development release) |
 
-**132 host contract/tool tests pass**; official CPU node evidence covers 9 ModelOutput/PyTree unit-test nodes and representative official tests for 18 example tasks (listed nodes only), plus L1 workflow runs for the quantization, continuous-batching and emulated-XLA examples (the XLA row is an APPROXIMATE Jittor torch_xla emulation, not TPU/XLA; real torch_xla is not used because its wheel requires libtorch). CUDA (RTX 4090) covers the unit tests, 16 example tasks and the emulated-XLA workflow. The [feature and hardware support matrix](docs/support.en.md) combines one unit-test summary with executable examples.
+**132 host contract/tool tests pass**; official CPU node evidence covers 9 ModelOutput/PyTree unit-test nodes and representative official tests for 18 example tasks (listed nodes only), plus L1 workflow runs for the quantization, continuous-batching and emulated-XLA examples (the XLA row is an APPROXIMATE Jittor torch_xla emulation, not TPU/XLA; real torch_xla is not used because its wheel requires libtorch). CUDA (RTX 4090) covers the unit tests, 16 example tasks, the emulated-XLA workflow, and the official distributed-training example as a two-rank NCCL point-to-point workflow (torch.fx and NCCL send/recv come from the integration fork). The [feature and hardware support matrix](docs/support.en.md) combines one unit-test summary with executable examples.
 
 ## Getting started
 
