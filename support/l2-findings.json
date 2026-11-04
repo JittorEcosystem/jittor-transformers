@@ -1,10 +1,157 @@
 {
   "official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py": {
     "pr": "https://github.com/uyzhang/jittor/pull/11",
-    "summary": "Tensor.expand rejects Jittor's own Var.shape (NanoVector) as a single size argument, so the Wav2Vec2 pretraining perplexity path raises TypeError before any comparison."
+    "summary": "Tensor.expand rejects Jittor's own Var.shape (NanoVector) as a single size argument, so the Wav2Vec2 pretraining perplexity path raises TypeError before any comparison.",
+    "fixed_in": "af322e09b071f16dc975e248697771dc3630a224",
+    "fix_status": "the Tensor.expand failure is fixed in af322e0: the forward pass now matches the oracle, but backward is blocked by a new integration-head regression in the in-place version guard (commit 8ceccd97); it remains a finding",
+    "new_blocker": {
+      "summary": "af322e0's new saved-storage version guard falsely reports an in-place modification for lazily materialized or in-place-masked tensors that native Torch accepts; Wav2Vec2's mask_time_indices path trips it during backward",
+      "suspect_commit": "8ceccd977ab7e5f4f643c3aafa1f37fa8b7c63ae",
+      "reproducer": "/home/yizhang/.local/state/jittor-transformers/l2/repro/inplace_ids.py",
+      "native_torch": "the same pattern (y = x + 1.0; y[mask] = 0.5; (y*y).sum().backward()) passes in native torch",
+      "error": "JittorError: one of the variables needed for gradient computation has been modified by an inplace operation; saved Var 95780 read by binary (op.cc:67)",
+      "forward_parity_verified": true
+    },
+    "fix_verification": {
+      "cpu": {
+        "passed": false,
+        "preview_commit": "af322e09b071f16dc975e248697771dc3630a224",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.001
+        },
+        "max_abs_diff_outputs": null,
+        "max_rel_diff_outputs": null,
+        "max_abs_diff_gradients": null,
+        "max_rel_diff_gradients": null,
+        "max_error_ratio_outputs": null,
+        "max_error_ratio_gradients": null,
+        "compared_tensors": null,
+        "gradient_count": null,
+        "input_gradient_count": null,
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "device": "cpu",
+        "report": "preview-af322e0-report-cpu.json",
+        "report_sha256": "04822a0da9d0f2d94c0cabb4e6f6ea6604c37abd09ccffbc016f05a53ce5da37",
+        "error": "JittorError: one of the variables needed for gradient computation has been modified by an inplace operation; saved Var 95780 read by binary (op.cc:67)",
+        "forward_only": {
+          "passed": true,
+          "tolerance": {
+            "atol": 0.0001,
+            "rtol": 0.001
+          },
+          "max_abs_diff": 1.1175870895385742e-06,
+          "max_error_ratio": 0.0055820451691477235,
+          "outputs": {
+            "out::codevector_perplexity": {
+              "max_abs_diff": 0.0,
+              "max_error_ratio": 0.0
+            },
+            "out::contrastive_loss": {
+              "max_abs_diff": 9.5367431640625e-07,
+              "max_error_ratio": 0.0003394831728545453
+            },
+            "out::diversity_loss": {
+              "max_abs_diff": 0.0,
+              "max_error_ratio": 0.0
+            },
+            "out::loss": {
+              "max_abs_diff": 9.5367431640625e-07,
+              "max_error_ratio": 0.00028878849285285304
+            },
+            "out::projected_quantized_states": {
+              "max_abs_diff": 0.0,
+              "max_error_ratio": 0.0
+            },
+            "out::projected_states": {
+              "max_abs_diff": 1.1175870895385742e-06,
+              "max_error_ratio": 0.0055820451691477235
+            }
+          },
+          "reference_npz": "/home/yizhang/.local/state/jittor-transformers/l2/work-af322e0/torch/examples__pytorch__speech-pretraining.npz",
+          "candidate_npz": "/home/yizhang/.local/state/jittor-transformers/l2/work-af322e0-forward/jittor/examples__pytorch__speech-pretraining.npz"
+        }
+      },
+      "cuda": {
+        "passed": false,
+        "preview_commit": "af322e09b071f16dc975e248697771dc3630a224",
+        "tolerance": {
+          "atol": 0.005,
+          "rtol": 0.02
+        },
+        "max_abs_diff_outputs": null,
+        "max_rel_diff_outputs": null,
+        "max_abs_diff_gradients": null,
+        "max_rel_diff_gradients": null,
+        "max_error_ratio_outputs": null,
+        "max_error_ratio_gradients": null,
+        "compared_tensors": null,
+        "gradient_count": null,
+        "input_gradient_count": null,
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "device": "cuda",
+        "report": "preview-af322e0-report-cuda.json",
+        "report_sha256": "476929d36c0b26acf3de9504919599f310318cfe7b7afb6f3c00af0d5aa2d4f6",
+        "error": "JittorError: one of the variables needed for gradient computation has been modified by an inplace operation; saved Var 82227 read by binary (op.cc:67)"
+      }
+    }
   },
   "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py": {
     "pr": "https://github.com/uyzhang/jittor/pull/12",
-    "summary": "scaled_dot_product_attention backward returns no attn_mask gradient, so Swin's relative_position_bias_table parameters have grad=None (157 of 161 gradients compared)."
+    "summary": "scaled_dot_product_attention backward returns no attn_mask gradient, so Swin's relative_position_bias_table parameters have grad=None (157 of 161 gradients compared).",
+    "fixed_in": "af322e09b071f16dc975e248697771dc3630a224",
+    "fix_status": "verified fixed on CPU in the af322e0 preview build; cuda is blocked by the new in-place version guard (upstream commit 8ceccd97) rather than by this finding, so the CUDA L2 claim remains L1",
+    "new_blocker": {
+      "summary": "the new saved-storage version guard in upstream commit 8ceccd97 falsely reports in-place modifications for lazily materialized saved tensors during backward on CUDA",
+      "suspect_commit": "8ceccd977ab7e5f4f643c3aafa1f37fa8b7c63ae",
+      "device_errors": {
+        "cuda": "JittorError: one of the variables needed for gradient computation has been modified by an inplace operation; saved Var 69334 read by cublas_matmul (op.cc:67)"
+      }
+    },
+    "fix_verification": {
+      "cpu": {
+        "passed": true,
+        "preview_commit": "af322e09b071f16dc975e248697771dc3630a224",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.001
+        },
+        "max_abs_diff_outputs": 2.2351741790771484e-07,
+        "max_rel_diff_outputs": 0.055456348928003024,
+        "max_abs_diff_gradients": 5.53131103515625e-05,
+        "max_rel_diff_gradients": 1527.9510989785194,
+        "max_error_ratio_outputs": 0.001585449910745583,
+        "max_error_ratio_gradients": 0.07570829464083717,
+        "compared_tensors": 165,
+        "gradient_count": 161,
+        "input_gradient_count": 1,
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "device": "cpu",
+        "report": "preview-af322e0-report-cpu.json",
+        "report_sha256": "04822a0da9d0f2d94c0cabb4e6f6ea6604c37abd09ccffbc016f05a53ce5da37"
+      },
+      "cuda": {
+        "passed": false,
+        "preview_commit": "af322e09b071f16dc975e248697771dc3630a224",
+        "tolerance": {
+          "atol": 0.005,
+          "rtol": 0.02
+        },
+        "max_abs_diff_outputs": null,
+        "max_rel_diff_outputs": null,
+        "max_abs_diff_gradients": null,
+        "max_rel_diff_gradients": null,
+        "max_error_ratio_outputs": null,
+        "max_error_ratio_gradients": null,
+        "compared_tensors": null,
+        "gradient_count": null,
+        "input_gradient_count": null,
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "device": "cuda",
+        "report": "preview-af322e0-report-cuda.json",
+        "report_sha256": "476929d36c0b26acf3de9504919599f310318cfe7b7afb6f3c00af0d5aa2d4f6",
+        "error": "JittorError: one of the variables needed for gradient computation has been modified by an inplace operation; saved Var 69334 read by cublas_matmul (op.cc:67)"
+      }
+    }
   }
 }

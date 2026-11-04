@@ -597,7 +597,7 @@ def _configure_precision(torch, device):
     }
 
 
-def _base_meta(torch, jt, case, device, seed, precision=None):
+def _base_meta(torch, jt, case, device, seed, precision=None, preview_commit=None):
     meta = {
         "schema_version": 1,
         "task": case["task"],
@@ -619,22 +619,41 @@ def _base_meta(torch, jt, case, device, seed, precision=None):
         "tolerance": tolerance_for(device, case["dtype"]),
     }
     if jt is not None:
-        config = json.loads((ROOT / "compatibility.json").read_text())
         import framework_identity
 
-        commits = {
-            "jittor": config["framework_source"]["commit"],
-            "jittor-compat": config["framework_source"].get(
-                "compat_commit", config["framework_source"]["commit"]
-            ),
-        }
-        meta["framework_source_commit"] = commits["jittor"]
-        meta["compat_source_commit"] = commits["jittor-compat"]
-        meta["framework_payload_sha256"] = framework_identity.verify(commits)
+        if preview_commit:
+            # Fix-verification run against an unreleased integration head.
+            # The installed payload is the preview build, not the pinned one,
+            # so it cannot back an official L2 claim; record what actually ran.
+            import jittor
+
+            root = Path(jittor.__file__).resolve().parent
+            meta["framework_source_commit"] = preview_commit
+            meta["compat_source_commit"] = preview_commit
+            meta["framework_payload_sha256"] = {
+                "jittor": framework_identity.digest(
+                    framework_identity.payload(root, exclude_compat=True)),
+                "jittor-compat": framework_identity.digest(
+                    framework_identity.payload(root / "compat")),
+            }
+            meta["preview"] = True
+            meta["preview_commit"] = preview_commit
+        else:
+            config = json.loads((ROOT / "compatibility.json").read_text())
+            commits = {
+                "jittor": config["framework_source"]["commit"],
+                "jittor-compat": config["framework_source"].get(
+                    "compat_commit", config["framework_source"]["commit"]
+                ),
+            }
+            meta["framework_source_commit"] = commits["jittor"]
+            meta["compat_source_commit"] = commits["jittor-compat"]
+            meta["framework_payload_sha256"] = framework_identity.verify(commits)
     return meta
 
 
-def _emit_one(tf, torch, jt, case, workdir, outdir, device, seed, precision=None):
+def _emit_one(tf, torch, jt, case, workdir, outdir, device, seed, precision=None,
+              preview_commit=None):
     started = time.time()
     task = case["task"]
     arrays = {}
@@ -678,7 +697,7 @@ def _emit_one(tf, torch, jt, case, workdir, outdir, device, seed, precision=None
             jt.sync_all()
     path = outdir / (slug(task) + ".npz")
     np.savez(path, **arrays)
-    meta = _base_meta(torch, jt, case, device, seed, precision)
+    meta = _base_meta(torch, jt, case, device, seed, precision, preview_commit)
     meta.update({
         "ok": True,
         "seconds": round(time.time() - started, 3),
@@ -736,7 +755,8 @@ def command_emit(options):
                 continue
             try:
                 meta = _emit_one(tf_module(torch), torch, jt, case, workdir, outdir,
-                                 options.device, options.seed, precision)
+                                 options.device, options.seed, precision,
+                                 options.preview_commit)
                 print("L2_CASE " + json.dumps({
                     "task": task,
                     "backend": meta["backend"],
@@ -750,7 +770,8 @@ def command_emit(options):
                 message = type(error).__name__ + ": " + str(error)
                 try:
                     failure_meta = _base_meta(torch, jt, case, options.device,
-                                              options.seed, precision)
+                                              options.seed, precision,
+                                              options.preview_commit)
                 except Exception:  # noqa: BLE001 - identity collection must not mask the cause
                     failure_meta = {"task": task, "case_id": case["case_id"],
                                     "kind": case["kind"], "backend": options.backend,
@@ -861,7 +882,7 @@ def command_compare(options):
     ref_metas, cand_metas = _load_meta(reference_dir), _load_meta(candidate_dir)
     tasks = options.tasks or sorted(set(ref_metas) | set(cand_metas))
     report = {"schema_version": 1, "backend_pair": ["torch", "jittor"],
-              "upstream_commit": None,
+              "upstream_commit": None, "preview_commit": None,
               "tolerance_policy": TOLERANCE, "cases": {}}
     overall = True
     for task in tasks:
@@ -1054,6 +1075,9 @@ def command_compare(options):
             "jittor-transformers": cand_meta["versions"].get("jittor-transformers"),
         }
         entry["precision"] = ref_meta.get("precision")
+        entry["preview_commit"] = cand_meta.get("preview_commit")
+        if cand_meta.get("preview_commit"):
+            report["preview_commit"] = cand_meta["preview_commit"]
         entry["upstream_commit"] = ref_meta["upstream_commit"]
         report["upstream_commit"] = ref_meta["upstream_commit"]
         if ref_meta["kind"] == "model":
@@ -1098,6 +1122,9 @@ def main():
     emit.add_argument("--out", required=True)
     emit.add_argument("--seed", type=int, default=0)
     emit.add_argument("--tasks", nargs="*")
+    emit.add_argument("--preview-commit",
+                      help="Jittor frontend commit of a fix-verification build; "
+                           "records a preview, never a pinned L2 claim")
     emit.set_defaults(func=command_emit)
     compare = sub.add_parser("compare", help="compare candidate against the oracle")
     compare.add_argument("--reference", required=True)

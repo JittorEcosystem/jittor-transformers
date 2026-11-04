@@ -245,6 +245,9 @@ def import_l2(path,scope,results):
     raw=path.read_bytes();report=json.loads(raw)
     if report.get('schema_version')!=1 or report.get('backend_pair')!=['torch','jittor']:
         raise ValueError('not a torch/jittor L2 comparison report')
+    if report.get('preview_commit'):
+        raise ValueError('a preview comparison of an unreleased integration head '
+                         'cannot be imported as pinned L2 evidence')
     by_id={c['id']:c for c in scope['cases']+scope.get('upstream_features',[])}
     findings_path=ROOT/'support/l2-findings.json'
     findings=json.loads(findings_path.read_text()) if findings_path.exists() else {}
@@ -273,6 +276,9 @@ def import_l2(path,scope,results):
                 report_sha256=report_digest,
                 finding=findings.get(entry['case_id'],{}).get('summary'),
                 fix_pr=findings.get(entry['case_id'],{}).get('pr'),
+                fixed_in=findings.get(entry['case_id'],{}).get('fixed_in'),
+                fix_status=findings.get(entry['case_id'],{}).get('fix_status'),
+                fix_verification=findings.get(entry['case_id'],{}).get('fix_verification'),
             )
             claim['l2_failure_id']=run_id
             claim['level']='L1'

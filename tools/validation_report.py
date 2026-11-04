@@ -174,6 +174,9 @@ def validation(tasks,results,english,preface=''):
                  'device':check.get('device'),'dtype':check.get('dtype'),
                  'seed':check.get('seed'),'error':check.get('error'),
                  'finding':check.get('finding'),'fix_pr':check.get('fix_pr'),
+                 'fixed_in':check.get('fixed_in'),
+                 'fix_status':check.get('fix_status'),
+                 'fix_verification':check.get('fix_verification'),
                  'oracle':check.get('reference'),'candidate':check.get('candidate'),
                  'upstream_commit':check.get('upstream_commit'),
                  'report_sha256':check.get('report_sha256')}
