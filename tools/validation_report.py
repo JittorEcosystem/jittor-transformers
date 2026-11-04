@@ -80,6 +80,8 @@ def validate(tasks,results):
             for case in registered(task['cases'],device):
                 c=claim(case,device);run=records.get(c.get('run_id'))
                 if c.get('run_id') and not run:raise ValueError('Missing execution record')
+                if c.get('l2_run_id') and c['l2_run_id'] not in results.get('l2_checks',{}):raise ValueError('Missing L2 comparison record')
+                if c.get('l2_failure_id') and c['l2_failure_id'] not in results.get('l2_failures',{}):raise ValueError('Missing L2 finding record')
                 if c['status'] in PASS and (not run or run.get('backend')!='jittor' or run.get('device')!=device or run.get('exit_code')!=0):raise ValueError('Accepted record is not matching candidate execution')
                 if c['status']=='not_applicable' and not (case.get('limitations') or c.get('scope')):raise ValueError('Not applicable requires a reason')
                 if c['status']=='blocked' and not c.get('scope'):raise ValueError('Blocked status requires a reason')
@@ -114,9 +116,16 @@ def validation(tasks,results,english,preface=''):
             for case in cases:
                 c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state=('verified' if c['status'] in PASS and task_complete(task['cases']) and task['cases'] else 'partial') if c['status'] in PASS else c['status']
                 if run and run.get('exit_code') not in (None,0):state='failed'
-                selected={k:c[k] for k in ('selection','scope','test_nodes','hardware') if c.get(k)}
+                selected={k:c[k] for k in ('level','selection','scope','test_nodes','hardware') if c.get(k)}
                 selected.update({k:case[k] for k in ('models','parameters','oracle','tolerances') if case.get(k)})
-                evidence='['+('Execution summary' if english else '执行摘要')+'](#execution-'+anchor(c['run_id'])+')' if c.get('run_id') else '—'
+                evidence_parts=[]
+                if c.get('run_id'):
+                    evidence_parts.append('['+('Execution summary' if english else '执行摘要')+'](#execution-'+anchor(c['run_id'])+')')
+                if c.get('l2_run_id'):
+                    evidence_parts.append('['+('L2 comparison' if english else 'L2 对比')+'](#execution-'+anchor(c['l2_run_id'])+')')
+                if c.get('l2_failure_id'):
+                    evidence_parts.append('['+('L2 finding' if english else 'L2 发现')+'](#execution-'+anchor(c['l2_failure_id'])+')')
+                evidence=' · '.join(evidence_parts) or '—'
                 lines.append('| '+DEVICE_NAMES[device]+' | '+inline(case.get('id'))+'; '+(inline(selected) if selected else ('Selection not recorded' if english else '未记录选择细节'))+' | '+label(state,english)+' | '+evidence+' | '+inline(case.get('limitations') or ('Other configurations' if english else '其他配置'))+' |')
         lines.append('')
     lines+=['<a id="execution-results"></a>','','## '+('Execution summaries' if english else '执行摘要'),'']
@@ -129,5 +138,45 @@ def validation(tasks,results,english,preface=''):
         summary={'backend':run.get('backend'),'device':run.get('device'),'hardware':run.get('hardware'),'exit_code':run.get('exit_code'),'collected_nodes':len(set(run.get('collected',[]))),'call_results':dict(counts),'versions':run.get('versions') or {k:v for k,v in run.items() if k.endswith('_version')},'upstream_commit':run.get('upstream_commit'),'framework_source_commit':run.get('framework_source_commit'),'compat_source_commit':run.get('compat_source_commit'),'fallback_before':run.get('fallback_before'),'fallback_after':run.get('fallback_after'),'placement_scope':run.get('placement_scope'),'command':run.get('command'),'error':run.get('error')}
         for field,value in summary.items():lines.append('| '+field+' | '+inline(value)+' |')
         lines+=['',('Original selected nodes:' if english else '原始选定节点：'),'']+['- `'+inline(node)+'`' for node in run.get('collected',[])]+['']
+    for key,check in results.get('l2_checks',{}).items():
+        lines+=['<a id="execution-'+anchor(key)+'"></a>','','### '+inline(key),'',
+                '| '+('Field | Recorded value' if english else '字段 | 记录值')+' |','|---|---|']
+        tolerances=check.get('tolerances') or {}
+        tolerance=('exact' if tolerances.get('exact') else
+                   'atol='+str(tolerances.get('atol'))+' rtol='+str(tolerances.get('rtol')))
+        reference=check.get('reference') or {};candidate=check.get('candidate') or {}
+        summary={'level':'L2','result':('pass' if check.get('passed') else 'fail'),
+                 'task':check.get('task'),'case_id':check.get('case_id'),
+                 'backend_pair':check.get('backend_pair'),'device':check.get('device'),
+                 'hardware':check.get('hardware'),'dtype':check.get('dtype'),
+                 'seed':check.get('seed'),'tolerance':tolerance,
+                 'max_abs_diff_outputs':check.get('max_abs_diff_outputs'),
+                 'max_rel_diff_outputs':check.get('max_rel_diff_outputs'),
+                 'max_abs_diff_gradients':check.get('max_abs_diff_gradients'),
+                 'max_rel_diff_gradients':check.get('max_rel_diff_gradients'),
+                 'max_error_ratio_outputs':check.get('max_error_ratio_outputs'),
+                 'max_error_ratio_gradients':check.get('max_error_ratio_gradients'),
+                 'compared_tensors':check.get('compared_tensors'),
+                 'gradient_count':check.get('gradient_count'),
+                 'model_class':check.get('model_class'),'parameters':check.get('parameters'),
+                 'digests':check.get('digests'),
+                 'oracle':reference,'candidate':candidate,
+                 'upstream_commit':check.get('upstream_commit'),
+                 'report_sha256':check.get('report_sha256')}
+        for field,value in summary.items():lines.append('| '+field+' | '+inline(value)+' |')
+        lines.append('')
+    for key,check in results.get('l2_failures',{}).items():
+        lines+=['<a id="execution-'+anchor(key)+'></a>','','### '+inline(key),'',
+                '| '+('Field | Recorded value' if english else '字段 | 记录值')+' |','|---|---|']
+        summary={'level':'L1','l2_result':'fail','task':check.get('task'),
+                 'case_id':check.get('case_id'),'backend_pair':check.get('backend_pair'),
+                 'device':check.get('device'),'dtype':check.get('dtype'),
+                 'seed':check.get('seed'),'error':check.get('error'),
+                 'finding':check.get('finding'),'fix_pr':check.get('fix_pr'),
+                 'oracle':check.get('reference'),'candidate':check.get('candidate'),
+                 'upstream_commit':check.get('upstream_commit'),
+                 'report_sha256':check.get('report_sha256')}
+        for field,value in summary.items():lines.append('| '+field+' | '+inline(value)+' |')
+        lines.append('')
     if preface:lines += [preface,'']
     return '\n'.join(lines).rstrip()+'\n'

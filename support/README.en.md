@@ -13,6 +13,14 @@ python tools/support_matrix.py --record "$STATE/official-smoke.json" \
 
 The importer requires Jittor identity, matching upstream/framework source and integration version, nonempty passed call nodes, successful setup/teardown, no skips/xfails or collection errors, and unchanged fallback counters. Each accepted node requires an actual device-placement record.
 
+L2 comparison reports come from `tools/l2_parity.py compare`; passing and failing cases are imported with:
+
+```bash
+python tools/support_matrix.py --l2-record "$STATE/l2/report-cpu.json"
+```
+
+A passed case binds the oracle upstream payload, the candidate framework payload, config/weight/input digests and declared tolerances, and raises that device claim to L2. A failed case is registered as an L2 finding and keeps its original acceptance level.
+
 Unverified scenarios can be added using the template and `python tools/support_matrix.py --update`. Do not hand-edit generated `docs/support*.md`. History is in Git; raw result files stay outside the repository.
 
 `--hardware` must exactly match the measured `hardware` field in the run. The importer also binds probe placement, framework versions and integration source hashes.

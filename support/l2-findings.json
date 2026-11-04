@@ -1,0 +1,10 @@
+{
+  "official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py": {
+    "pr": "https://github.com/uyzhang/jittor/pull/11",
+    "summary": "Tensor.expand rejects Jittor's own Var.shape (NanoVector) as a single size argument, so the Wav2Vec2 pretraining perplexity path raises TypeError before any comparison."
+  },
+  "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py": {
+    "pr": "https://github.com/uyzhang/jittor/pull/12",
+    "summary": "scaled_dot_product_attention backward returns no attn_mask gradient, so Swin's relative_position_bias_table parameters have grad=None (157 of 161 gradients compared)."
+  }
+}

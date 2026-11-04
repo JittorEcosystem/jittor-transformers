@@ -29451,7 +29451,9 @@
             "tests/utils/test_model_output.py::ModelOutputTester::test_set_keys",
             "tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree"
           ],
-          "scope": "Declared representative scope: the 9 selected official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7. Other corpus modules are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: the 9 selected official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7. Other corpus modules are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:test:tests/utils/test_model_output.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -29812,7 +29814,9 @@
           "test_nodes": [
             "tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -29954,7 +29958,9 @@
           "test_nodes": [
             "tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/contrastive-image-text/run_clip.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -29997,7 +30003,9 @@
           "test_nodes": [
             "tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/image-classification/run_image_classification.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30069,7 +30077,9 @@
           "test_nodes": [
             "tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/image-pretraining/run_mae.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30170,7 +30180,9 @@
           "test_nodes": [
             "tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_failure_id": "l2:official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu",
+          "level": "L1"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30358,7 +30370,9 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/language-modeling/run_mlm.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30488,7 +30502,9 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30560,7 +30576,9 @@
           "test_nodes": [
             "tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/object-detection/run_object_detection.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30632,7 +30650,9 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30791,7 +30811,9 @@
           "test_nodes": [
             "tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30862,7 +30884,9 @@
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "test_nodes": [
             "tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism"
-          ]
+          ],
+          "l2_failure_id": "l2:official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu",
+          "level": "L1"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30905,7 +30929,9 @@
           "test_nodes": [
             "tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31006,7 +31032,9 @@
           "test_nodes": [
             "tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/summarization/run_summarization.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31080,7 +31108,9 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/text-classification/run_classification.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31210,7 +31240,9 @@
           "test_nodes": [
             "tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor"
           ],
-          "scope": "Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/text-generation/run_generation.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31282,7 +31314,9 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31414,7 +31448,9 @@
           "test_nodes": [
             "tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31521,7 +31557,9 @@
           "workflow": true,
           "run_id": "workflow:quantization-example:cpu",
           "hardware": "AMD EPYC 7763 64-Core Processor",
-          "scope": "L1 workflow acceptance: official example examples/quantization/custom_quantization.py with a custom quantizer + from_pretrained(quantization_config=CustomConfig()) + generate(), model checkpoint Qwen3-0.6B (Hub id substituted), exit 0. Official hqq unit nodes need RUN_SLOW/accelerator and are outside this declared scope. Out-of-scope observation: the bitsandbytes backend cannot import under the frontend (module torch.library has no attribute define). Framework pin integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7. Fallback counters were not instrumented for this manual run."
+          "scope": "L2 numerical comparison: the example's CustomConfig/CustomQuantizer load a tiny local GPT-2 checkpoint in both backends; forward logits agree within the declared float32 tolerance with identical config, weights, inputs and seed, and zero fallback. L1 workflow acceptance: official example examples/quantization/custom_quantization.py with a custom quantizer + from_pretrained(quantization_config=CustomConfig()) + generate(), model checkpoint Qwen3-0.6B (Hub id substituted), exit 0. Official hqq unit nodes need RUN_SLOW/accelerator and are outside this declared scope. Out-of-scope observation: the bitsandbytes backend cannot import under the frontend (module torch.library has no attribute define). Framework pin integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7. Fallback counters were not instrumented for this manual run.",
+          "l2_run_id": "l2:official:example:examples/quantization/custom_quantization.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "unverified"
@@ -31617,7 +31655,9 @@
           "test_nodes": [
             "tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params"
           ],
-          "scope": "Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed."
+          "scope": "Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 3b47a65fd3d7, containing Jittor/jittor#18064, Jittor/jittor#18071, Jittor/jittor#18072, Jittor/jittor#18078 (torch.randint signatures) and Jittor/jittor#18084 (typed constructors). Other configurations are outside this declared scope and are not claimed.",
+          "l2_run_id": "l2:official:example:examples/scheduler/run_greedy.py:cpu",
+          "level": "L2"
         },
         "cuda": {
           "status": "bounded_pass",

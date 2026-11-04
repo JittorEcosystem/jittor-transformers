@@ -13,6 +13,14 @@ python tools/support_matrix.py --record "$STATE/official-smoke.json" \
 
 导入器要求 Jittor 身份、匹配的上游/框架源码和集成包版本、非空实际 call 通过节点、成功的 setup/teardown、无跳过/xfail/收集错误且回退计数不变。每个验收节点都需记录真实设备驻留。
 
+L2 对比报告由 `tools/l2_parity.py compare` 生成；导入通过与失败用例：
+
+```bash
+python tools/support_matrix.py --l2-record "$STATE/l2/report-cpu.json"
+```
+
+通过用例绑定参考侧上游载荷、候选侧框架载荷、config/权重/输入摘要与声明容差，并把该设备声明升级为 L2；失败用例只登记为 L2 发现并保留原验收等级。
+
 使用模板添加未验证场景，再运行 `python tools/support_matrix.py --update`。不手改生成的 `docs/support*.md`。历史由 Git 保存，原始结果放仓外。
 
 `--hardware` 必须与执行记录实际采集的 `hardware` 字段完全一致；导入器同时绑定探针设备、框架版本及集成源码哈希。
