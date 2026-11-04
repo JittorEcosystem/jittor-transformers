@@ -1,6 +1,6 @@
 {
   "jittor": {
-    "commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+    "commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
     "files": {
       "__init__.py": "0036e75e403c71c5ba08d5257fe1918f46ea4ddb87bd00c7b57c0f6ecc7b7d85",
       "__init__.pyi": "034e05eb03d70829cc1bc39f7ff0ea0229d2064b36e7f953c0d6cde0a1a40354",
@@ -1173,7 +1173,7 @@
     }
   },
   "jittor-compat": {
-    "commit": "c1817bfd22381729027c1d048f8dcf10041ef15b",
+    "commit": "3b47a65fd3d761972c1fb445da8e8f1a0bc64c1c",
     "files": {
       "__init__.py": "47970d6ecfa5b44aec048a42fa76163e44859e9d1a41860e4b7afc6c3b377a43",
       "_aliases.py": "4daadba7e2e2d134cc92b3b679de50abc465f9db066426c92b67c867c0feb58b",
@@ -1307,10 +1307,10 @@
       "torch/installers/distributed.py": "be5ea71ba7bdbbae1d54a8e7b73e4131c91efd71cf2db5d0cc425bea46756b9f",
       "torch/installers/distributions.py": "f6f81d2e2c04693935d90a1b7a4adb31e88cf18d7d4cccb73ed56812bee34e9d",
       "torch/installers/export.py": "a39558ac425218edbd24045f1f1dd5e0511dd9e8a64824e458b15b4929447510",
-      "torch/installers/factories.py": "e74ac858f76a43acc92d0a3d1bbb13cf937b8a4079427443353fb119535f7b24",
+      "torch/installers/factories.py": "52a6b671e38a3734c526532bb7df3f959033b7b00643e1e9e44aaa87da054e7c",
       "torch/installers/nn/__init__.py": "3ca37b4cb6f5daef7c2d316db35d6c5a2d04349117768f4b68aca0c8b1ef65f4",
       "torch/installers/nn/attention.py": "6f3cb72668734bad4786c10094582d07ed225431e48c1b51d6d80afb6b712b56",
-      "torch/installers/nn/extra_api.py": "661822abf7f63fad3e70d85abe01bced759ea40c18f2e933e3d0f7168598b488",
+      "torch/installers/nn/extra_api.py": "28449a49e445d02628cd856d62bbf1094b5f34a5bdbf1b411891668b249362c6",
       "torch/installers/nn/extras.py": "1f9e62adf57a07f594cb277d26644dd9db6d7277547b7191a1a3a8b25d31d892",
       "torch/installers/nn/functional.py": "72a451c6fcee12d87cb64953c3359ebe1d3a8a2010a2a0ae0ed69e0b2af13025",
       "torch/installers/nn/loss_modules.py": "3894431bde7ddbaaa91ae7e7637c9eff4283ea6448c5cc40015d8914250788fc",
