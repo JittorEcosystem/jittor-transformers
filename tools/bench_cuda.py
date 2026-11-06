@@ -758,7 +758,6 @@ def command_report(options):
             entry["cold_jittor_over_torch"] = _ratio(
                 cand["measurement"]["cold_start_seconds"],
                 ref["measurement"]["cold_start_seconds"])
-            rows.append(entry)
         report["cases"][name] = entry
 
     report_path.parent.mkdir(parents=True, exist_ok=True)
