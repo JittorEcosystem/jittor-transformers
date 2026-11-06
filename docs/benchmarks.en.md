@@ -96,6 +96,50 @@ Results under the same eager-attention / no-cache configuration (automatic graph
 
 Numerical checks: under the optimized configuration the five inference outputs agree with native PyTorch within the repository's existing CUDA L2 tolerance (atol 5e-3, rtol 2e-2); observed output max-abs differences were 1.1e-8–2.0e-6, and Jittor's replayed inference outputs are bit-identical to its own eager outputs. The training-step replay limitation is described below.
 
-Conclusion: with the optimization Jittor is faster than native PyTorch on the inference workloads (4.75–7.60x) and on Qwen3 prefill (2.39x). This is an equivalent execution configuration of the same model, not reduced precision; the default table remains the out-of-the-box result, while the optimized table requires explicitly selecting the attention implementation, disabling the cache and enabling replay.
+Conclusion: with the optimization Jittor is faster than **eager** native PyTorch on the inference workloads (4.75–7.60x; this is not a like-for-like comparison with torch.compile) and on Qwen3 prefill (2.39x). This is an equivalent execution configuration of the same model, not reduced precision; the default table remains the out-of-the-box result, while the optimized table requires explicitly selecting the attention implementation, disabling the cache and enabling replay.
 
-Training-step graph replay is not counted in this conclusion before a separate fix: with the Jittor torch frontend's `torch.optim.AdamW` (in-place parameter updates), `StepCapture`'s capture call applies the update twice, so a four-step loss trajectory skips one optimizer step. The issue reproduces with eager attention and on the unpatched build, so it is unrelated to the SDPA host readback; the non-in-place update used by the repository's StepCapture tests reproduces the eager trajectory bit-for-bit. It needs a separate fix in optimizer-state/StepCapture write-back, and training replay numbers are not reported until then.
+Training-step graph replay was affected by a separate correctness issue: with the Jittor torch frontend's `torch.optim.AdamW`, `StepCapture`'s capture call applied the in-place update twice, so a four-step loss trajectory skipped one optimizer step. It reproduced with eager attention and on the unpatched core, so it is unrelated to the SDPA host readback. The Jittor training replay below uses the preview source that fixes it (uyzhang/jittor PR #22: run the post-capture sync only when a root still lacks materialized storage); before that fix, training replay numbers must not be reported.
+
+### Like-for-like comparison with torch.compile
+
+Native PyTorch has the equivalent compile-time optimization: `torch.compile` (Inductor/Triton; `mode="reduce-overhead"` adds CUDA graphs). The script now accepts `--torch-compile {default,reduce-overhead}`, compiles the same model or training step on the native side, and checks the Dynamo/Inductor counters after timing: a case fails if no frame was compiled (a silent eager fallback). The Jittor side is unchanged; `--compile` still maps to its graph replay, and the replay `stats`/`refused` are recorded per case.
+
+```bash
+# native side: eager and the two torch.compile modes
+python tools/bench_cuda.py run --backend torch --device cuda --workdir "$WORK" --out "$WORK/torch-eager" --warmup 10 --iterations 30
+python tools/bench_cuda.py run --backend torch --device cuda --workdir "$WORK" --out "$WORK/torch-tc-default" --warmup 10 --iterations 30 --torch-compile default
+python tools/bench_cuda.py run --backend torch --device cuda --workdir "$WORK" --out "$WORK/torch-tc-reduce" --warmup 10 --iterations 30 --torch-compile reduce-overhead
+# Jittor side: default automatic replay and explicit replay (as above)
+python tools/bench_cuda.py run --backend jittor --device cuda --workdir "$WORK" --out "$WORK/jittor-default" --warmup 10 --iterations 30
+python tools/bench_cuda.py run --backend jittor --device cuda --workdir "$WORK" --out "$WORK/jittor-compile" --warmup 10 --iterations 30 --compile
+```
+
+Median latency (ms) on the same default-SDPA configuration, oracle weights/inputs and tolerances (Jittor side: preview source a11b98 + StepCapture fix; native side: torch 2.11.0+cu126 / Triton 3.6.0):
+
+| Workload | Jittor default | Jittor --compile | PyTorch eager | torch.compile default | torch.compile reduce-overhead |
+|---|---|---|---|---|---|
+| BERT classification forward | 0.249 | 0.248 | 1.162 | 0.545 | 0.220 |
+| ViT classification forward | 0.227 | 0.214 | 0.932 | 0.632 | 0.226 |
+| Whisper forward | 4.065 | 4.106 | 3.501 | 2.067 | 0.837 |
+| CLIP contrastive forward | 0.518 | 0.476 | 2.202 | 1.080 | 0.359 |
+| T5 forward | 8.583 | 8.626 | 4.664 | 1.865 | 0.727 |
+| BERT training step | 7.592 | 0.601 | 3.965 | 2.793 | 0.884 |
+| ViT training step | 6.965 | 0.586 | 3.645 | 2.860 | not runnable (see below) |
+| Qwen3-0.6B prefill | 10.700 | 10.572 | 26.695 | 8.210 | 6.649 |
+
+J/T ratios (>1 means Jittor is slower):
+
+| Workload | J default/eager | J default/torch.compile default | J default/torch.compile reduce-overhead | J --compile/torch.compile default | J --compile/torch.compile reduce-overhead |
+|---|---|---|---|---|---|
+| BERT classification forward | 0.21x | 0.46x | 1.13x | 0.46x | 1.13x |
+| ViT classification forward | 0.24x | 0.36x | 1.00x | 0.34x | 0.95x |
+| Whisper forward | 1.16x | 1.97x | 4.86x | 1.99x | 4.91x |
+| CLIP contrastive forward | 0.24x | 0.48x | 1.44x | 0.44x | 1.33x |
+| T5 forward | 1.84x | 4.60x | 11.81x | 4.63x | 11.87x |
+| BERT training step | 1.91x | 2.72x | 8.58x | 0.22x | 0.68x |
+| ViT training step | 1.91x | 2.44x | not runnable | 0.20x | not runnable |
+| Qwen3-0.6B prefill | 0.40x | 1.30x | 1.61x | 1.29x | 1.59x |
+
+Compilation evidence: every torch.compile case records `frames_ok > 0` and a Triton kernel count (for example BERT inference frames=1 / 96 kernels; BERT training frames=28 / 424 kernels with 4 graph breaks; T5 frames=5 / 520 kernels with 3 graph breaks); no case silently fell back to eager. Jittor replay actually engaged for BERT/ViT/CLIP/Qwen3 inference and BERT/ViT training (`jit_replay.refused` empty, `stats.replayed > 0`); Whisper/T5 cannot replay because they return `EncoderDecoderCache`, and the refusal reason is recorded per case. ViT training under `torch.compile(mode="reduce-overhead")` is not runnable: it hits an upstream CUDA-graph output-reuse error (`accessing tensor output of CUDAGraphs that has been overwritten`) even with `torch.compiler.cudagraph_mark_step_begin()` before every call, so that cell is N/A and the ViT training reference uses `torch.compile` default.
+
+Conclusion (like-for-like): the earlier "4.75–7.60x faster" figures compared Jittor with **eager** PyTorch. Against `torch.compile(reduce-overhead)`, ViT inference is at parity (0.95–1.00x), BERT inference is 1.13x slower, CLIP 1.33–1.44x slower, Qwen3 1.59–1.61x slower, Whisper about 4.9x slower and T5 about 11.9x slower. For training, Jittor `--compile` is 4.6–4.9x faster than `torch.compile` default and 1.47x faster than `torch.compile(reduce-overhead)` on BERT (the ViT reduce-overhead reference is not runnable). Jittor default remains 2.1–2.9x faster than `torch.compile` default on BERT/ViT/CLIP inference, but 2.4–2.7x slower on training.

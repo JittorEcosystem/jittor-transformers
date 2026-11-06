@@ -33,8 +33,12 @@ backends: --attn-implementation eager selects transformers' eager attention
 disables Jittor's graph replay) and --forward-no-cache passes use_cache=False
 to encoder-decoder models (a replay cannot rebuild a returned cache).
 --compile enables Jittor graph replay via torch.compile(mode="reduce-overhead")
-for inference modules and for a whole training-step callable.  The default,
-unoptimized table needs none of these switches.
+for inference modules and for a whole training-step callable.  --torch-compile
+(default|reduce-overhead) does the same on the native PyTorch side and records
+Dynamo/Inductor counters: the run refuses to complete if no frame was compiled,
+so an eager fallback cannot be reported as a compiled number.  For like-for-like
+claims compare Jittor default with torch eager, Jittor default with
+torch.compile, and Jittor --compile with torch.compile.
 """
 import argparse
 import gc
@@ -506,6 +510,37 @@ def _measure(step, sync, warmup, iterations):
     }
 
 
+def _dynamo_counters():
+    """A plain copy of torch._dynamo's compile counters, or {} if absent."""
+    try:
+        from torch._dynamo import utils as dynamo_utils
+
+        def plain(value):
+            if isinstance(value, dict):
+                return {str(key): plain(item) for key, item in value.items()}
+            return int(value) if isinstance(value, int) else str(value)
+
+        return plain(dynamo_utils.counters)
+    except Exception:  # noqa: BLE001 - instrumentation must not hide a run
+        return {}
+
+
+def _counter_delta(before, after):
+    delta = {}
+    for key, value in after.items():
+        if isinstance(value, dict):
+            old = before.get(key, {}) if isinstance(before.get(key), dict) else {}
+            delta[key] = {}
+            for name, item in value.items():
+                previous = old.get(name, 0)
+                delta[key][name] = (item - previous
+                                    if isinstance(item, int) and isinstance(previous, int)
+                                    else item)
+        else:
+            delta[key] = value
+    return delta
+
+
 def _run_case(torch, jt, identity, precision, workdir, name, case, options):
     meta = json.loads((workdir / "meta" / (name + ".json")).read_text())
     import transformers as tf
@@ -548,6 +583,17 @@ def _run_case(torch, jt, identity, precision, workdir, name, case, options):
         # Under the Jittor frontend this is jittor._runtime.graph_replay:
         # inference modules replay a captured graph instead of rebuilding it.
         model = torch.compile(model, mode="reduce-overhead")
+    native_compile = None
+    if jt is None and options.torch_compile != "none":
+        native_compile = {"mode": options.torch_compile,
+                          "before": _dynamo_counters()}
+        try:
+            import triton
+            native_compile["triton_version"] = triton.__version__
+        except Exception:  # noqa: BLE001 - recorded as null, not hidden
+            native_compile["triton_version"] = None
+        if not case.get("train"):
+            model = torch.compile(model, mode=options.torch_compile)
     forward_overrides = {}
     if options.forward_no_cache and case.get("supports_use_cache"):
         forward_overrides["use_cache"] = False
@@ -556,6 +602,22 @@ def _run_case(torch, jt, identity, precision, workdir, name, case, options):
         # A training-step callable replays forward+backward+optimizer.update
         # as one captured call (jittor _runtime.step_capture.StepCapture).
         step = torch.compile(step, mode="reduce-overhead")
+    if native_compile is not None and case.get("train"):
+        step = torch.compile(step, mode=options.torch_compile)
+    if (native_compile is not None and options.torch_compile == "reduce-overhead"):
+        # CUDA-graph replay reuses its output buffers. A model called again
+        # must mark the new step or a retained tensor from the previous call
+        # is reported as overwritten (ViT's patch-embedding output does this).
+        mark = getattr(getattr(torch, "compiler", None),
+                       "cudagraph_mark_step_begin", None)
+        if callable(mark):
+            raw_step = step
+
+            def step():  # noqa: F811 - wraps the compiled callable
+                mark()
+                return raw_step()
+
+            native_compile["cudagraph_mark_step_begin"] = True
     sync = lambda: _runtime.synchronize(torch, options.device)
 
     context = torch.no_grad() if not case.get("train") else _nullcontext()
@@ -569,12 +631,37 @@ def _run_case(torch, jt, identity, precision, workdir, name, case, options):
         output_dtype = str(getattr(output, "dtype", "unknown"))
         del output
 
+    if native_compile is not None:
+        after = _dynamo_counters()
+        delta = _counter_delta(native_compile.pop("before"), after)
+        native_compile["delta"] = delta
+        frames_ok = int(delta.get("frames", {}).get("ok", 0) or 0)
+        kernels = int(delta.get("inductor", {}).get("triton_bundler_save_kernel", 0) or 0)
+        native_compile["frames_ok"] = frames_ok
+        native_compile["inductor_triton_kernels"] = kernels
+        native_compile["graph_breaks"] = delta.get("graph_break", {})
+        if frames_ok <= 0:
+            raise RuntimeError(
+                "torch.compile compiled no frame; refusing an eager-fallback timing")
+
+    jit_replay = None
+    if jt is not None and options.compile:
+        compiled_object = step if case.get("train") else model
+        replay = getattr(compiled_object, "_replay", None) or compiled_object
+        jit_replay = {"stats": getattr(replay, "stats", None),
+                      "refused": getattr(replay, "refused", None)}
+
     samples = case["samples"]
     tokens = case.get("tokens")
     record = {
         "schema_version": 1, "case": name, "status": "completed",
         "backend": "jittor" if jt is not None else "torch",
         "compile": bool(options.compile),
+        "torch_compile": options.torch_compile if jt is None else "none",
+        "compile_mode": (options.torch_compile if jt is None else
+                         ("reduce-overhead" if options.compile else "none")),
+        "native_compile": native_compile,
+        "jit_replay": jit_replay,
         "attn_implementation": options.attn_implementation,
         "forward_no_cache": bool(options.forward_no_cache),
         "device": options.device, "dtype": "float32",
@@ -621,6 +708,10 @@ def command_run(options):
         raise SystemExit("workdir has no meta directory; run prepare first")
     outdir = _runtime.outside_output(options.out)
     outdir.mkdir(parents=True, exist_ok=True)
+    if options.backend == "torch" and options.compile:
+        raise SystemExit("use --torch-compile for the native torch backend")
+    if options.backend == "jittor" and options.torch_compile != "none":
+        raise SystemExit("--torch-compile applies to the native torch backend only")
     cases = selected_cases(options.cases)
     if options.iterations < 1:
         raise SystemExit("--iterations must be positive")
@@ -690,8 +781,14 @@ def command_report(options):
             continue
         entry = {"passed": True, "workload": ref.get("workload"),
                  "train": ref.get("train"),
-                 "reference_compile": bool(ref.get("compile")),
-                 "candidate_compile": bool(cand.get("compile")),
+                 "reference_compile": bool(ref.get("compile")) or
+                 ref.get("torch_compile", "none") != "none",
+                 "candidate_compile": bool(cand.get("compile")) or
+                 cand.get("torch_compile", "none") != "none",
+                 "reference_compile_mode": ref.get("compile_mode"),
+                 "candidate_compile_mode": cand.get("compile_mode"),
+                 "reference_native_compile": ref.get("native_compile"),
+                 "candidate_jit_replay": cand.get("jit_replay"),
                  "samples_per_iter": ref.get("samples_per_iter"),
                  "tokens_per_iter": ref.get("tokens_per_iter"),
                  "reference": {}, "candidate": {}}
@@ -791,6 +888,16 @@ def command_report(options):
                                entry["weight_dtype_mismatches"].values()))
             print("note: %s integer buffers differ in dtype (%s); values match."
                   % (name, ", ".join(pairs)))
+        refused = (entry.get("candidate_jit_replay") or {}).get("refused")
+        if entry.get("passed") and entry.get("candidate_compile") and refused:
+            print("note: %s Jittor replay did not engage: %s" % (name, refused))
+        native = entry.get("reference_native_compile") or {}
+        if entry.get("passed") and native.get("mode") not in (None, "none"):
+            print("note: %s native torch.compile mode=%s frames_ok=%s "
+                  "triton_kernels=%s graph_breaks=%s"
+                  % (name, native.get("mode"), native.get("frames_ok"),
+                     native.get("inductor_triton_kernels"),
+                     sum((native.get("graph_breaks") or {}).values())))
     return 0 if all(entry.get("passed") for entry in report["cases"].values()) else 1
 
 
@@ -816,6 +923,10 @@ def main():
     run.add_argument("--compile", action="store_true",
                      help="wrap inference modules / training steps in "
                           "torch.compile(mode='reduce-overhead') (Jittor graph replay)")
+    run.add_argument("--torch-compile",
+                     choices=("none", "default", "reduce-overhead"), default="none",
+                     help="native PyTorch torch.compile mode (torch backend only); "
+                          "the run fails if no frame is compiled")
     run.add_argument("--attn-implementation",
                      choices=("default", "eager", "sdpa"), default="default",
                      help="transformers attention implementation for both backends")
