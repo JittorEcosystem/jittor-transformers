@@ -29439,7 +29439,7 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:test:tests/utils/test_model_output.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties",
             "tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes",
@@ -29451,9 +29451,9 @@
             "tests/utils/test_model_output.py::ModelOutputTester::test_set_keys",
             "tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree"
           ],
-          "scope": "Declared representative scope: official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:test:tests/utils/test_model_output.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -29470,7 +29470,7 @@
             "tests/utils/test_model_output.py::ModelOutputTester::test_set_keys",
             "tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree"
           ],
-          "scope": "Declared representative scope: official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm."
+          "scope": "Declared representative scope: official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -29746,12 +29746,15 @@
     {
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": "Blocked: 3D parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch."
+          "status": "not_applicable",
+          "scope": "The official example hardcodes CUDA device meshes (init_device_mesh(\"cuda\", ...)) and multi-process torch.distributed; its declared scope is the CUDA workflow, so the CPU cell is not applicable."
         },
         "cuda": {
-          "status": "blocked",
-          "scope": "Blocked: 3D parallelism needs multi-process torch.distributed, DTensor/device-mesh and point-to-point support that the frontend does not provide."
+          "status": "bounded_pass",
+          "workflow": true,
+          "run_id": "workflow:3d-parallel-example:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "Declared representative scope: official examples/pytorch/3D_parallel.py on 4x RTX 4090 with TP=2 DP=2 CP=1 (two training steps, checkpoint saved, exit 0) and on 2x RTX 4090 with TP=1 DP=2 CP=1 (two steps, checkpoint saved, exit 0), plus a fresh 2-rank dcp.load round-trip that restores the DP=2 checkpoint (equal=True changed=True on both ranks, exit 0). The example initializes a CUDA device mesh and requires torch.distributed, so the CPU cell is not applicable. Runtime pin integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (dcp filesystem save/load, FSDP1->FSDP2 mapping and DeviceMesh._flatten fixes). Other configurations are outside this declared scope."
         },
         "rocm": {
           "status": "unverified"
@@ -29810,13 +29813,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -29825,9 +29828,7 @@
           "test_nodes": [
             "tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -29863,7 +29864,7 @@
           "workflow": true,
           "run_id": "workflow:context-parallel-example:cuda",
           "hardware": "NVIDIA GeForce RTX 4090 — AMD EPYC 7763 64-Core Processor",
-          "scope": "Declared representative scope: official examples/pytorch/context_parallel.py with Qwen2.5-Coder-0.5B-Instruct, two ranks under jtrun/NCCL, DDP and an Adam step, exit 0 (one-rank run also exits 0 as supporting evidence). APPROXIMATE fidelity: Jittor implements context parallelism as sequence sharding with a differentiable all-gather of the K/V shards and an offset causal mask; values match full-sequence attention up to floating point, but the communication plan is all-gather rather than ring rotation, enable_load_balance is accepted without being applied, and explicit attention masks are refused. Not PyTorch ring attention. Runtime pin integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45. Other configurations are outside this declared scope."
+          "scope": "Declared representative scope: official examples/pytorch/context_parallel.py with Qwen2.5-Coder-0.5B-Instruct, two ranks under jtrun/NCCL, DDP and an Adam step, exit 0 (one-rank run also exits 0 as supporting evidence). APPROXIMATE fidelity: Jittor implements context parallelism as sequence sharding with a differentiable all-gather of the K/V shards and an offset causal mask; values match full-sequence attention up to floating point, but the communication plan is all-gather rather than ring rotation, enable_load_balance is accepted without being applied, and explicit attention masks are refused. Not PyTorch ring attention. Runtime pin integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1. Other configurations are outside this declared scope."
         },
         "rocm": {
           "status": "unverified"
@@ -29892,8 +29893,8 @@
           "status": "bounded_pass",
           "workflow": true,
           "run_id": "workflow:continuous-batching-example:cpu",
-          "hardware": "AMD EPYC 7543 32-Core Processor",
-          "scope": "Declared representative scope: the documented continuous_batching.py generate_batch workflow (model.generate_batch + ContinuousBatchingConfig + GenerationConfig) with Qwen3-0.6B and two fixed prompts, exit 0, 8 tokens per request, executed under Slurm on cscg-qh17. Runtime pin integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45. Other configurations are outside this declared scope. Fallback counters were not instrumented for this manual run."
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "scope": "Declared representative scope: the documented continuous_batching.py generate_batch workflow (model.generate_batch + ContinuousBatchingConfig + GenerationConfig) with Qwen3-0.6B and two fixed prompts, exit 0, 8 tokens per request, executed under Slurm on cscg-qh15. Runtime pin integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1. Other configurations are outside this declared scope. Fallback counters were not instrumented for this manual run."
         },
         "cuda": {
           "status": "blocked",
@@ -29956,13 +29957,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/contrastive-image-text/run_clip.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/contrastive-image-text/run_clip.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -29971,9 +29972,7 @@
           "test_nodes": [
             "tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/contrastive-image-text/run_clip.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -30003,13 +30002,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/image-classification/run_image_classification.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/image-classification/run_image_classification.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30018,9 +30017,7 @@
           "test_nodes": [
             "tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/image-classification/run_image_classification.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -30079,13 +30076,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/image-pretraining/run_mae.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/image-pretraining/run_mae.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30094,9 +30091,7 @@
           "test_nodes": [
             "tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/image-pretraining/run_mae.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -30184,13 +30179,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30199,9 +30194,7 @@
           "test_nodes": [
             "tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -30376,13 +30369,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/language-modeling/run_mlm.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/language-modeling/run_mlm.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30391,9 +30384,7 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/language-modeling/run_mlm.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -30510,13 +30501,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/multiple-choice/run_swag.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30525,9 +30516,7 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -30586,13 +30575,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/object-detection/run_object_detection.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/object-detection/run_object_detection.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30601,9 +30590,7 @@
           "test_nodes": [
             "tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/object-detection/run_object_detection.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -30662,13 +30649,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/question-answering/run_qa.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30677,9 +30664,7 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -30825,13 +30810,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30840,9 +30825,7 @@
           "test_nodes": [
             "tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -30901,13 +30884,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30916,9 +30899,7 @@
           "test_nodes": [
             "tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -30948,13 +30929,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30963,9 +30944,7 @@
           "test_nodes": [
             "tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -31053,13 +31032,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/summarization/run_summarization.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/summarization/run_summarization.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31068,9 +31047,7 @@
           "test_nodes": [
             "tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/summarization/run_summarization.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -31131,13 +31108,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/text-classification/run_classification.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/text-classification/run_classification.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31146,9 +31123,7 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/text-classification/run_classification.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -31265,13 +31240,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/text-generation/run_generation.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor"
           ],
-          "scope": "Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/text-generation/run_generation.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31280,9 +31255,7 @@
           "test_nodes": [
             "tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor"
           ],
-          "scope": "Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/text-generation/run_generation.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -31341,13 +31314,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/token-classification/run_ner.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31356,9 +31329,7 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -31477,13 +31448,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/translation/run_translation.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31492,9 +31463,7 @@
           "test_nodes": [
             "tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism"
           ],
-          "scope": "Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm.",
-          "l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cuda",
-          "level": "L2"
+          "scope": "Declared representative scope: official node(s) tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -31555,14 +31524,14 @@
           "workflow": true,
           "run_id": "workflow:xla-spawn-example:cpu",
           "hardware": "AMD EPYC 7763 64-Core Processor",
-          "scope": "Declared representative scope: official examples/pytorch/xla_spawn.py launcher with a local XLA-style training script, 1 emulated core on Jittor CPU, exit 0, rendezvous and mesh_reduce over filesystem exchanges. APPROXIMATE fidelity: Jittor torch_xla emulation, not TPU/XLA. Processes map to Jittor CUDA/CPU devices; execution is eager Jittor; collectives and rendezvous are filesystem exchanges; no SPMD, no XLA FSDP, no XLA metrics. Real torch_xla is not used: the official wheel requires libtorch and is incompatible with the frontend. Runtime pin integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45. Other configurations are outside this declared scope."
+          "scope": "Declared representative scope: official examples/pytorch/xla_spawn.py launcher with a local XLA-style training script, 1 emulated core on Jittor CPU, exit 0, rendezvous and mesh_reduce over filesystem exchanges. APPROXIMATE fidelity: Jittor torch_xla emulation, not TPU/XLA. Processes map to Jittor CUDA/CPU devices; execution is eager Jittor; collectives and rendezvous are filesystem exchanges; no SPMD, no XLA FSDP, no XLA metrics. Real torch_xla is not used: the official wheel requires libtorch and is incompatible with the frontend. Runtime pin integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1. Other configurations are outside this declared scope."
         },
         "cuda": {
           "status": "bounded_pass",
           "workflow": true,
           "run_id": "workflow:xla-spawn-example:cuda",
           "hardware": "NVIDIA GeForce RTX 4090 — AMD EPYC 7543 32-Core Processor",
-          "scope": "Declared representative scope: official examples/pytorch/xla_spawn.py launcher with a local XLA-style training script, 1 and 2 emulated cores on Jittor CUDA, exit 0, rendezvous and mesh_reduce over filesystem exchanges. APPROXIMATE fidelity: Jittor torch_xla emulation, not TPU/XLA. Processes map to Jittor CUDA/CPU devices; execution is eager Jittor; collectives and rendezvous are filesystem exchanges; no SPMD, no XLA FSDP, no XLA metrics. Real torch_xla is not used: the official wheel requires libtorch and is incompatible with the frontend. Runtime pin integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45. Other configurations are outside this declared scope."
+          "scope": "Declared representative scope: official examples/pytorch/xla_spawn.py launcher with a local XLA-style training script, 1 and 2 emulated cores on Jittor CUDA, exit 0, rendezvous and mesh_reduce over filesystem exchanges. APPROXIMATE fidelity: Jittor torch_xla emulation, not TPU/XLA. Processes map to Jittor CUDA/CPU devices; execution is eager Jittor; collectives and rendezvous are filesystem exchanges; no SPMD, no XLA FSDP, no XLA metrics. Real torch_xla is not used: the official wheel requires libtorch and is incompatible with the frontend. Runtime pin integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1. Other configurations are outside this declared scope."
         },
         "rocm": {
           "status": "unverified"
@@ -31592,7 +31561,7 @@
           "workflow": true,
           "run_id": "workflow:quantization-example:cpu",
           "hardware": "AMD EPYC 7763 64-Core Processor",
-          "scope": "L1 workflow acceptance: official example examples/quantization/custom_quantization.py with a custom quantizer + from_pretrained(quantization_config=CustomConfig()) + generate(), model checkpoint Qwen3-0.6B (Hub id substituted), exit 0. Official hqq unit nodes need RUN_SLOW/accelerator and are outside this declared scope. Framework pin integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45, including uyzhang/jittor#11, #12 and #13. Fallback counters were not instrumented for this manual run.",
+          "scope": "L1 workflow acceptance: official example examples/quantization/custom_quantization.py with a custom quantizer + from_pretrained(quantization_config=CustomConfig()) + generate(), model checkpoint Qwen3-0.6B (Hub id substituted), exit 0. Official hqq unit nodes need RUN_SLOW/accelerator and are outside this declared scope. Framework pin integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1. Fallback counters were not instrumented for this manual run.",
           "l2_run_id": "l2:official:example:examples/quantization/custom_quantization.py:cpu",
           "level": "L2"
         },
@@ -31686,13 +31655,13 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/scheduler/run_greedy.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params"
           ],
-          "scope": "Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: AMD EPYC 7763 64-Core Processor via Slurm.",
           "l2_run_id": "l2:official:example:examples/scheduler/run_greedy.py:cpu",
-          "level": "L2"
+          "level": "L2",
+          "scope": "Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: AMD EPYC 9554 64-Core Processor via Slurm."
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31701,7 +31670,7 @@
           "test_nodes": [
             "tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params"
           ],
-          "scope": "Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11, #12, #13). Device: NVIDIA GeForce RTX 4090 via Slurm."
+          "scope": "Declared representative scope: official node(s) tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #18). Device: NVIDIA GeForce RTX 4090 via Slurm."
         },
         "rocm": {
           "status": "unverified"
@@ -31736,8 +31705,8 @@
           "status": "bounded_pass",
           "workflow": true,
           "run_id": "workflow:distributed-training-example:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090 — AMD EPYC 7763 64-Core Processor",
-          "scope": "Declared representative scope: official examples/training/distributed_training.py, two ranks under jittor.distributed.launch with NCCL point-to-point send/recv (torch.distributed bindings), exit 0. Runtime pin integration fork uyzhang/jittor 2.0-refactor-zy at 8ba6624df0f3372d4375a8d418f985c93cca9c45. The NCCL point-to-point workflow requires Jittor CUDA, so the CPU cell is not applicable for this declared scope. Other configurations are outside this declared scope."
+          "hardware": "NVIDIA GeForce RTX 4090 — AMD EPYC 7543 32-Core Processor",
+          "scope": "Declared representative scope: official examples/training/distributed_training.py, two ranks under jittor.distributed.launch with NCCL point-to-point send/recv (torch.distributed bindings), exit 0. Runtime pin integration fork uyzhang/jittor 2.0-refactor-zy at dca98cfee99d234ef36954db89c20c2c7980e6f1. The NCCL point-to-point workflow requires Jittor CUDA, so the CPU cell is not applicable for this declared scope. Other configurations are outside this declared scope."
         },
         "rocm": {
           "status": "unverified"
