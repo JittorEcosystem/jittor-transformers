@@ -647,7 +647,12 @@ def _run_case(torch, jt, identity, precision, workdir, name, case, options):
     jit_replay = None
     if jt is not None and options.compile:
         compiled_object = step if case.get("train") else model
-        replay = getattr(compiled_object, "_replay", None) or compiled_object
+        # Inference wraps a module whose `_replay` is a GraphReplay with
+        # stats. A training step is a StepCapture, whose `_replay` is a
+        # method; the capture object itself carries the stats and refusal.
+        replay = getattr(compiled_object, "_replay", None)
+        if not (replay is not None and hasattr(replay, "stats")):
+            replay = compiled_object
         jit_replay = {"stats": getattr(replay, "stats", None),
                       "refused": getattr(replay, "refused", None)}
 
