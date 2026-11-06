@@ -129,17 +129,17 @@ Median latency (ms) on the same default-SDPA configuration, oracle weights/input
 
 J/T ratios (>1 means Jittor is slower):
 
-| Workload | J default/eager | J default/torch.compile default | J default/torch.compile reduce-overhead | J --compile/torch.compile default | J --compile/torch.compile reduce-overhead |
-|---|---|---|---|---|---|
-| BERT classification forward | 0.21x | 0.46x | 1.13x | 0.46x | 1.13x |
-| ViT classification forward | 0.24x | 0.36x | 1.00x | 0.34x | 0.95x |
-| Whisper forward | 1.16x | 1.97x | 4.86x | 1.99x | 4.91x |
-| CLIP contrastive forward | 0.24x | 0.48x | 1.44x | 0.44x | 1.33x |
-| T5 forward | 1.84x | 4.60x | 11.81x | 4.63x | 11.87x |
-| BERT training step | 1.91x | 2.72x | 8.58x | 0.22x | 0.68x |
-| ViT training step | 1.91x | 2.44x | not runnable | 0.20x | not runnable |
-| Qwen3-0.6B prefill | 0.40x | 1.30x | 1.61x | 1.29x | 1.59x |
+| Workload | J default/eager | J --compile/eager | J default/torch.compile default | J default/torch.compile reduce-overhead | J --compile/torch.compile default | J --compile/torch.compile reduce-overhead |
+|---|---|---|---|---|---|---|
+| BERT classification forward | 0.21x | 0.21x | 0.46x | 1.13x | 0.46x | 1.13x |
+| ViT classification forward | 0.24x | 0.23x | 0.36x | 1.00x | 0.34x | 0.95x |
+| Whisper forward | 1.16x | 1.17x | 1.97x | 4.86x | 1.99x | 4.91x |
+| CLIP contrastive forward | 0.24x | 0.22x | 0.48x | 1.44x | 0.44x | 1.33x |
+| T5 forward | 1.84x | 1.85x | 4.60x | 11.81x | 4.63x | 11.87x |
+| BERT training step | 1.91x | 0.15x | 2.72x | 8.58x | 0.22x | 0.68x |
+| ViT training step | 1.91x | 0.16x | 2.44x | not runnable | 0.20x | not runnable |
+| Qwen3-0.6B prefill | 0.40x | 0.40x | 1.30x | 1.61x | 1.29x | 1.59x |
 
 Compilation evidence: every torch.compile case records `frames_ok > 0` and a Triton kernel count (for example BERT inference frames=1 / 96 kernels; BERT training frames=28 / 424 kernels with 4 graph breaks; T5 frames=5 / 520 kernels with 3 graph breaks); no case silently fell back to eager. Jittor replay actually engaged for BERT/ViT/CLIP/Qwen3 inference and BERT/ViT training (`jit_replay.refused` empty, `stats.replayed > 0`); Whisper/T5 cannot replay because they return `EncoderDecoderCache`, and the refusal reason is recorded per case. ViT training under `torch.compile(mode="reduce-overhead")` is not runnable: it hits an upstream CUDA-graph output-reuse error (`accessing tensor output of CUDAGraphs that has been overwritten`) even with `torch.compiler.cudagraph_mark_step_begin()` before every call, so that cell is N/A and the ViT training reference uses `torch.compile` default.
 
-Conclusion (like-for-like): the earlier "4.75–7.60x faster" figures compared Jittor with **eager** PyTorch. Against `torch.compile(reduce-overhead)`, ViT inference is at parity (0.95–1.00x), BERT inference is 1.13x slower, CLIP 1.33–1.44x slower, Qwen3 1.59–1.61x slower, Whisper about 4.9x slower and T5 about 11.9x slower. For training, Jittor `--compile` is 4.6–4.9x faster than `torch.compile` default and 1.47x faster than `torch.compile(reduce-overhead)` on BERT (the ViT reduce-overhead reference is not runnable). Jittor default remains 2.1–2.9x faster than `torch.compile` default on BERT/ViT/CLIP inference, but 2.4–2.7x slower on training.
+Conclusion (like-for-like): the earlier "4.75–7.60x faster" figures compared Jittor with **eager** PyTorch. Against `torch.compile(reduce-overhead)`, ViT inference is at parity (0.95–1.00x), BERT inference is 1.13x slower, CLIP 1.33–1.44x slower, Qwen3 1.59–1.61x slower, Whisper about 4.9x slower and T5 about 11.9x slower. For training, Jittor `--compile` is 4.6–4.9x faster than `torch.compile` default and 1.47x faster than `torch.compile(reduce-overhead)` on BERT (the ViT reduce-overhead reference is not runnable). Jittor default remains 2.1–2.9x faster than `torch.compile` default on BERT/ViT/CLIP inference, but 2.4–2.7x slower on training. The `J --compile/eager` column keeps the eager training ratios (BERT/ViT 6.6x/6.2x) for labeling only; it is not a like-for-like conclusion.
