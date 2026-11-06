@@ -96,6 +96,50 @@ python tools/bench_cuda.py run --backend jittor --device cuda --workdir "$WORK" 
 
 数值校验：优化配置下五个推理用例的输出与原生 PyTorch 的差异均在仓库既有 CUDA L2 容差（atol 5e-3, rtol 2e-2）内（实测输出最大绝对差 1.1e-8–2.0e-6）；Jittor 图重放的推理输出与其自身 eager 输出逐位相同。训练步重放见下方限制说明。
 
-结论：优化后 Jittor 在推理工作负载上快于原生 PyTorch（4.75–7.60 倍），Qwen3 prefill 快 2.39 倍。这是同一模型的等价执行配置，不是降低精度；默认表的数字仍应作为“开箱即用”结论，优化表需要显式选择 attention 实现、关闭 cache 并开启重放。
+结论：优化后 Jittor 在推理工作负载上快于 **eager** 原生 PyTorch（4.75–7.60 倍；该数字不是与 torch.compile 的同类比较），Qwen3 prefill 快 2.39 倍。这是同一模型的等价执行配置，不是降低精度；默认表的数字仍应作为“开箱即用”结论，优化表需要显式选择 attention 实现、关闭 cache 并开启重放。
 
-训练步的图重放在修复前不计入结论：使用 Jittor torch 前端的 `torch.optim.AdamW`（原地更新参数）时，`StepCapture` 的捕获调用会把更新应用两次，四步 loss 轨迹会跳过一个优化步。该问题在 eager attention 路径和未打补丁的版本上同样复现，与 SDPA 主机读回无关；仓库测试使用的非原地更新可以逐位复现 eager 轨迹。需要在优化器状态与 StepCapture 写入侧单独修复，修复前不报告训练重放数字。
+训练步的图重放曾受一个单独的正确性问题影响：使用 Jittor torch 前端的 `torch.optim.AdamW` 时，`StepCapture` 的捕获调用会把原地更新应用两次，四步 loss 轨迹会跳过一个优化步。该问题在 eager attention 路径和未打补丁的核心上同样复现，与 SDPA 主机读回无关。下表的 Jittor 训练重放使用已修复该问题的预览源码（uyzhang/jittor PR #22：只在仍有根未物化时执行捕获后的同步）；修复前不得报告训练重放数字。
+
+### 与 torch.compile 的同类比较
+
+原生 PyTorch 也有等价的编译期优化：`torch.compile`（Inductor/Triton；`mode="reduce-overhead"` 再叠加 CUDA graphs）。脚本新增 `--torch-compile {default,reduce-overhead}`，在原生侧编译同一模型或训练步，并在计时后检查 Dynamo/Inductor 计数器：如果没有编译任何 frame（eager 静默回退），该用例直接失败。Jittor 侧未改动；`--compile` 仍映射到其图重放，重放的 `stats`/`refused` 也写入结果。
+
+```bash
+# 原生侧：eager 与两种 torch.compile 模式
+python tools/bench_cuda.py run --backend torch --device cuda --workdir "$WORK" --out "$WORK/torch-eager" --warmup 10 --iterations 30
+python tools/bench_cuda.py run --backend torch --device cuda --workdir "$WORK" --out "$WORK/torch-tc-default" --warmup 10 --iterations 30 --torch-compile default
+python tools/bench_cuda.py run --backend torch --device cuda --workdir "$WORK" --out "$WORK/torch-tc-reduce" --warmup 10 --iterations 30 --torch-compile reduce-overhead
+# Jittor 侧：默认自动重放与显式重放（与上文一致）
+python tools/bench_cuda.py run --backend jittor --device cuda --workdir "$WORK" --out "$WORK/jittor-default" --warmup 10 --iterations 30
+python tools/bench_cuda.py run --backend jittor --device cuda --workdir "$WORK" --out "$WORK/jittor-compile" --warmup 10 --iterations 30 --compile
+```
+
+同一默认 SDPA 配置、同一 oracle 权重/输入/容差下的中位耗时（ms；Jittor 侧为 a11b98 + StepCapture 修复的预览源码，原生侧 torch 2.11.0+cu126 / Triton 3.6.0）：
+
+| 工作负载 | Jittor 默认 | Jittor --compile | PyTorch eager | torch.compile default | torch.compile reduce-overhead |
+|---|---|---|---|---|---|
+| BERT 分类前向 | 0.249 | 0.248 | 1.162 | 0.545 | 0.220 |
+| ViT 分类前向 | 0.227 | 0.214 | 0.932 | 0.632 | 0.226 |
+| Whisper 前向 | 4.065 | 4.106 | 3.501 | 2.067 | 0.837 |
+| CLIP 对比前向 | 0.518 | 0.476 | 2.202 | 1.080 | 0.359 |
+| T5 前向 | 8.583 | 8.626 | 4.664 | 1.865 | 0.727 |
+| BERT 训练步 | 7.592 | 0.601 | 3.965 | 2.793 | 0.884 |
+| ViT 训练步 | 6.965 | 0.586 | 3.645 | 2.860 | 不可运行（见下） |
+| Qwen3-0.6B prefill | 10.700 | 10.572 | 26.695 | 8.210 | 6.649 |
+
+J/T 比值（>1 表示 Jittor 更慢）：
+
+| 工作负载 | J默认/eager | J默认/torch.compile default | J默认/torch.compile reduce-overhead | J--compile/torch.compile default | J--compile/torch.compile reduce-overhead |
+|---|---|---|---|---|---|
+| BERT 分类前向 | 0.21x | 0.46x | 1.13x | 0.46x | 1.13x |
+| ViT 分类前向 | 0.24x | 0.36x | 1.00x | 0.34x | 0.95x |
+| Whisper 前向 | 1.16x | 1.97x | 4.86x | 1.99x | 4.91x |
+| CLIP 对比前向 | 0.24x | 0.48x | 1.44x | 0.44x | 1.33x |
+| T5 前向 | 1.84x | 4.60x | 11.81x | 4.63x | 11.87x |
+| BERT 训练步 | 1.91x | 2.72x | 8.58x | 0.22x | 0.68x |
+| ViT 训练步 | 1.91x | 2.44x | 不可运行 | 0.20x | 不可运行 |
+| Qwen3-0.6B prefill | 0.40x | 1.30x | 1.61x | 1.29x | 1.59x |
+
+编译确认：每个 torch.compile 用例都记录 `frames_ok > 0` 与 Triton kernel 数（例如 BERT 推理 frames=1 / 96 kernels；BERT 训练 frames=28 / 424 kernels，4 个 graph break；T5 frames=5 / 520 kernels，3 个 graph break），没有 eager 静默回退。Jittor 重放在 BERT/ViT/CLIP/Qwen3 推理和 BERT/ViT 训练中实际发生（`jit_replay.refused` 为空，`stats.replayed > 0`）；Whisper/T5 因返回 `EncoderDecoderCache` 无法重放，`refused` 原因逐用例记录。ViT 训练在 `torch.compile(mode="reduce-overhead")` 下不可运行：上游 CUDA-graph 输出复用错误（`accessing tensor output of CUDAGraphs that has been overwritten`），即使每次调用前执行 `torch.compiler.cudagraph_mark_step_begin()` 仍会触发；该单元格记为 N/A，ViT 训练的同配置参考使用 `torch.compile` default。
+
+结论（同类比较）：此前“快 4.75–7.60 倍”是与 **eager** PyTorch 的比值。与 `torch.compile(reduce-overhead)` 相比，ViT 推理持平（0.95–1.00x），BERT 推理慢 1.13x，CLIP 慢 1.33–1.44x，Qwen3 慢 1.59–1.61x，Whisper 慢约 4.9x，T5 慢约 11.9x。训练方面，Jittor `--compile` 比 `torch.compile` default 快 4.6–4.9x，比 `torch.compile(reduce-overhead)` 在 BERT 训练快 1.47x（ViT 的 reduce-overhead 参考不可运行）。默认 Jittor 对 `torch.compile` default 在 BERT/ViT/CLIP 推理上仍快 2.1–2.9x，但训练慢 2.4–2.7x。
