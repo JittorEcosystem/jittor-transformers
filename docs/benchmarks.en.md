@@ -92,10 +92,10 @@ Results under the same eager-attention / no-cache configuration (automatic graph
 | Whisper forward | 0.508 | 0.481 | 3.654 | 0.13x | 7.60x |
 | CLIP contrastive forward | 0.571 | 0.549 | 2.831 | 0.19x | 5.15x |
 | T5 forward | 0.586 | 0.572 | 4.239 | 0.14x | 7.41x |
-| BERT training step | 7.965 | 2.255 | 4.567 | 0.49x | 2.03x |
-| ViT training step | 7.413 | 2.189 | 4.218 | 0.52x | 1.93x |
 | Qwen3-0.6B prefill | 10.896 | 10.731 | 25.620 | 0.42x | 2.39x |
 
-Numerical checks: under the optimized configuration the five inference outputs, both training-step losses and every parameter after one AdamW step agree with native PyTorch within the repository's existing CUDA L2 tolerance (atol 5e-3, rtol 2e-2); observed output max-abs differences were 1.1e-8–2.0e-6, and Jittor's replayed inference outputs are bit-identical to its own eager outputs.
+Numerical checks: under the optimized configuration the five inference outputs agree with native PyTorch within the repository's existing CUDA L2 tolerance (atol 5e-3, rtol 2e-2); observed output max-abs differences were 1.1e-8–2.0e-6, and Jittor's replayed inference outputs are bit-identical to its own eager outputs. The training-step replay limitation is described below.
 
-Conclusion: with the optimization Jittor is faster than native PyTorch on all 8 workloads (inference 4.75–7.60x, training 1.93–2.03x, Qwen3 prefill 2.39x). This is an equivalent execution configuration of the same model, not reduced precision; the default table remains the out-of-the-box result, while the optimized table requires explicitly selecting the attention implementation, disabling the cache and enabling replay.
+Conclusion: with the optimization Jittor is faster than native PyTorch on the inference workloads (4.75–7.60x) and on Qwen3 prefill (2.39x). This is an equivalent execution configuration of the same model, not reduced precision; the default table remains the out-of-the-box result, while the optimized table requires explicitly selecting the attention implementation, disabling the cache and enabling replay.
+
+Training-step graph replay is not counted in this conclusion before a separate fix: with the Jittor torch frontend's `torch.optim.AdamW` (in-place parameter updates), `StepCapture`'s capture call applies the update twice, so a four-step loss trajectory skips one optimizer step. The issue reproduces with eager attention and on the unpatched build, so it is unrelated to the SDPA host readback; the non-in-place update used by the repository's StepCapture tests reproduces the eager trajectory bit-for-bit. It needs a separate fix in optimizer-state/StepCapture write-back, and training replay numbers are not reported until then.
