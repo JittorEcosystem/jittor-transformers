@@ -1,6 +1,6 @@
 {
   "jittor": {
-    "commit": "dca98cfee99d234ef36954db89c20c2c7980e6f1",
+    "commit": "936ce50617a822e67bf83310f7adb57f5e3224f0",
     "files": {
       "__init__.py": "f0e0ca442a7f4c6daa6dcb01ae510b47171c8111c5df36f8d6a65a67b48ecf84",
       "__init__.pyi": "ec555481ece40893ec610d6599944380c279373740626721326dee4f0f22ed20",
@@ -33,7 +33,7 @@
       "_runtime/install_order.py": "13fa2fa5ade168538f2260d4ad5de7ea8a398c48d699df236b5364cebcac3d9e",
       "_runtime/introspection.py": "1648f4136f3e6aed1126ed1efc351da88fa3b6d1dba408ea3350f5e685cd16c4",
       "_runtime/state.py": "4e54f7c69142d03bcec59f284889a674faab9b8d5ffebe290a28accb125758d1",
-      "_runtime/step_capture.py": "0c541c75f105a67e0b45e6cf4f5a480ada56bd8d4f12cd17f52584bd83371635",
+      "_runtime/step_capture.py": "e9ef4fd7deda76a3bb0e4323b739c041855c9673fad448955b257cbad1b042bd",
       "amp/__init__.py": "4a3ae19cf11e4c519b716b1000e3ced539005784ec8fbb85f4b891c5e41c048c",
       "amp/grad_scaler.py": "ba3269ecc6f1f3b1a251a7a7aa8a94484abf5c32e373e29c4cd2d93fa565f33b",
       "autograd/__init__.py": "4d07c801a615a2134e7a08d267f88d4a312a8512d611e6b3920f8dc453a5e815",
@@ -634,7 +634,7 @@
       "nn/functional/_amp.py": "ac08ac3bee2bd82267a67bcfd34cbdd0e128363ce9e175516fdc00adad4177f3",
       "nn/functional/_layout.py": "fe59c68cc11ca0410a994fc16a73292cd26588ba285458c445a122dd147194d5",
       "nn/functional/activation.py": "2b5bb094a4b1865260ad78b119d1b140dffdeb1c5f445ac17dbb32c6fad6cbf5",
-      "nn/functional/attention.py": "f21103c1d1b9a6ceccfcb1181a8ea3900ca8e26553476d5b81a54a97a87ad4d7",
+      "nn/functional/attention.py": "a98a28cbc336c8ed130c9449a1457cffc0b3c74d5c2bea20656d915e2faa45bf",
       "nn/functional/autograd.py": "2d136fc2aab18de1601e7cf6e2b6b2ee010e0d950c58c084357ba984e6e77fbe",
       "nn/functional/complex.py": "53e07a4c3f6f2a3060d4186315ef5ee755e25ba543493bfc5cb45d01aaca50bc",
       "nn/functional/convolution.py": "5d351f59d74d3c4382e549356b1a1281558987beeb7fd022e0cd6985ea2e829f",
@@ -1190,7 +1190,7 @@
     }
   },
   "jittor-compat": {
-    "commit": "dca98cfee99d234ef36954db89c20c2c7980e6f1",
+    "commit": "936ce50617a822e67bf83310f7adb57f5e3224f0",
     "files": {
       "__init__.py": "47970d6ecfa5b44aec048a42fa76163e44859e9d1a41860e4b7afc6c3b377a43",
       "_aliases.py": "4daadba7e2e2d134cc92b3b679de50abc465f9db066426c92b67c867c0feb58b",
