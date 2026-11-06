@@ -38,18 +38,18 @@ Default configuration (transformers' default SDPA, encoder-decoder models return
 
 | Workload | Config | Jittor median (ms) | PyTorch median (ms) | Jittor/PyTorch | Speedup (PyTorch/Jittor) | Jittor p90 (ms) | Throughput (Jittor vs PyTorch) |
 |---|---|---|---|---|---|---|---|
-| BERT classification forward | B=8, S=128 | 1.283 | 1.191 | 1.08x | 0.93x | 1.292 | 798,070 vs 859,712 tok/s |
-| ViT classification forward | B=8, 3x64x64, 8x8 patches | 0.985 | 0.954 | 1.03x | 0.97x | 0.996 | 527,851 vs 544,828 tok/s |
-| Whisper forward | B=8, 16x64 features, 32 decoder tokens | 4.663 | 3.564 | 1.31x | 0.76x | 4.710 | 54,895 vs 71,828 tok/s |
-| CLIP contrastive forward | B=8, text S=128, image 3x32x32 | 2.411 | 2.220 | 1.09x | 0.92x | 2.442 | 424,678 vs 461,323 tok/s |
-| T5 forward | B=8, encoder S=128, decoder S=32 | 8.691 | 4.702 | 1.85x | 0.54x | 8.721 | 117,826 vs 217,770 tok/s |
-| BERT training step | B=8, S=128 | 7.588 | 4.373 | 1.74x | 0.58x | 8.560 | 134,954 vs 234,179 tok/s |
-| ViT training step | B=8, 3x64x64, 8x8 patches | 7.029 | 3.666 | 1.92x | 0.52x | 7.063 | 73,983 vs 141,848 tok/s |
-| Qwen3-0.6B prefill | B=1, S=128, fp32, no KV cache | 15.057 | 27.162 | 0.55x | 1.80x | 15.152 | 8,501 vs 4,712 tok/s |
+| BERT classification forward | B=8, S=128 | 0.248 | 1.181 | 0.21x | 4.76x | 0.253 | 4,127,219 vs 866,729 tok/s |
+| ViT classification forward | B=8, 3x64x64, 8x8 patches | 0.221 | 0.944 | 0.23x | 4.26x | 0.230 | 2,347,958 vs 551,128 tok/s |
+| Whisper forward | B=8, 16x64 features, 32 decoder tokens | 4.014 | 3.513 | 1.14x | 0.88x | 4.026 | 63,777 vs 72,865 tok/s |
+| CLIP contrastive forward | B=8, text S=128, image 3x32x32 | 0.500 | 2.205 | 0.23x | 4.41x | 0.511 | 2,047,693 vs 464,394 tok/s |
+| T5 forward | B=8, encoder S=128, decoder S=32 | 8.495 | 4.660 | 1.82x | 0.55x | 8.516 | 120,538 vs 219,724 tok/s |
+| BERT training step | B=8, S=128 | 7.448 | 4.024 | 1.85x | 0.54x | 7.475 | 137,483 vs 254,454 tok/s |
+| ViT training step | B=8, 3x64x64, 8x8 patches | 6.965 | 3.645 | 1.91x | 0.52x | 6.976 | 74,657 vs 142,678 tok/s |
+| Qwen3-0.6B prefill | B=1, S=128, fp32, no KV cache | 10.473 | 26.767 | 0.39x | 2.56x | 10.484 | 12,222 vs 4,782 tok/s |
 
 Throughput is tokens processed per iteration divided by the median; ViT counts 65 patch tokens per image. Training rows report one fwd+bwd+AdamW step.
 
-Cold start (first call in the process, including graph construction/first kernel use and library loading; the on-disk kernel cache was warm, so these values depend on cache state and are indicative only):
+Cold start (historical `8ba6624` run; first call in the process, on-disk kernel cache warm, values depend on cache state and are indicative only; pinned `936ce50` cold-start values are in the benchmark JSON):
 
 | Workload | Jittor (ms) | PyTorch (ms) |
 |---|---|---|
@@ -62,11 +62,11 @@ Cold start (first call in the process, including graph construction/first kernel
 | ViT training step | 154.7 | 27.4 |
 | Qwen3-0.6B prefill | 123.6 | 39.5 |
 
-Measurement environment: NVIDIA GeForce RTX 4090 24 GB, driver 580.178.04; Jittor 2.0.2 (fork `8ba6624df0f3372d4375a8d418f985c93cca9c45`, CUDA 13.0.88 pip wheels, sm_89); PyTorch 2.11.0+cu126; transformers 5.9.0; 2026-11-06; both backends ran one after the other inside the same Slurm GPU allocation.
+Measurement environment: NVIDIA GeForce RTX 4090 24 GB, driver 580.178.04; Jittor 2.0.2 (integration head `936ce50617a822e67bf83310f7adb57f5e3224f0`, CUDA 13.0.88 pip wheels, sm_89; same pinned run as the fair table below); PyTorch 2.11.0+cu126; transformers 5.9.0; 2026-11-06; both backends ran one after the other inside the same Slurm GPU allocation.
 
-In the default configuration Jittor is slower on 7 of 8 workloads by 1.03–1.92x; the only exception is Qwen3-0.6B prefill, where Jittor is 1.80x faster.
+In the default configuration Jittor is faster than eager PyTorch on the BERT/ViT/CLIP forwards and Qwen3 prefill (2.56–4.76x); it is 1.14–1.91x slower on the Whisper/T5 forwards and the BERT/ViT training steps.
 
-### Optimization: bypass the SDPA host readback and enable graph replay
+### Historical optimization: bypassing the SDPA host readback (pre-#19)
 
 Findings:
 
@@ -83,22 +83,9 @@ python tools/bench_cuda.py run --backend jittor --device cuda --workdir "$WORK" 
 python tools/bench_cuda.py run --backend jittor --device cuda --workdir "$WORK" --out "$WORK/jittor-eagerattn-replay" --warmup 10 --iterations 30 --attn-implementation eager --forward-no-cache --compile
 ```
 
-Results under the same eager-attention / no-cache configuration (automatic graph replay is already on for inference by default; `--compile` mainly affects training steps):
+Before #19, the jittor-compat SDPA wrapper read the causal mask back to the host on every forward, which made automatic graph replay refuse capture; the workaround was `attn_implementation="eager"` on both sides plus `use_cache=False` for encoder-decoder models. Its historical results on `8ba6624` (BERT 5.03x, ViT 4.75x, Whisper 7.60x, CLIP 5.15x, T5 7.41x, Qwen3 2.39x, all speedups over eager PyTorch) no longer represent the current pin. At `936ce50` the default SDPA path skips the host read while tracing, so both the table above and the pinned fair table below use the default configuration and no longer need the eager-attention/no-cache workaround.
 
-| Workload | Jittor (automatic replay) (ms) | Jittor + explicit replay (ms) | PyTorch eager (ms) | Explicit replay/PyTorch | Speedup |
-|---|---|---|---|---|---|
-| BERT classification forward | 0.295 | 0.270 | 1.356 | 0.20x | 5.03x |
-| ViT classification forward | 0.247 | 0.238 | 1.132 | 0.21x | 4.75x |
-| Whisper forward | 0.508 | 0.481 | 3.654 | 0.13x | 7.60x |
-| CLIP contrastive forward | 0.571 | 0.549 | 2.831 | 0.19x | 5.15x |
-| T5 forward | 0.586 | 0.572 | 4.239 | 0.14x | 7.41x |
-| Qwen3-0.6B prefill | 10.896 | 10.731 | 25.620 | 0.42x | 2.39x |
-
-Numerical checks: under the optimized configuration the five inference outputs agree with native PyTorch within the repository's existing CUDA L2 tolerance (atol 5e-3, rtol 2e-2); observed output max-abs differences were 1.1e-8–2.0e-6, and Jittor's replayed inference outputs are bit-identical to its own eager outputs. The training-step replay limitation is described below.
-
-Conclusion: with the optimization Jittor is faster than **eager** native PyTorch on the inference workloads (4.75–7.60x; this is not a like-for-like comparison with torch.compile) and on Qwen3 prefill (2.39x). This is an equivalent execution configuration of the same model, not reduced precision; the default table remains the out-of-the-box result, while the optimized table requires explicitly selecting the attention implementation, disabling the cache and enabling replay.
-
-Training-step graph replay was affected by a separate correctness issue: with the Jittor torch frontend's `torch.optim.AdamW`, `StepCapture`'s capture call applied the in-place update twice, so a four-step loss trajectory skipped one optimizer step. It reproduced with eager attention and on the unpatched core, so it is unrelated to the SDPA host readback. The Jittor training replay below uses the preview source that fixes it (uyzhang/jittor PR #22: run the post-capture sync only when a root still lacks materialized storage); before that fix, training replay numbers must not be reported.
+Training-step replay had a separate StepCapture double-update issue (the AdamW in-place update was applied twice), fixed in #22; the training row at the current pin uses that fix and its four-step trajectory matches eager.
 
 ### Like-for-like comparison with torch.compile
 
