@@ -130,3 +130,23 @@ J/T 比值（>1 表示 Jittor 更慢）：
 编译确认：每个 torch.compile 用例都记录 `frames_ok > 0` 与 Triton kernel 数（例如 BERT 推理 frames=1 / 40 kernels；BERT 训练 frames=28 / 216 kernels，4 个 graph break；T5 frames=5 / 216 kernels，3 个 graph break），没有 eager 静默回退。Jittor 重放在 BERT/ViT/CLIP/Qwen3 推理中实际发生（`jit_replay.stats.replayed > 0`、`refused` 为空）；训练步的 StepCapture 重放由耗时（BERT 0.597 / ViT 0.575 ms，对 eager 4.024 / 3.601 ms）以及核心回归测试 `compat/tests/torch/test_step_capture_optimizer.py`（断言 captured 轨迹与 eager 一致且 `replayed >= 2`）确认；Whisper/T5 因返回 `EncoderDecoderCache` 无法重放，`refused` 原因逐用例记录。ViT 训练在 `torch.compile(mode="reduce-overhead")` 下不可运行：上游 CUDA-graph 输出复用错误（`accessing tensor output of CUDAGraphs that has been overwritten`），即使每次调用前执行 `torch.compiler.cudagraph_mark_step_begin()` 仍会触发；该单元格记为 N/A，ViT 训练的同配置参考使用 `torch.compile` default。
 
 结论（同类比较）：此前“快 4.75–7.60 倍”是与 **eager** PyTorch 的比值。与 `torch.compile(reduce-overhead)` 相比，ViT 推理基本持平（默认 0.99x；`--compile` 0.92x，Jittor 快 1.09x）；BERT 推理默认慢 1.07x、`--compile` 基本持平（1.01x）；CLIP 慢 1.26–1.33x；Qwen3 慢 1.51–1.53x；Whisper 慢约 4.7x；T5 慢约 11.2–11.3x。训练方面，Jittor `--compile` 比 `torch.compile` default 快 4.8–5.0x（0.21x/0.20x），比 `torch.compile(reduce-overhead)` 在 BERT 训练快 1.47x（0.68x；ViT 的 reduce-overhead 参考不可运行）。默认 Jittor 对 `torch.compile` default 在 BERT/ViT/CLIP 推理上快 2.1–2.9x（0.45x/0.35x/0.47x），但训练慢 2.4–2.7x，Qwen3 慢 1.26x。表中 `J--compile/eager` 列保留训练重放的 eager 比值（BERT/ViT 6.7x/6.25x），仅用于标注，不作为同类比较结论。
+
+### 前向不返回 cache：encoder-decoder 推理
+
+Whisper/T5 默认返回 `EncoderDecoderCache`，Jittor 的图重放无法重建这个对象，因此默认配置下只能走 eager。只做前向推理时 cache 输出没有被使用；两侧都传 `use_cache=False` 后，语义与 logits 不变，但 Jittor 可以重放。
+
+测量沿用同一 oracle 权重/输入/容差与 10 次预热 + 30 次同步迭代；两侧使用相同的 `use_cache=False` 配置。
+
+| 工作负载 | Jittor 默认 | Jittor --compile | PyTorch eager | torch.compile default | torch.compile reduce-overhead |
+|---|---:|---:|---:|---:|---:|
+| Whisper 前向 | 0.486 | 0.440 | 3.596 | 1.384 | 0.423 |
+| T5 前向 | 0.613 | 0.590 | 4.913 | 1.323 | 0.422 |
+
+J/T 比值（>1 表示 Jittor 更慢）：
+
+| 工作负载 | J默认/eager | J--compile/eager | J默认/torch.compile default | J默认/torch.compile reduce-overhead | J--compile/torch.compile default | J--compile/torch.compile reduce-overhead |
+|---|---|---|---|---|---|---|
+| Whisper 前向 | 0.14x | 0.12x | 0.35x | 1.15x | 0.32x | 1.04x |
+| T5 前向 | 0.12x | 0.12x | 0.46x | 1.45x | 0.45x | 1.40x |
+
+结论：关闭未使用的 cache 返回后，Jittor 重放生效，Whisper/T5 对 `torch.compile(reduce-overhead)` 的差距从默认表的 4.69x/11.30x 收窄到 1.15x/1.45x（`--compile` 为 1.04x/1.40x）；对 `torch.compile default` 快 2.2–3.1x，对 eager PyTorch 快约 7.4–8.3x。它仍没有超过 CUDA-graph 的 reduce-overhead（T5 慢 1.40x）。默认表（返回 cache）仍是框架默认行为；本节是前向推理的应用级选择，两侧配置一致。
