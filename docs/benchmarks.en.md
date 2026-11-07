@@ -130,3 +130,23 @@ J/T ratios (>1 means Jittor is slower):
 Compilation evidence: every torch.compile case records `frames_ok > 0` and a Triton kernel count (for example BERT inference frames=1 / 40 kernels; BERT training frames=28 / 216 kernels with 4 graph breaks; T5 frames=5 / 216 kernels with 3 graph breaks); no case silently fell back to eager. Jittor replay actually engaged for BERT/ViT/CLIP/Qwen3 inference (`jit_replay.stats.replayed > 0`, `refused` empty); the training-step StepCapture replay is confirmed by the timings (BERT 0.597 / ViT 0.575 ms against eager 4.024 / 3.601 ms) and by the core regression test `compat/tests/torch/test_step_capture_optimizer.py` (asserts the captured trajectory matches eager and `replayed >= 2`); Whisper/T5 cannot replay because they return `EncoderDecoderCache`, and the refusal reason is recorded per case. ViT training under `torch.compile(mode="reduce-overhead")` is not runnable: it hits an upstream CUDA-graph output-reuse error (`accessing tensor output of CUDAGraphs that has been overwritten`) even with `torch.compiler.cudagraph_mark_step_begin()` before every call, so that cell is N/A and the ViT training reference uses `torch.compile` default.
 
 Conclusion (like-for-like): the earlier "4.75–7.60x faster" figures compared Jittor with **eager** PyTorch. Against `torch.compile(reduce-overhead)`, ViT inference is at parity (0.99x default; 0.92x with `--compile`, Jittor 1.09x faster); BERT inference is 1.07x slower by default and at parity with `--compile` (1.01x); CLIP is 1.26–1.33x slower, Qwen3 1.51–1.53x slower, Whisper about 4.7x slower and T5 about 11.2–11.3x slower. For training, Jittor `--compile` is 4.8–5.0x faster than `torch.compile` default (0.21x/0.20x) and 1.47x faster than `torch.compile(reduce-overhead)` on BERT (0.68x; the ViT reduce-overhead reference is not runnable). Jittor default is 2.1–2.9x faster than `torch.compile` default on BERT/ViT/CLIP inference (0.45x/0.35x/0.47x), but 2.4–2.7x slower on training and 1.26x slower on Qwen3. The `J --compile/eager` column keeps the eager training ratios (BERT/ViT 6.7x/6.25x) for labeling only; it is not a like-for-like conclusion.
+
+### Forward-only inference without returning the cache
+
+Whisper/T5 return an `EncoderDecoderCache` by default, which Jittor's graph replay cannot rebuild, so the default configuration runs eagerly. A forward-only benchmark never uses that cache output; passing `use_cache=False` on both sides keeps the logits unchanged while letting Jittor replay.
+
+Same oracle weights/inputs/tolerances, 10 warmup + 30 synchronized iterations, and the same `use_cache=False` configuration on both sides.
+
+| Workload | Jittor default | Jittor --compile | PyTorch eager | torch.compile default | torch.compile reduce-overhead |
+|---|---:|---:|---:|---:|---:|
+| Whisper forward | 0.486 | 0.440 | 3.596 | 1.384 | 0.423 |
+| T5 forward | 0.613 | 0.590 | 4.913 | 1.323 | 0.422 |
+
+J/T ratios (>1 means Jittor is slower):
+
+| Workload | J default/eager | J --compile/eager | J default/torch.compile default | J default/torch.compile reduce-overhead | J --compile/torch.compile default | J --compile/torch.compile reduce-overhead |
+|---|---|---|---|---|---|---|
+| Whisper forward | 0.14x | 0.12x | 0.35x | 1.15x | 0.32x | 1.04x |
+| T5 forward | 0.12x | 0.12x | 0.46x | 1.45x | 0.45x | 1.40x |
+
+Conclusion: after dropping the unused cache return, Jittor replay engages and the Whisper/T5 gap against `torch.compile(reduce-overhead)` shrinks from 4.69x/11.30x in the default table to 1.15x/1.45x (1.04x/1.40x with `--compile`); Jittor is 2.2–3.1x faster than `torch.compile default` and about 7.4–8.3x faster than eager PyTorch. It still does not beat the CUDA-graph reduce-overhead path (T5 remains 1.40x slower). The default table (cache returned) remains the framework default; this is an application-level choice for forward-only inference with the same configuration on both sides.
