@@ -1,6 +1,6 @@
 {
   "jittor": {
-    "commit": "c540b4bae153b036ed5fec8736b685ebaaf84c69",
+    "commit": "3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df",
     "files": {
       "__init__.py": "f0e0ca442a7f4c6daa6dcb01ae510b47171c8111c5df36f8d6a65a67b48ecf84",
       "__init__.pyi": "ec555481ece40893ec610d6599944380c279373740626721326dee4f0f22ed20",
@@ -1191,7 +1191,7 @@
     }
   },
   "jittor-compat": {
-    "commit": "c540b4bae153b036ed5fec8736b685ebaaf84c69",
+    "commit": "3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df",
     "files": {
       "__init__.py": "47970d6ecfa5b44aec048a42fa76163e44859e9d1a41860e4b7afc6c3b377a43",
       "_aliases.py": "4daadba7e2e2d134cc92b3b679de50abc465f9db066426c92b67c867c0feb58b",
@@ -1249,7 +1249,7 @@
       "shim/cpp_extension/src/jtorch_aten.cu": "1d941d3f79c8d7dba06b081960f74069c7bf1da0bb300beb2ed8b4c006565b82",
       "shim/cpp_extension/torch_utils.py": "8180b00a3687b4e1b3deb42b1b1955d6d1329bcfc27d8ff4913e5f35a4347c1a",
       "shim/deploy.py": "f335215868583920da4e933dccd6a1df6bb2409c9e9d90d9660d72bc1ba316da",
-      "shim/discovery.py": "f50aabba6ed46b03e2159759f7755bf97f5e0944a24daa1a27f4d5694093a34a",
+      "shim/discovery.py": "e55e0c0f42173afecc8e16224da74e877b1a75764725f0fcc7755f796d3488e6",
       "shim/extensions/__init__.py": "d7339310539ff9dcd8844a056e67660ecd9f7671c1068b20155a5edb436d3134",
       "shim/extensions/readonly.py": "c88a09adf86487481b2beb295cc235c4ea2cffe372e212af91479832b31a5a6d",
       "shim/preflight.py": "8ffe339102f127e03a2917fffe5854e872a13397010999ea09b887a509811ac4",
