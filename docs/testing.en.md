@@ -61,3 +61,30 @@ These controlled cases validate private adapter and tooling boundaries only.
 `bounded_pass` means the recorded nodes passed their official assertions.
 
 The selected CPU recipe covers nine ModelOutput construction/indexing/dictionary and PyTree registration/serialization nodes. The export-serialization node retains the upstream `@unittest.skip("CPU OOM")`; model inference and training use separate test selections.
+
+## Trainer lifecycle and fresh-process resume
+
+`tools/run_trainer.py` owns the full Trainer validation. `lifecycle` runs training, evaluation, callbacks and Safetensors save/reload; `resume` provides initialization, continuous training, interrupted training and fresh-process continuation. The default is a complete tiny BERT; `--peft` selects a separate optional extension. Independent runtimes share initial weights and compare gradients, parameters, optimizer/scheduler state and sample order. The runner checks installed packages, framework source locks and zero fallback before and after execution, recording identity in `report.json`.
+
+```bash
+python tools/run_trainer.py lifecycle run --runtime torch --device cpu --output-dir "$STATE/reference" --weights-out "$STATE/initial.npz" --base-weights-out "$STATE/base.npz"
+python tools/run_trainer.py lifecycle run --runtime jittor --device cpu --output-dir "$STATE/candidate" --weights "$STATE/initial.npz" --base-weights "$STATE/base.npz"
+python tools/run_trainer.py lifecycle compare --left "$STATE/reference/result.npz" --right "$STATE/candidate/result.npz"
+python tools/run_trainer.py resume run --help
+```
+
+For CUDA, use independent interpreters within the same allocation and change `--device` to `cuda`. The historical 4.56.2 replay retains an environment separate from the default 5.9.0 cases. Framework wheels can be built outside the checkout from the pinned Git revision; replay verifies the wheel receipt, installed bytes and Git-derived runtime locks. A filename or path alone is not source proof.
+
+Same-backend fresh-process resume comparisons require exact sample order, integer/boolean/RNG state, scheduler state and optimizer step counters. CPU floating trajectories are exact; CUDA float32 parameters, gradients and floating optimizer state use `atol=1e-7, rtol=1e-6` for parallel-reduction roundoff. The comparison CLI still defaults to zero tolerance, so the CUDA budget must be explicit; retain the original zero-tolerance diagnostic.
+
+The optional `--stateful-dataloader` uses this repository’s explicit `jittor_transformers.trainer_stateful` subclass. It retains the original Transformers 4.56.2 / Accelerate 1.10.1 guards, single-process requirement and first-epoch checkpoint bounds. Default 5.9.0 trajectories leave this option disabled. Controlled contracts are covered; the real torchdata end-to-end trajectory has not been revalidated for this migration.
+
+The migration accepts CUDA training protocols and fresh-process resume under `CUDA_LAUNCH_BLOCKING=1`. Original asynchronous over-budget records remain separate and do not grant asynchronous resume acceptance.
+
+Default 5.9.0 CUDA official nodes are also accepted with `CUDA_LAUNCH_BLOCKING=1`, retaining the original upstream assertions and running an independent native control with the same profile. Two asynchronous candidate suite runs failed only the DETR determinism node, while isolated probes passed; the cause remains unresolved and that asynchronous combination is not accepted. External invocation receipts and the versioned validation-profile summary bind the actual commands, environment and report hashes.
+
+## Public host-only CI dependency
+
+The push/PR host job installs `requirements/host-frontend.txt` with archive hash verification, then checks `support/host-frontend.json` using `tools/check_host_frontend.py`. This published frontend provides registration/transaction helpers whose six recorded files are byte-identical to the numerical integration pin. Host tests load these helpers in controlled fixtures without importing the native runtime. The runtime dependencies and CPU/CUDA evidence remain bound to `compatibility.json`; the host profile does not grant device acceptance. Runtime replay still needs the matching local core/compat wheel delivery while that core commit is unpublished.
+
+The [prior-framework evidence archive](../support/prior-framework-evidence.json) retains upstream main's additional Ascend records with their original core pins and results-file hash. They require a new run on the current pin before granting current-device acceptance.

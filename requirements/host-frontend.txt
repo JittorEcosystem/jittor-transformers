@@ -1,0 +1,2 @@
+# Public host-only helpers; numerical runtime pins remain in compatibility.json.
+jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5#subdirectory=compat --hash=sha256:5eddfbe556f3646811d5c539cd5664ba26295146a3134eccc590a24b7e0bd31a

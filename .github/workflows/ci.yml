@@ -11,8 +11,10 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install pytest==7.4.4 numpy==1.26.4 build setuptools wheel
-      - name: Install pinned frontend without importing native runtime
-        run: python -m pip install --no-deps 'jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf#subdirectory=compat'
+      - name: Install and verify public host-only frontend
+        run: |
+          python -m pip install --no-deps --require-hashes -r requirements/host-frontend.txt
+          python tools/check_host_frontend.py
       - run: python tools/upstream_inventory.py
       - run: python tools/support_matrix.py
       - run: python tools/run_host_tests.py

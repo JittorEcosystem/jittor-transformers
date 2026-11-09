@@ -36,3 +36,7 @@ Unverified scenarios can be added using the template and `python tools/support_m
 The key insertion order in `tasks.json` is the sole manual task priority: unit tests first, then core workflows, extensions, scaling and specialized tasks. Both languages and both pages follow it. Place new tasks explicitly; do not sort by name or validation status.
 
 Group tasks by concrete workflow and keep same-task variants together; flat upstream examples use a real representative file. The order in `tasks.json` runs from common core tasks through extensions and scaling to specialized scenarios.
+
+## Evidence on earlier framework revisions
+
+[Prior framework evidence](prior-framework-evidence.json) preserves the new or updated curated records relative to the common ancestor, the original configuration, and the original results-file hash from the upstream main commit integrated here. The extra Ascend results bind those earlier core revisions. Current support pages retain the tested CPU/CUDA integration pin; the archived results do not grant acceptance on the current pin. Re-run the affected device workload before importing them as current evidence.

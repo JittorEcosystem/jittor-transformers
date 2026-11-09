@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "purpose": "host-contracts-only",
+  "repository": "https://github.com/Jittor/jittor",
+  "commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
+  "runtime_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+  "archive_sha256": "5eddfbe556f3646811d5c539cd5664ba26295146a3134eccc590a24b7e0bd31a",
+  "files_sha256": {
+    "module_patcher.py": "c443682048b034ece19908b3368531f363d115d1a519689eaf918c0f58463d7c",
+    "_entry_points.py": "052ec7f7bd94605b05cc605f320e289a465c0d5e85a3881b1356b084a087a842",
+    "diagnostics.py": "59e998921bacb1dd86f57fc56ec0b302ddf48653ea928748bca3855524ffbcf0",
+    "transaction.py": "0cf7dc7d1c1eb961907dd83ec51d7020983bf58488c9127c98157d700f29a275",
+    "__init__.py": "47970d6ecfa5b44aec048a42fa76163e44859e9d1a41860e4b7afc6c3b377a43",
+    "_aliases.py": "4daadba7e2e2d134cc92b3b679de50abc465f9db066426c92b67c867c0feb58b"
+  },
+  "boundary": "The listed host registration helpers are byte-identical at both commits. This profile does not execute or validate the public commit numerical runtime."
+}
