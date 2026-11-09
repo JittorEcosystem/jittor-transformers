@@ -61,3 +61,16 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 `bounded_pass` 表示记录中的节点通过其官方断言。
 
 当前 CPU 配方覆盖 ModelOutput 构造、索引、字典行为及 PyTree 注册/序列化共九个节点。导出序列化节点保留官方 `@unittest.skip("CPU OOM")`；模型推理与训练另选测试。
+
+## Trainer 训练与新进程恢复
+
+完整 Trainer 验收由本仓的 `tools/run_trainer.py` 维护，`lifecycle` 执行训练、评估、回调与 Safetensors 保存重载，`resume` 执行初始化、连续训练、分段训练及新进程恢复。默认使用完整 BERT 小配置；`--peft` 是独立的可选扩展。两端使用相同初始权重并分别比较梯度、参数、优化器、scheduler 和样本顺序。执行器在运行前后检查安装包、框架源码锁和零 fallback，并将身份写入 `report.json`。
+
+```bash
+python tools/run_trainer.py lifecycle run --runtime torch --device cpu --output-dir "$STATE/reference" --weights-out "$STATE/initial.npz" --base-weights-out "$STATE/base.npz"
+python tools/run_trainer.py lifecycle run --runtime jittor --device cpu --output-dir "$STATE/candidate" --weights "$STATE/initial.npz" --base-weights "$STATE/base.npz"
+python tools/run_trainer.py lifecycle compare --left "$STATE/reference/result.npz" --right "$STATE/candidate/result.npz"
+python tools/run_trainer.py resume run --help
+```
+
+CUDA 使用同一分配内的独立解释器，将 `--device` 改为 `cuda`。历史 4.56.2 完整回放与默认 5.9.0 场景保持各自独立的依赖环境。框架 wheel 可由固定 Git 提交在仓外构建；回放同时核验 wheel 收据、实际字节及 Git 派生的运行时锁，文件名或路径不能单独证明源码身份。

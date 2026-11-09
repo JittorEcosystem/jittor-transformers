@@ -61,3 +61,16 @@ These controlled cases validate private adapter and tooling boundaries only.
 `bounded_pass` means the recorded nodes passed their official assertions.
 
 The selected CPU recipe covers nine ModelOutput construction/indexing/dictionary and PyTree registration/serialization nodes. The export-serialization node retains the upstream `@unittest.skip("CPU OOM")`; model inference and training use separate test selections.
+
+## Trainer lifecycle and fresh-process resume
+
+`tools/run_trainer.py` owns the full Trainer validation. `lifecycle` runs training, evaluation, callbacks and Safetensors save/reload; `resume` provides initialization, continuous training, interrupted training and fresh-process continuation. The default is a complete tiny BERT; `--peft` selects a separate optional extension. Independent runtimes share initial weights and compare gradients, parameters, optimizer/scheduler state and sample order. The runner checks installed packages, framework source locks and zero fallback before and after execution, recording identity in `report.json`.
+
+```bash
+python tools/run_trainer.py lifecycle run --runtime torch --device cpu --output-dir "$STATE/reference" --weights-out "$STATE/initial.npz" --base-weights-out "$STATE/base.npz"
+python tools/run_trainer.py lifecycle run --runtime jittor --device cpu --output-dir "$STATE/candidate" --weights "$STATE/initial.npz" --base-weights "$STATE/base.npz"
+python tools/run_trainer.py lifecycle compare --left "$STATE/reference/result.npz" --right "$STATE/candidate/result.npz"
+python tools/run_trainer.py resume run --help
+```
+
+For CUDA, use independent interpreters within the same allocation and change `--device` to `cuda`. The historical 4.56.2 replay retains an environment separate from the default 5.9.0 cases. Framework wheels can be built outside the checkout from the pinned Git revision; replay verifies the wheel receipt, installed bytes and Git-derived runtime locks. A filename or path alone is not source proof.
