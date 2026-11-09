@@ -1,6 +1,6 @@
 {
   "jittor": {
-    "commit": "dd2ef751faf8ab422eed52d82bc45258830c4a4c",
+    "commit": "539c76133a58740654b12245f807682f19b9076d",
     "files": {
       "__init__.py": "3112fdbe6e40460a3879901818b420eabdbeb4e5a6b4694ca8a76f56504333a1",
       "__init__.pyi": "801a662dbdf44566c196794d909446e0542ca7c6dce61eeab199b6e6d9bbcfd7",
@@ -1194,7 +1194,7 @@
     }
   },
   "jittor-compat": {
-    "commit": "dd2ef751faf8ab422eed52d82bc45258830c4a4c",
+    "commit": "539c76133a58740654b12245f807682f19b9076d",
     "files": {
       "__init__.py": "47970d6ecfa5b44aec048a42fa76163e44859e9d1a41860e4b7afc6c3b377a43",
       "_aliases.py": "4daadba7e2e2d134cc92b3b679de50abc465f9db066426c92b67c867c0feb58b",
@@ -1327,7 +1327,7 @@
       "torch/installers/cuda/__init__.py": "86a4f521482159f8dccb6615b858cf262539c7febd89f10e10260180444bb711",
       "torch/installers/cuda/api.py": "f3f75a64346d0854a053df69bb6ccdf6229aeacf5007f6b8b527e7bfdc67d8eb",
       "torch/installers/cuda/bindings.py": "0e614b77bbae9230f4a73819c64f48c4d54a80391c3699055d426656eb3abbe0",
-      "torch/installers/data.py": "88ec5ae2748d5ab92fa2e266b8a987e0e610b5480d327d690a8d0ccf634b8073",
+      "torch/installers/data.py": "51d4a0bf6aab530ec7dee0e3fb3eb9e1f76a9ae0c2a2fbb6c9406d2e83f77c83",
       "torch/installers/distributed.py": "cf8d845676cc225ad5a528a3d328c1846a220a3e23c75ec416ac1660cb4de266",
       "torch/installers/distributions.py": "f6f81d2e2c04693935d90a1b7a4adb31e88cf18d7d4cccb73ed56812bee34e9d",
       "torch/installers/export.py": "a39558ac425218edbd24045f1f1dd5e0511dd9e8a64824e458b15b4929447510",
