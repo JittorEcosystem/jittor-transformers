@@ -12,7 +12,7 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install pytest==7.4.4 numpy==1.26.4 build setuptools wheel
       - name: Install pinned frontend without importing native runtime
-        run: python -m pip install --no-deps 'jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf#subdirectory=compat'
+        run: python -m pip install --no-deps 'jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/367faf24d1021b0192625b6d04f6de22ad89b409#subdirectory=compat'
       - run: python tools/upstream_inventory.py
       - run: python tools/support_matrix.py
       - run: python tools/run_host_tests.py

@@ -9,15 +9,15 @@
 | 组件 | 配套版本 |
 |---|---|
 | Transformers | 5.9.0 |
-| Jittor core | 2.0.2 / `3b47a65`（uyzhang/jittor 集成分支） |
-| jittor-compat | 2.0.2 / `3b47a65`（uyzhang/jittor 集成分支） |
+| Jittor core | 2.0.2 / `367faf24d102`（本地集成提交） |
+| jittor-compat | 2.0.2 / `367faf24d102`（本地集成提交） |
 | 本 adapter | 2.0.0.dev1 （开发版） |
 
-已通过 **132 项 host 契约与工具测试**；官方 CPU 节点证据覆盖 **9 项 ModelOutput/PyTree 单测**与 **18 项示例任务**的代表性官方测试（仅限所列节点），另有量化、连续批处理与模拟 XLA 示例的 L1 workflow 证据（XLA 行为 **APPROXIMATE** 的 Jittor torch_xla 模拟，并非 TPU/XLA；官方 torch_xla wheel 依赖 libtorch，未使用）；CUDA（RTX 4090）覆盖相同的单测、18 项示例任务、模拟 XLA workflow、官方分布式训练示例的双 rank NCCL 点对点 workflow，以及官方 context_parallel 示例的单 rank 与双 rank workflow（CP 为 **APPROXIMATE** 的序列分片 + K/V all-gather 实现，并非 ring attention；双 rank 运行完成前向、反向与 `optimizer.step`，两个 rank 的 logits 均为 `[1,64,151936]`；torch.fx、NCCL send/recv 与 CP 来自集成 fork）。[功能与芯片支持](docs/support.md) 将单测汇总为一行，与可执行示例并列。
+当前验收以[支持表](docs/support.md)和[验证记录](docs/validation.md)中绑定当前源码的记录为准。本仓维护私有自定义算子注册及 Trainer 训练、保存和新进程恢复流程。[历史记录](https://github.com/JittorEcosystem/jittor-transformers/blob/0e6a6138607642a7925efdff16a030712ea72d53/support/results.json) 保留原框架与硬件身份，当前提交仅授予已经重新执行的范围。
 
 ## 开始使用
 
-1. 按[安装与使用](docs/quickstart.md)安装配套依赖并启用 Jittor 前端。框架依赖自动安装，无需手动补丁。
+1. 按[安装与使用](docs/quickstart.md)安装配套依赖并启用 Jittor 前端。本地交付请使用该页的 wheel 安装步骤。
 2. 参考[固定版本的官方教程](docs/upstream-guide.md)与本仓最小示例，保持官方 API。
 3. 确认功能边界后，按[测速指南](docs/benchmarks.md)测量常用任务。
 
