@@ -236,7 +236,7 @@ def _run(args):
 
             trainer_base = Trainer
             if args.stateful_dataloader:
-                from jittor_adapters.trainer_stateful import stateful_trainer_class
+                from jittor_transformers.trainer_stateful import stateful_trainer_class
 
                 trainer_base = stateful_trainer_class()
 

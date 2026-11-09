@@ -76,3 +76,7 @@ python tools/run_trainer.py resume run --help
 For CUDA, use independent interpreters within the same allocation and change `--device` to `cuda`. The historical 4.56.2 replay retains an environment separate from the default 5.9.0 cases. Framework wheels can be built outside the checkout from the pinned Git revision; replay verifies the wheel receipt, installed bytes and Git-derived runtime locks. A filename or path alone is not source proof.
 
 Same-backend fresh-process resume comparisons require exact sample order, integer/boolean/RNG state, scheduler state and optimizer step counters. CPU floating trajectories are exact; CUDA float32 parameters, gradients and floating optimizer state use `atol=1e-7, rtol=1e-6` for parallel-reduction roundoff. The comparison CLI still defaults to zero tolerance, so the CUDA budget must be explicit; retain the original zero-tolerance diagnostic.
+
+The optional `--stateful-dataloader` uses this repository’s explicit `jittor_transformers.trainer_stateful` subclass. It retains the original Transformers 4.56.2 / Accelerate 1.10.1 guards, single-process requirement and first-epoch checkpoint bounds. Default 5.9.0 trajectories leave this option disabled. Controlled contracts are covered; the real torchdata end-to-end trajectory has not been revalidated for this migration.
+
+The migration accepts CUDA training protocols and fresh-process resume under `CUDA_LAUNCH_BLOCKING=1`. Original asynchronous over-budget records remain separate and do not grant asynchronous resume acceptance.
