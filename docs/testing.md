@@ -74,3 +74,5 @@ python tools/run_trainer.py resume run --help
 ```
 
 CUDA 使用同一分配内的独立解释器，将 `--device` 改为 `cuda`。历史 4.56.2 完整回放与默认 5.9.0 场景保持各自独立的依赖环境。框架 wheel 可由固定 Git 提交在仓外构建；回放同时核验 wheel 收据、实际字节及 Git 派生的运行时锁，文件名或路径不能单独证明源码身份。
+
+同后端的新进程恢复比较中，样本顺序、整数/布尔/RNG 状态、scheduler 状态与 optimizer step 计数要求精确一致。CPU 浮点轨迹要求精确一致；CUDA float32 的参数、梯度和优化器浮点轨迹使用 `atol=1e-7, rtol=1e-6`，以覆盖并行归约的舍入差异。比较命令默认仍为零容差，CUDA 预算必须显式传入；原始零容差诊断保留。
