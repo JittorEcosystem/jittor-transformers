@@ -17,7 +17,7 @@
 | CPU | official:test:tests/utils/test_model_output.py; level: L2; scope: Declared representative scope: official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 936ce50617a822e67bf83310f7adb57f5e3224f0 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #19 and #22). Device: AMD EPYC 9554 64-Core Processor via Slurm.; test_nodes: tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-utils-test-model-output-py-cpu) · [L2 对比](#execution-l2-official-test-tests-utils-test-model-output-py-cpu) | 其他配置 |
 | NVIDIA / CUDA | official:test:tests/utils/test_model_output.py; scope: Declared representative scope: official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 936ce50617a822e67bf83310f7adb57f5e3224f0 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #19 and #22). Device: NVIDIA GeForce RTX 4090 via Slurm.; test_nodes: tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-test-tests-utils-test-model-output-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| Ascend | official:test:tests/utils/test_model_output.py; test_nodes: tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree; hardware: Ascend 910B3 | 验证 | [执行摘要](#execution-official-test-tests-utils-test-model-output-py-ascend) | 其他配置 |
 
 <a id="examples-pytorch-text-generation"></a>
 
@@ -1539,6 +1539,40 @@
 - `tests/utils/test_model_output.py::ModelOutputTester::test_set_keys`
 - `tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree`
 
+<a id="execution-official-test-tests-utils-test-model-output-py-ascend"></a>
+
+### official:test:tests/utils/test_model_output.py:ascend
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 9 |
+| call_results | passed: 9 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 1.26.4; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; pytest: 9.2.0; pytest-xdist: 3.8.0; pytest-env: 1.8.5; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 936ce50617a822e67bf83310f7adb57f5e3224f0 |
+| compat_source_commit | 936ce50617a822e67bf83310f7adb57f5e3224f0 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_set_keys`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree`
+
 <a id="execution-l2-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cpu"></a>
 
 ### l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu
@@ -2774,7 +2808,7 @@
 
 已记录 Host：132 项通过、0 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。
 
-官方候选端记录：38 份；记录内节点执行数：54。
+官方候选端记录：39 份；记录内节点执行数：63。
 
 仅原生参考：9 个官方节点通过。
 

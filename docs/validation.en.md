@@ -17,7 +17,7 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 | CPU | official:test:tests/utils/test_model_output.py; level: L2; scope: Declared representative scope: official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 936ce50617a822e67bf83310f7adb57f5e3224f0 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #19 and #22). Device: AMD EPYC 9554 64-Core Processor via Slurm.; test_nodes: tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree; hardware: AMD EPYC 9554 64-Core Processor | Verified | [Execution summary](#execution-official-test-tests-utils-test-model-output-py-cpu) · [L2 comparison](#execution-l2-official-test-tests-utils-test-model-output-py-cpu) | Other configurations |
 | NVIDIA / CUDA | official:test:tests/utils/test_model_output.py; scope: Declared representative scope: official node(s) tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree. Runtime pin: integration fork uyzhang/jittor 2.0-refactor-zy at 936ce50617a822e67bf83310f7adb57f5e3224f0 (includes Jittor/jittor#18064, #18071, #18072, #18078, #18084 and uyzhang/jittor#11 through #19 and #22). Device: NVIDIA GeForce RTX 4090 via Slurm.; test_nodes: tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-test-tests-utils-test-model-output-py-cuda) | Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
-| Ascend | No configuration recorded | Unverified | — | All configurations unverified |
+| Ascend | official:test:tests/utils/test_model_output.py; test_nodes: tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties, tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices, tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict, tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator, tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes, tests/utils/test_model_output.py::ModelOutputTester::test_set_keys, tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree; hardware: Ascend 910B3 | Verified | [Execution summary](#execution-official-test-tests-utils-test-model-output-py-ascend) | Other configurations |
 
 <a id="examples-pytorch-text-generation"></a>
 
@@ -1539,6 +1539,40 @@ Original selected nodes:
 - `tests/utils/test_model_output.py::ModelOutputTester::test_set_keys`
 - `tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree`
 
+<a id="execution-official-test-tests-utils-test-model-output-py-ascend"></a>
+
+### official:test:tests/utils/test_model_output.py:ascend
+
+| Field | Recorded value |
+|---|---|
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 9 |
+| call_results | passed: 9 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 1.26.4; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; pytest: 9.2.0; pytest-xdist: 3.8.0; pytest-env: 1.8.5; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | 936ce50617a822e67bf83310f7adb57f5e3224f0 |
+| compat_source_commit | 936ce50617a822e67bf83310f7adb57f5e3224f0 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+Original selected nodes:
+
+- `tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_set_keys`
+- `tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree`
+
 <a id="execution-l2-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cpu"></a>
 
 ### l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu
@@ -2774,7 +2808,7 @@ Original selected nodes:
 
 Recorded host: 132 passed, 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only; no numerical or device acceptance.
 
-Official candidate records: 38; recorded node executions: 54.
+Official candidate records: 39; recorded node executions: 63.
 
 Native reference only: 9 official nodes passed.
 

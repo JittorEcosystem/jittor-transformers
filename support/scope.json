@@ -29476,7 +29476,20 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:test:tests/utils/test_model_output.py:ascend",
+          "hardware": "Ascend 910B3",
+          "test_nodes": [
+            "tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_set_keys",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree"
+          ]
         }
       },
       "id": "official:test:tests/utils/test_model_output.py",
