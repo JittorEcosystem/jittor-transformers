@@ -9,6 +9,10 @@ import framework_identity
 
 DEVICES=('cpu','cuda','rocm','ascend')
 
+TENSOR_DEVICES={'ascend':'npu'}
+def tensor_device_matches(value,device):
+    return bool(value) and value.split(':')[0]==TENSOR_DEVICES.get(device,device)
+
 def validate_evidence(record, case, device, lock):
     if record.get('backend')!='jittor' or record.get('device')!=device:
         raise ValueError('evidence backend/device differs from claim')
@@ -30,7 +34,7 @@ def validate_evidence(record, case, device, lock):
     expected={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/config['module']).rglob('*.py')}
     if record.get('runtime_files_sha256')!=expected:
         raise ValueError('integration source hashes differ')
-    if record.get('tensor_device','').split(':')[0]!=device or not record.get('hardware'):
+    if not tensor_device_matches(record.get('tensor_device',''),device) or not record.get('hardware'):
         raise ValueError('measured device or hardware identity differs')
     if record.get('exit_code')!=0 or record.get('collection_errors'):
         raise ValueError('evidence did not complete successfully')

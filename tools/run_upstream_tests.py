@@ -38,7 +38,7 @@ def has_passing_call(reports):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--backend', choices=['jittor','torch'], required=True)
-    parser.add_argument('--device', choices=['cpu','cuda'], default='cpu')
+    parser.add_argument('--device', choices=['cpu','cuda','ascend'], default='cpu')
     parser.add_argument('--suite', default='smoke')
     parser.add_argument('--evidence', required=True)
     parser.add_argument('nodes', nargs='*', help='optional original tests/... paths or pytest node IDs')
@@ -58,7 +58,8 @@ def main():
     os.environ['PYTEST_DISABLE_PLUGIN_AUTOLOAD']='1'
     os.environ.pop('PYTEST_ADDOPTS',None)
     os.environ.pop('PYTEST_PLUGINS',None)
-    os.environ['TRANSFORMERS_TEST_DEVICE']={'ascend':'npu','rocm':'cuda'}.get(args.device,args.device)
+    # The Torch API names the ACL-backed NPU ``cuda``; the shim maps it to npu.
+    os.environ['TRANSFORMERS_TEST_DEVICE']={'ascend':'cuda','rocm':'cuda'}.get(args.device,args.device)
     record=dict(schema_version=1, requested_backend=args.backend, requested_device=args.device,
                 upstream_commit=lock['commit'], nodes=nodes)
     evidence=Evidence()

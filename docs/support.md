@@ -10,7 +10,7 @@
 
 | 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
-| [单测](testing.md) | [验证](validation.md#unit-tests) | [验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
+| [单测](testing.md) | [验证](validation.md#unit-tests) | [验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [验证](validation.md#unit-tests) |
 | [文本生成](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/text-generation) | [验证](validation.md#examples-pytorch-text-generation) | [验证](validation.md#examples-pytorch-text-generation) | [未验证](validation.md#examples-pytorch-text-generation) | [未验证](validation.md#examples-pytorch-text-generation) |
 | [语言模型训练](https://github.com/huggingface/transformers/tree/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/language-modeling) | [验证](validation.md#examples-pytorch-language-modeling) | [验证](validation.md#examples-pytorch-language-modeling) | [未验证](validation.md#examples-pytorch-language-modeling) | [未验证](validation.md#examples-pytorch-language-modeling) |
 | [连续批处理推理](https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/examples/pytorch/continuous_batching.py) | [验证](validation.md#examples-pytorch-continuous-batching-py) | [未验证](validation.md#examples-pytorch-continuous-batching-py) | [未验证](validation.md#examples-pytorch-continuous-batching-py) | [未验证](validation.md#examples-pytorch-continuous-batching-py) |
