@@ -23,11 +23,11 @@ python tools/benchmark.py --backend jittor --device cpu --model "$MODEL_DIR" --t
 
 推理测速在计时结束后保存输出及其 SHA256；报告要求两侧输出形状、dtype 一致、数值有限，并以 `rtol=atol=1e-4` 对拍。缺失、被修改或数值不一致的输出不能产生通过的速度报告。这只验证所测输出，不代替 KV cache、后续解码或训练的 loss/梯度/参数更新验收；训练报告明确标注需独立数值验证。
 
-当前主比较要求双方禁用 CUDA Graph。下面的基线命令显式传入 `--no-cuda-graphs`，它也关闭 Jittor 的自动图回放；仅仅不传 `--compile` 并不能证明没有回放。编译对照可在 PyTorch 侧另加 `--torch-compile default`，仍保留 `--no-cuda-graphs`。工具拒绝将禁用图与显式回放模式组合，并拒绝比较图策略不同的记录。编译对照与 eager 对照分别报告。
+当前主比较使用双方的普通 eager 执行，不启用编译、执行图复用或 CUDA Graph。下面的基线命令显式传入 `--no-cuda-graphs`，它也关闭 Jittor 的自动图回放；仅仅不传 `--compile` 并不能证明没有回放。编译对照可在 PyTorch 侧另加 `--torch-compile default`，仍保留 `--no-cuda-graphs`。工具拒绝将禁用图与显式回放模式组合，并拒绝比较图策略不同的记录。编译对照与 eager 对照分别报告。
 
 下方历史表没有显式关闭 Jittor 自动回放，不能作为双方无回放的速度证据；新的数值与测速验收记录写入 GitHub issue/PR。
 
-`tools/bench_cuda.py` 在两个互不共享进程的环境中测量同一组工作负载。原生 PyTorch oracle 先生成每个用例的 config、safetensors 权重与 npz 输入；两个后端随后用同一 config 重建模型并加载完全相同的字节，因此唯一变量是运行时实现。预热 10 次后统计 30 次同步迭代的中位数与 p90；每次计时前后分别调用 `jt.sync_all()` / `torch.cuda.synchronize()`；同进程首次调用（冷启动）单独记录。计时不含模型加载、输入创建和预热。
+`tools/bench_cuda.py` 在两个互不共享进程的环境中测量同一组工作负载。原生 PyTorch oracle 先生成每个用例的 config、safetensors 权重与 npz 输入；两个后端随后用同一 config 重建模型并加载完全相同的字节，因此唯一变量是运行时实现。预热 10 次后统计 30 次同步迭代的中位数与 p90；每次计时前后，双方均调用一次 `torch.cuda.synchronize()`；Jittor 的兼容接口负责提交惰性计算并等待设备，不额外重复提交；同进程首次调用（冷启动）单独记录。计时不含模型加载、输入创建和预热。
 
 ```bash
 # 原生 oracle（CPU，独立环境）

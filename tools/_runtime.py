@@ -137,11 +137,14 @@ def runtime_context(backend, device):
 
 
 def synchronize(torch, device):
-    jt = sys.modules.get('jittor')
-    if jt is not None and issubclass(torch.Tensor, jt.Var):
-        jt.sync_all()
     if device == 'cpu':
+        jt = sys.modules.get('jittor')
+        if jt is not None and issubclass(torch.Tensor, jt.Var):
+            jt.sync_all()
         return
+    # Both compat accelerator APIs already submit pending work before waiting.
+    # Prepending jt.sync_all() would charge Jittor an extra graph traversal at
+    # every timing boundary that the native Torch reference never performs.
     owner = torch.npu if device == 'ascend' else torch.cuda
     owner.synchronize()
 

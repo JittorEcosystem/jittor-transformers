@@ -61,6 +61,19 @@ def test_jittor_cpu_measurement_flushes_lazy_work(monkeypatch):
     assert events==['flush']
 
 
+@pytest.mark.parametrize('device,owner', [('cuda', 'cuda'), ('ascend', 'npu')])
+def test_accelerator_measurement_uses_one_public_synchronize(monkeypatch, device, owner):
+    events=[]
+    class Var:pass
+    jt=SimpleNamespace(Var=Var, sync_all=lambda:events.append('extra_flush'))
+    monkeypatch.setitem(sys.modules, 'jittor', jt)
+    # The compat device API submits lazy work and waits for the device itself.
+    torch=SimpleNamespace(Tensor=Var, **{
+        owner:SimpleNamespace(synchronize=lambda:events.append('submit_and_wait'))})
+    _runtime.synchronize(torch, device)
+    assert events==['submit_and_wait']
+
+
 def test_measurement_counts_warmup_and_waits_after_each_step(monkeypatch):
     events=[];clock=iter([0.,2.,4.,7.])
     monkeypatch.setattr(_measure.time,'perf_counter',lambda:next(clock))
