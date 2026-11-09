@@ -1669,7 +1669,12 @@
           ]
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:test:tests/models/bert/test_modeling_bert.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "test_nodes": [
+            "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -3162,7 +3167,12 @@
           ]
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:test:tests/models/clip/test_modeling_clip.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "test_nodes": [
+            "tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -22108,7 +22118,12 @@
           ]
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:test:tests/models/t5/test_modeling_t5.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "test_nodes": [
+            "tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -23818,7 +23833,12 @@
           ]
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:test:tests/models/vit/test_modeling_vit.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "test_nodes": [
+            "tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism"
+          ]
         },
         "rocm": {
           "status": "unverified"
@@ -24660,7 +24680,12 @@
           ]
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:test:tests/models/whisper/test_modeling_whisper.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "test_nodes": [
+            "tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism"
+          ]
         },
         "rocm": {
           "status": "unverified"
