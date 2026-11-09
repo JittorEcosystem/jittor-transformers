@@ -1,6 +1,6 @@
 # Installation and usage
 
-Dependencies are pinned to published `Jittor/jittor` `2.0-refactor` commit `3aff473e39466fbb10e754e174acb8306251d65f`. Use the normal installation steps below. Historical acceptance remains tied to the source commit in each record; changing dependencies does not transfer those acceptance claims.
+This branch pins published Jittor core / compat commit `c540b4bae153b036ed5fec8736b685ebaaf84c69` from [core PR #18126](https://github.com/Jittor/jittor/pull/18126). That PR targets the latest `2.0-refactor` and is pending merge. Installation fetches the pinned source automatically. Historical acceptance remains tied to the source commit in each record; changing dependencies does not transfer those acceptance claims.
 
 [中文](quickstart.md) · [English](quickstart.en.md)
 

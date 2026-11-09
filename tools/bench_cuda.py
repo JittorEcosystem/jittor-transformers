@@ -13,9 +13,9 @@ call is reported separately as cold start.
 
     # one process per runtime; never share an environment between them
     python tools/bench_cuda.py run --backend torch   --device cuda \
-        --workdir "$WORK" --out "$WORK/torch"
+        --workdir "$WORK" --out "$WORK/torch" --no-cuda-graphs
     python tools/bench_cuda.py run --backend jittor --device cuda \
-        --workdir "$WORK" --out "$WORK/jittor"
+        --workdir "$WORK" --out "$WORK/jittor" --no-cuda-graphs
 
     python tools/bench_cuda.py report --reference "$WORK/torch" \
         --candidate "$WORK/jittor" --out "$WORK/report.json"
@@ -27,18 +27,14 @@ frontend sets float32_matmul_precision and float32_cudnn_precision to
 fallback counter moves, so a CPU implementation cannot hide inside a CUDA
 number.
 
-Optimization runs use two extra switches, applied identically to both
-backends: --attn-implementation eager selects transformers' eager attention
-(the shim's SDPA wrapper reads the attention mask back to the host, which
-disables Jittor's graph replay) and --forward-no-cache passes use_cache=False
-to encoder-decoder models (a replay cannot rebuild a returned cache).
---compile enables Jittor graph replay via torch.compile(mode="reduce-overhead")
-for inference modules and for a whole training-step callable.  --torch-compile
-(default|reduce-overhead) does the same on the native PyTorch side and records
-Dynamo/Inductor counters: the run refuses to complete if no frame was compiled,
-so an eager fallback cannot be reported as a compiled number.  For like-for-like
-claims compare Jittor default with torch eager, Jittor default with
-torch.compile, and Jittor --compile with torch.compile.
+Ordinary eager comparisons pass --no-cuda-graphs on both sides. This also
+explicitly disables automatic Jittor graph replay. Keep compilation off and
+use matching attention and cache options. The report checks graph policy,
+loaded weights, inputs, configuration and numerical output consistency.
+Compilation experiments use separate output directories: --torch-compile
+(default|reduce-overhead) selects native PyTorch compilation and requires
+successful compiled frames. --compile selects explicit Jittor replay.
+--no-cuda-graphs rejects explicit replay modes.
 """
 import argparse
 import gc

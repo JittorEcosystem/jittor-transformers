@@ -9,15 +9,15 @@
 | 组件 | 配套版本 |
 |---|---|
 | Transformers | 5.9.0 |
-| Jittor core | 2.0.2 / `3aff473e3946`（公开的 `2.0-refactor` 提交） |
-| jittor-compat | 2.0.2 / `3aff473e3946`（公开的 `2.0-refactor` 提交） |
+| Jittor core | 2.0.2 / `c540b4bae153`（[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)，待合并） |
+| jittor-compat | 2.0.2 / `c540b4bae153`（[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)，待合并） |
 | 本 adapter | 2.0.0.dev1 （开发版） |
 
-当前验收以[支持表](docs/support.md)和[验证记录](docs/validation.md)中绑定当前源码的记录为准。本仓维护私有自定义算子注册及 Trainer 训练、保存和新进程恢复流程。[历史记录](https://github.com/JittorEcosystem/jittor-transformers/blob/0e6a6138607642a7925efdff16a030712ea72d53/support/results.json) 保留原框架与硬件身份，当前提交仅授予已经重新执行的范围。
+当前验收以[支持表](docs/support.md)和[验证记录](docs/validation.md)中绑定当前源码的记录为准。本仓维护私有自定义算子注册及 Trainer 训练、保存和新进程恢复流程。[历史记录](https://github.com/JittorEcosystem/jittor-transformers/blob/58a834f1c3590f84a33beb98fe80a480e6640b2d/support/results.json) 保留原框架与硬件身份，当前提交仅授予已经重新执行的范围。
 
 ## 开始使用
 
-1. 按[安装与使用](docs/quickstart.md)安装配套依赖并启用 Jittor 前端。本地交付请使用该页的 wheel 安装步骤。
+1. 按[安装与使用](docs/quickstart.md)安装配套依赖并启用 Jittor 前端。
 2. 参考[固定版本的官方教程](docs/upstream-guide.md)与本仓最小示例，保持官方 API。
 3. 确认功能边界后，按[测速指南](docs/benchmarks.md)测量常用任务。
 
