@@ -21,20 +21,24 @@ python tools/benchmark.py --backend jittor --device cpu --model "$MODEL_DIR" --t
 
 ## CUDA：Jittor 与原生 PyTorch 对比
 
+当前主比较要求双方禁用 CUDA Graph。下面的基线命令显式传入 `--no-cuda-graphs`，它也关闭 Jittor 的自动图回放；仅仅不传 `--compile` 并不能证明没有回放。编译对照可在 PyTorch 侧另加 `--torch-compile default`，仍保留 `--no-cuda-graphs`。工具拒绝将禁用图与显式回放模式组合，并拒绝比较图策略不同的记录。编译对照与 eager 对照分别报告。
+
+下方历史表没有显式关闭 Jittor 自动回放，不能作为双方无回放的速度证据；新的数值与测速验收记录写入 GitHub issue/PR。
+
 `tools/bench_cuda.py` 在两个互不共享进程的环境中测量同一组工作负载。原生 PyTorch oracle 先生成每个用例的 config、safetensors 权重与 npz 输入；两个后端随后用同一 config 重建模型并加载完全相同的字节，因此唯一变量是运行时实现。预热 10 次后统计 30 次同步迭代的中位数与 p90；每次计时前后分别调用 `jt.sync_all()` / `torch.cuda.synchronize()`；同进程首次调用（冷启动）单独记录。计时不含模型加载、输入创建和预热。
 
 ```bash
 # 原生 oracle（CPU，独立环境）
 python tools/bench_cuda.py prepare --workdir "$WORK" --qwen3-model "$MODEL"
 # 同一节点、同一 GPU 上依次运行两个后端
-python tools/bench_cuda.py run --backend torch   --device cuda --workdir "$WORK" --out "$WORK/torch"   --warmup 10 --iterations 30
-python tools/bench_cuda.py run --backend jittor --device cuda --workdir "$WORK" --out "$WORK/jittor" --warmup 10 --iterations 30
+python tools/bench_cuda.py run --backend torch   --device cuda --workdir "$WORK" --out "$WORK/torch" --no-cuda-graphs --warmup 10 --iterations 30
+python tools/bench_cuda.py run --backend jittor --device cuda --workdir "$WORK" --out "$WORK/jittor" --no-cuda-graphs --warmup 10 --iterations 30
 python tools/bench_cuda.py report --reference "$WORK/torch" --candidate "$WORK/jittor" --out "$WORK/report.json"
 ```
 
 公平性约束：两侧 float32；原生侧关闭 matmul 与 cuDNN 的 TF32 并把 float32 matmul precision 设为 `highest`，Jittor 侧显式设置 `float32_matmul_precision` 与 `float32_cudnn_precision` 为 `highest`，并关闭 `cuda_allow_tf32`/`cuda_allow_cudnn_tf32`。Jittor 以 `backend_fallback="error"` 运行，回退计数必须保持为 0；输出张量必须在 `cuda`。两侧的 config、输入与权重 SHA256 必须一致；Jittor 把 `position_ids` 索引缓冲存为 int32（原生为 int64），报告逐项列出这类 dtype 差异并要求值一致。Qwen3 的 0.6B fp32 权重加载峰值超过 Slurm 默认每 CPU 8 GB 限额，需要更多内存（本机使用 `--cpus-per-task=4 --mem=60G`）。
 
-默认配置（transformers 默认 SDPA，encoder-decoder 默认返回 cache；两侧均为 eager 执行，未使用 `torch.compile`）：
+默认配置（transformers 默认 SDPA，encoder-decoder 默认返回 cache；未显式使用 `torch.compile`，但未排除 Jittor 自动回放）：
 
 | 工作负载 | 配置 | Jittor 中位数 (ms) | PyTorch 中位数 (ms) | Jittor/PyTorch | 加速比 (PyTorch/Jittor) | Jittor p90 (ms) | 吞吐 (Jittor vs PyTorch) |
 |---|---|---|---|---|---|---|---|

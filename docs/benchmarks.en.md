@@ -21,20 +21,24 @@ Measurements exclude model loading, input creation and warmup. They do not measu
 
 ## CUDA: Jittor vs native PyTorch
 
+The primary comparison disables CUDA Graphs on both backends. The baseline commands below explicitly pass `--no-cuda-graphs`, which also disables Jittor automatic graph replay; omitting `--compile` alone does not establish that replay is disabled. A separate compiled comparison may add `--torch-compile default` on PyTorch while retaining `--no-cuda-graphs`. The tool rejects explicit replay modes with this flag and rejects comparisons with different graph policies. Report compiled and eager comparisons separately.
+
+The historical tables below did not explicitly disable Jittor automatic replay and do not establish performance with replay disabled on both sides. New numerical and performance acceptance records belong in GitHub issues/PRs.
+
 `tools/bench_cuda.py` measures the same workloads in two processes that share no environment. The native PyTorch oracle first writes each case's config, safetensors weights and npz inputs; each backend then rebuilds the model from the same config and loads exactly the same bytes, so the runtime implementation is the only variable. After 10 warmup calls, 30 synchronized iterations are recorded; median and p90 are reported, each iteration is bracketed by `jt.sync_all()` / `torch.cuda.synchronize()`, and the first call in the process (cold start) is recorded separately. Timing excludes model loading, input creation and warmup.
 
 ```bash
 # native oracle (CPU, independent environment)
 python tools/bench_cuda.py prepare --workdir "$WORK" --qwen3-model "$MODEL"
 # run both backends one after the other on the same node and GPU
-python tools/bench_cuda.py run --backend torch   --device cuda --workdir "$WORK" --out "$WORK/torch"   --warmup 10 --iterations 30
-python tools/bench_cuda.py run --backend jittor --device cuda --workdir "$WORK" --out "$WORK/jittor" --warmup 10 --iterations 30
+python tools/bench_cuda.py run --backend torch   --device cuda --workdir "$WORK" --out "$WORK/torch" --no-cuda-graphs --warmup 10 --iterations 30
+python tools/bench_cuda.py run --backend jittor --device cuda --workdir "$WORK" --out "$WORK/jittor" --no-cuda-graphs --warmup 10 --iterations 30
 python tools/bench_cuda.py report --reference "$WORK/torch" --candidate "$WORK/jittor" --out "$WORK/report.json"
 ```
 
 Fairness constraints: float32 on both sides; the native side disables TF32 for matmul and cuDNN and sets float32 matmul precision to `highest`, while Jittor sets `float32_matmul_precision` and `float32_cudnn_precision` to `highest` and disables `cuda_allow_tf32`/`cuda_allow_cudnn_tf32`. Jittor runs with `backend_fallback="error"`, so the fallback counter must stay at zero, and every output tensor must be on `cuda`. Config, input and weight SHA256 values must match on both sides; Jittor stores the `position_ids` index buffer as int32 (native Torch uses int64), so the report lists every such dtype difference and requires identical values. Loading the 0.6B fp32 Qwen3 weights peaks above Slurm's default 8 GB per CPU, so more memory is required (this machine used `--cpus-per-task=4 --mem=60G`).
 
-Default configuration (transformers' default SDPA, encoder-decoder models return a cache by default; both sides run eagerly, without `torch.compile`):
+Default configuration (transformers' default SDPA, encoder-decoder models return a cache by default; no explicit `torch.compile`, but Jittor automatic replay was not excluded):
 
 | Workload | Config | Jittor median (ms) | PyTorch median (ms) | Jittor/PyTorch | Speedup (PyTorch/Jittor) | Jittor p90 (ms) | Throughput (Jittor vs PyTorch) |
 |---|---|---|---|---|---|---|---|

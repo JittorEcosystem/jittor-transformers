@@ -725,11 +725,21 @@ def command_run(options):
             torch, selected, identity):
         jt = sys.modules.get("jittor")
         precision = _configure_precision(torch, jt, options.device)
+        if options.no_cuda_graphs:
+            if jt is not None:
+                jt.flags.auto_graph_replay = 0
+            else:
+                import torch._inductor.config as inductor_config
+                inductor_config.triton.cudagraphs = False
         for name, case in cases:
             started = time.time()
             try:
                 record = _run_case(torch, jt, identity, precision, workdir,
                                    name, case, options)
+                record["cuda_graphs_disabled"] = options.no_cuda_graphs
+                if options.no_cuda_graphs and jt is not None:
+                    if jt.flags.auto_graph_replay:
+                        raise RuntimeError("automatic graph replay was re-enabled")
                 print("BENCH_CASE " + json.dumps({
                     "case": name, "backend": options.backend, "ok": True,
                     "median_seconds": record["measurement"]["median_seconds"],
@@ -812,6 +822,8 @@ def command_report(options):
                 cand.get("attn_implementation", "default"),
             "same_forward_no_cache":
                 bool(ref.get("forward_no_cache")) == bool(cand.get("forward_no_cache")),
+            "same_cuda_graph_policy":
+                ref.get("cuda_graphs_disabled") == cand.get("cuda_graphs_disabled"),
             "same_work_units": (ref.get("samples_per_iter") == cand.get("samples_per_iter")
                                 and ref.get("tokens_per_iter") ==
                                 cand.get("tokens_per_iter")),
@@ -925,6 +937,9 @@ def main():
     run.add_argument("--out", required=True)
     run.add_argument("--warmup", type=int, default=5)
     run.add_argument("--iterations", type=int, default=30)
+    run.add_argument("--no-cuda-graphs", action="store_true",
+                     help="disable automatic Jittor replay and PyTorch CUDA graphs; "
+                          "incompatible with explicit replay modes")
     run.add_argument("--compile", action="store_true",
                      help="wrap inference modules / training steps in "
                           "torch.compile(mode='reduce-overhead') (Jittor graph replay)")
@@ -948,6 +963,9 @@ def main():
     report.set_defaults(func=command_report)
 
     options = parser.parse_args()
+    if getattr(options, "no_cuda_graphs", False) and (
+            options.compile or options.torch_compile == "reduce-overhead"):
+        parser.error("--no-cuda-graphs cannot be combined with a replay mode")
     if getattr(options, "warmup", 0) < 0:
         parser.error("--warmup must be non-negative")
     return options.func(options)
