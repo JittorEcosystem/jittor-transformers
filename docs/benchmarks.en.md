@@ -21,6 +21,8 @@ Measurements exclude model loading, input creation and warmup. They do not measu
 
 ## CUDA: Jittor vs native PyTorch
 
+Inference runs save the measured output and its SHA256 after timing. Reports require matching shapes and dtypes, finite values, and numerical parity at `rtol=atol=1e-4`. Missing, altered, or mismatched outputs cannot produce a passing speed report. This verifies the measured output only; KV caches, continued decoding, and training loss/gradient/parameter updates require separate acceptance. Training reports explicitly identify that remaining numerical verification.
+
 The primary comparison disables CUDA Graphs on both backends. The baseline commands below explicitly pass `--no-cuda-graphs`, which also disables Jittor automatic graph replay; omitting `--compile` alone does not establish that replay is disabled. A separate compiled comparison may add `--torch-compile default` on PyTorch while retaining `--no-cuda-graphs`. The tool rejects explicit replay modes with this flag and rejects comparisons with different graph policies. Report compiled and eager comparisons separately.
 
 The historical tables below did not explicitly disable Jittor automatic replay and do not establish performance with replay disabled on both sides. New numerical and performance acceptance records belong in GitHub issues/PRs.

@@ -629,6 +629,14 @@ def _run_case(torch, jt, identity, precision, workdir, name, case, options):
         _runtime.check_tensor_device(output, options.device)
         output_shape = [int(size) for size in tuple(output.shape)]
         output_dtype = str(getattr(output, "dtype", "unknown"))
+        output_artifact = None
+        if not case.get("train"):
+            # Save after timing. Metadata equality alone does not prove that
+            # a faster runtime computed the same answer.
+            output_path = Path(options.out).expanduser().resolve() / (name + "-output.npz")
+            np.savez(output_path, output=output.detach().cpu().numpy())
+            output_artifact = {"file": output_path.name,
+                               "sha256": hashlib.sha256(output_path.read_bytes()).hexdigest()}
         del output
 
     if native_compile is not None:
@@ -682,6 +690,7 @@ def _run_case(torch, jt, identity, precision, workdir, name, case, options):
         "parameters": meta["parameters"],
         "output_shape": output_shape,
         "output_dtype": output_dtype,
+        "output_artifact": output_artifact,
         "precision": precision,
         "versions": l2_parity.versions("jittor" if jt is not None else "torch"),
         "torch_api_version": getattr(torch, "__torch_version__", None) or torch.__version__,
@@ -773,6 +782,31 @@ def _load_records(directory):
     return records
 
 
+def _compare_output_artifacts(reference_dir, candidate_dir, reference, candidate):
+    """Check independent inference answers; missing or altered evidence fails."""
+    arrays = []
+    for directory, record in ((reference_dir, reference), (candidate_dir, candidate)):
+        artifact = record.get("output_artifact")
+        if not artifact:
+            return {"passed": False, "reason": "missing inference output artifact"}
+        name = artifact.get("file", "")
+        if not name or Path(name).name != name:
+            return {"passed": False, "reason": "invalid output artifact path"}
+        path = Path(directory) / name
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != artifact.get("sha256"):
+            return {"passed": False, "reason": "missing or altered inference output"}
+        with np.load(path, allow_pickle=False) as archive:
+            arrays.append(archive["output"].copy())
+    a, b = arrays
+    if a.shape != b.shape or a.dtype != b.dtype:
+        return {"passed": False, "reason": "different output shape or dtype"}
+    if not np.isfinite(a).all() or not np.isfinite(b).all():
+        return {"passed": False, "reason": "nonfinite inference output"}
+    error = float(np.abs(a.astype(np.float64) - b.astype(np.float64)).max(initial=0))
+    return {"passed": bool(np.allclose(a, b, rtol=1e-4, atol=1e-4, equal_nan=False)),
+            "max_abs_error": error, "rtol": 1e-4, "atol": 1e-4}
+
+
 def _ratio(reference, candidate):
     return reference / candidate if candidate else None
 
@@ -834,6 +868,12 @@ def command_report(options):
                               str(cand.get("torch_api_version", "")).split("+")[0],
         }
         entry["checks"] = checks
+        if not ref.get("train") and not cand.get("train"):
+            entry["output_check"] = _compare_output_artifacts(reference_dir, candidate_dir, ref, cand)
+            checks["same_inference_output"] = entry["output_check"]["passed"]
+        else:
+            entry["output_check"] = {"passed": None,
+                                     "reason": "training requires separate loss, gradient and update parity"}
         # Integer index buffers are int32 in the Jittor frontend and int64 in
         # native Torch; record every dtype difference and gate only on floats.
         ref_dtypes = ref.get("loaded_weight_dtypes") or {}
