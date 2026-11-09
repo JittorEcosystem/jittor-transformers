@@ -2,6 +2,9 @@
 import argparse
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from _transformers_scorecard import (SPECS, PHASES, INPUTS, OUTPUTS, CAUSAL, compare_arrays, digest,
                                      require, source_descriptor, source_files, validate_binding)

@@ -44,3 +44,9 @@ CUDA 使用 `--device cuda`，必须显式分配一个 `CUDA_VISIBLE_DEVICES` �
 ROCm、Ascend 尚无此 profile 的执行入口，保持未验证。`--preflight` 只做单场景导入/计算排障，不能算完整验收。
 两个设备的结果可用 `tools/validation/collect_transformers_scorecards.py --help` 所列参数重新独立审核；
 报告参数指向本页或另一个真实维护的文档。数值通过后再更新支持表。
+
+## 本轮服务器复验
+
+固定核心 `e9f936937565ecf5608eabaa86b82f91385fcd60`、验证工具 `2a0f9ac079c3419927ac4e5ff1e2642f65376c40` 的完整 CPU/CUDA 回放和独立审核均通过：每设备 10 场景、80 worker、3927 组数组，共 20 个设备场景、160 worker、7854 组数组，拒绝 0 项。32768-token Longformer 包含原前向、全部相关梯度、两组扰动及三步训练比较，保留原容差。详细摘要和外部原始证据哈希见 [历史回放记录](../support/historical-replay.json)。此结果仅适用 4.56.2 的固定配置，不能移用为默认 5.9.0 或更大模型的验收。
+
+上述为固定小模型配置；Longformer 使用 hidden size 32、4 个注意力头、窗口 256，序列长度实际为 32768。

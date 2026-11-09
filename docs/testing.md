@@ -61,3 +61,30 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 `bounded_pass` 表示记录中的节点通过其官方断言。
 
 当前 CPU 配方覆盖 ModelOutput 构造、索引、字典行为及 PyTree 注册/序列化共九个节点。导出序列化节点保留官方 `@unittest.skip("CPU OOM")`；模型推理与训练另选测试。
+
+## Trainer 训练与新进程恢复
+
+完整 Trainer 验收由本仓的 `tools/run_trainer.py` 维护，`lifecycle` 执行训练、评估、回调与 Safetensors 保存重载，`resume` 执行初始化、连续训练、分段训练及新进程恢复。默认使用完整 BERT 小配置；`--peft` 是独立的可选扩展。两端使用相同初始权重并分别比较梯度、参数、优化器、scheduler 和样本顺序。执行器在运行前后检查安装包、框架源码锁和零 fallback，并将身份写入 `report.json`。
+
+```bash
+python tools/run_trainer.py lifecycle run --runtime torch --device cpu --output-dir "$STATE/reference" --weights-out "$STATE/initial.npz" --base-weights-out "$STATE/base.npz"
+python tools/run_trainer.py lifecycle run --runtime jittor --device cpu --output-dir "$STATE/candidate" --weights "$STATE/initial.npz" --base-weights "$STATE/base.npz"
+python tools/run_trainer.py lifecycle compare --left "$STATE/reference/result.npz" --right "$STATE/candidate/result.npz"
+python tools/run_trainer.py resume run --help
+```
+
+CUDA 使用同一分配内的独立解释器，将 `--device` 改为 `cuda`。历史 4.56.2 完整回放与默认 5.9.0 场景保持各自独立的依赖环境。框架 wheel 可由固定 Git 提交在仓外构建；回放同时核验 wheel 收据、实际字节及 Git 派生的运行时锁，文件名或路径不能单独证明源码身份。
+
+同后端的新进程恢复比较中，样本顺序、整数/布尔/RNG 状态、scheduler 状态与 optimizer step 计数要求精确一致。CPU 浮点轨迹要求精确一致；CUDA float32 的参数、梯度和优化器浮点轨迹使用 `atol=1e-7, rtol=1e-6`，以覆盖并行归约的舍入差异。比较命令默认仍为零容差，CUDA 预算必须显式传入；原始零容差诊断保留。
+
+可选 `--stateful-dataloader` 使用本仓 `jittor_transformers.trainer_stateful` 的显式 Trainer 子类，保留原 4.56.2 / Accelerate 1.10.1 版本限制、单进程和首个 epoch 内的检查点约束。默认 5.9.0 轨迹不启用此项；此迁移提供受控契约回归，其真实 torchdata 端到端轨迹尚未重新验收。
+
+本轮 CUDA 训练协议与新进程恢复验收使用 `CUDA_LAUNCH_BLOCKING=1` 的同步配置；异步配置下超出预算的原始记录单独保留，不据此授予异步恢复通过状态。
+
+默认 5.9.0 的 CUDA 官方节点验收同样使用 `CUDA_LAUNCH_BLOCKING=1`；原始上游断言不变，并在相同同步配置下另跑原生参考。候选异步整组复验两次均仅 DETR 确定性节点失败（单项隔离复验通过），原因尚未定位；该异步组合不授予通过状态。完整命令、环境及原始报告 SHA 记录在外部 invocation 收据和本仓验证配置摘要中。
+
+## Host CI 的公共依赖
+
+push/PR 的 host 作业通过 `requirements/host-frontend.txt` 安装公共 frontend，并校验归档哈希；随后用 `tools/check_host_frontend.py` 检查 `support/host-frontend.json`。该公开版本的注册、事务辅助代码与数值验收所用核心版本的六个记录文件逐字节一致。Host 测试在受控 fixture 中加载这些辅助代码，不导入原生运行时。运行时依赖与 CPU/CUDA 证据仍绑定 `compatibility.json`；host 配置不授予设备验收。核心提交尚未公开期间，运行时回放仍需要匹配的本地 core/compat wheel 交付。
+
+[旧框架证据归档](../support/prior-framework-evidence.json)保留上游 main 新增的昇腾记录、原始核心版本与原始结果文件哈希；这些记录需要在当前 pin 上重新执行后，才能授予当前设备验收。

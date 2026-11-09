@@ -45,3 +45,9 @@ The gate checks tensor/gradient residency, CUDA pointer devices, physical GPU UU
 ROCm and Ascend have no execution entry for this profile and remain unverified. `--preflight` is a single-case diagnostic, never complete acceptance.
 Use `tools/validation/collect_transformers_scorecards.py --help` to independently re-audit the CPU and CUDA outputs;
 the report argument must point to this page or another maintained document. Update support claims only after numerical execution passes.
+
+## Server migration replay
+
+The complete CPU/CUDA replay and independent audit passed against framework `e9f936937565ecf5608eabaa86b82f91385fcd60` and validation tools `2a0f9ac079c3419927ac4e5ff1e2642f65376c40`: 10 cases, 80 workers and 3927 array pairs per device; 20 device cases, 160 workers and 7854 pairs in total, with zero rejected cases. The real 32768-token Longformer retains the original forward, relevant gradients, two perturbations and three-step training budgets. The [summary](../support/historical-replay.json) binds the external raw audit hashes. This result is scoped to the fixed 4.56.2 configurations and grants no acceptance for default 5.9.0 or larger models.
+
+These are fixed tiny model configurations. Longformer uses hidden size 32, four attention heads, window 256, and an actual sequence length of 32768.

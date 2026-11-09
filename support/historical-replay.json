@@ -1,0 +1,177 @@
+{
+  "kind": "complete-original-TF18-Longformer2",
+  "framework_source_commit": "e9f936937565ecf5608eabaa86b82f91385fcd60",
+  "validation_commit": "2a0f9ac079c3419927ac4e5ff1e2642f65376c40",
+  "transformers_version": "4.56.2",
+  "upstream_commit": "cd74917ffc3e8f84e4a886052c5ab32b7ac623cc",
+  "accepted": 20,
+  "rejected": 0,
+  "workers": 160,
+  "array_pairs": 7854,
+  "audits": {
+    "/data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/historical/audit-release-r2/records.json": "0858747d5e5088548d5de1bd0d3aa1eec37bab3a730645251d007f03210ea905",
+    "/data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/historical/audit-release-r2/scorecard.json": "3065f39cc3607a6768185dfc950ca6dcbe60c547271ddbe8bee3d64bbb0a2b0c"
+  },
+  "cases": [
+    {
+      "case": "transformers_bert",
+      "device": "cpu",
+      "level": 3,
+      "array_pairs": 360,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_clip_multimodal",
+      "device": "cpu",
+      "level": 3,
+      "array_pairs": 717,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_gpt2",
+      "device": "cpu",
+      "level": 3,
+      "array_pairs": 261,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_llama",
+      "device": "cpu",
+      "level": 3,
+      "array_pairs": 198,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_llama_rope_2048",
+      "device": "cpu",
+      "level": 3,
+      "array_pairs": 117,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_mixtral_moe",
+      "device": "cpu",
+      "level": 3,
+      "array_pairs": 378,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_t5",
+      "device": "cpu",
+      "level": 3,
+      "array_pairs": 432,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_vit",
+      "device": "cpu",
+      "level": 3,
+      "array_pairs": 375,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_whisper",
+      "device": "cpu",
+      "level": 3,
+      "array_pairs": 813,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_longformer_32768",
+      "device": "cpu",
+      "level": 3,
+      "array_pairs": 276,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_bert",
+      "device": "cuda",
+      "level": 3,
+      "array_pairs": 360,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_clip_multimodal",
+      "device": "cuda",
+      "level": 3,
+      "array_pairs": 717,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_gpt2",
+      "device": "cuda",
+      "level": 3,
+      "array_pairs": 261,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_llama",
+      "device": "cuda",
+      "level": 3,
+      "array_pairs": 198,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_llama_rope_2048",
+      "device": "cuda",
+      "level": 3,
+      "array_pairs": 117,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_mixtral_moe",
+      "device": "cuda",
+      "level": 3,
+      "array_pairs": 378,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_t5",
+      "device": "cuda",
+      "level": 3,
+      "array_pairs": 432,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_vit",
+      "device": "cuda",
+      "level": 3,
+      "array_pairs": 375,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_whisper",
+      "device": "cuda",
+      "level": 3,
+      "array_pairs": 813,
+      "steps": 3,
+      "fallback_count": 0
+    },
+    {
+      "case": "transformers_longformer_32768",
+      "device": "cuda",
+      "level": 3,
+      "array_pairs": 276,
+      "steps": 3,
+      "fallback_count": 0
+    }
+  ]
+}
