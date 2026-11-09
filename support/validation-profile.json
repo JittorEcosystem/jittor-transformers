@@ -1,0 +1,21 @@
+{
+  "default_version": "5.9.0",
+  "cuda_official_launch_blocking": "1",
+  "cuda_training_resume_launch_blocking": "1",
+  "l2_launch_blocking": "0",
+  "receipts": {
+    "jittor": {
+      "receipt": "/data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/official-package-cuda-sync-final/invocation.json",
+      "sha256": "9d7ceec9f82c59f5c9870953e83223bec9753bf49fca865067b1228d0c3e51b6"
+    },
+    "torch": {
+      "receipt": "/data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/official-package-cuda-native-sync-final/invocation.json",
+      "sha256": "f2ebb481b9073caf2eafc9f6eed7b83d8c0c42d11fdc39cc7760cedac977275e"
+    }
+  },
+  "asynchronous_detr_findings": {
+    "/data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/official-package-cuda/official-union.json": "3dcd9cd5949ca86e87c55e754a563a4f1891b848f8c22e93d7bac349180b2981",
+    "/data6/cgq/jittor-lab/_state/hf-ecosystem-migration/20261108-r1/evidence/official-package-cuda-warm-r2/official-union.json": "a19889347254bb1a757f1ebbbd3af7e9d45ae9549d07f635fbbac58d38067e12"
+  },
+  "finding": "The complete asynchronous candidate suite fails DETR determinism; isolated probes pass. The cause is unresolved. That asynchronous combination is not accepted."
+}

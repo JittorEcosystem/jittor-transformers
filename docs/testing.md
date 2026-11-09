@@ -80,3 +80,5 @@ CUDA 使用同一分配内的独立解释器，将 `--device` 改为 `cuda`。�
 可选 `--stateful-dataloader` 使用本仓 `jittor_transformers.trainer_stateful` 的显式 Trainer 子类，保留原 4.56.2 / Accelerate 1.10.1 版本限制、单进程和首个 epoch 内的检查点约束。默认 5.9.0 轨迹不启用此项；此迁移提供受控契约回归，其真实 torchdata 端到端轨迹尚未重新验收。
 
 本轮 CUDA 训练协议与新进程恢复验收使用 `CUDA_LAUNCH_BLOCKING=1` 的同步配置；异步配置下超出预算的原始记录单独保留，不据此授予异步恢复通过状态。
+
+默认 5.9.0 的 CUDA 官方节点验收同样使用 `CUDA_LAUNCH_BLOCKING=1`；原始上游断言不变，并在相同同步配置下另跑原生参考。候选异步整组复验两次均仅 DETR 确定性节点失败（单项隔离复验通过），原因尚未定位；该异步组合不授予通过状态。完整命令、环境及原始报告 SHA 记录在外部 invocation 收据和本仓验证配置摘要中。
