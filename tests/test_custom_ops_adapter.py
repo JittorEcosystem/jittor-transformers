@@ -34,6 +34,20 @@ def test_operator_mapping_refuses_another_owner():
     assert module._CUSTOM_OP_OVERRIDES["transformers::grouped_mm_fallback"] is owner
 
 
+def test_existing_published_core_owner_is_preserved():
+    owner = lambda *args: None
+    mapping = {"transformers::grouped_mm_fallback": owner}
+    module = types.SimpleNamespace(_CUSTOM_OP_OVERRIDES=mapping,
+                                   _transformers_grouped_mm_fallback=owner)
+    assert not custom_ops.patch_custom_ops(module)
+    assert module._CUSTOM_OP_OVERRIDES is mapping
+    foreign = lambda *args: None
+    mapping["transformers::grouped_mm_fallback"] = foreign
+    with pytest.raises(UnsupportedAdapterVersion, match="another owner"):
+        custom_ops.patch_custom_ops(module)
+    assert mapping["transformers::grouped_mm_fallback"] is foreign
+
+
 def test_operator_execution_rejects_an_unadmitted_upstream_before_computing():
     fake = types.ModuleType("transformers")
     fake.__version__ = "0.0.0"

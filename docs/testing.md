@@ -85,6 +85,6 @@ CUDA 使用同一分配内的独立解释器，将 `--device` 改为 `cuda`。�
 
 ## Host CI 的公共依赖
 
-push/PR 的 host 作业通过 `requirements/host-frontend.txt` 安装公共 frontend，并校验归档哈希；随后用 `tools/check_host_frontend.py` 检查 `support/host-frontend.json`。该公开版本的注册、事务辅助代码与数值验收所用核心版本的六个记录文件逐字节一致。Host 测试在受控 fixture 中加载这些辅助代码，不导入原生运行时。运行时依赖与 CPU/CUDA 证据仍绑定 `compatibility.json`；host 配置不授予设备验收。核心提交尚未公开期间，运行时回放仍需要匹配的本地 core/compat wheel 交付。
+push/PR 的 host 作业通过 `requirements/host-frontend.txt` 安装公共 frontend，并校验归档哈希；随后用 `tools/check_host_frontend.py` 检查 `support/host-frontend.json`。该公开版本的注册、事务辅助代码与数值验收所用核心版本的六个记录文件逐字节一致。Host 测试在受控 fixture 中加载这些辅助代码，不导入原生运行时。运行时依赖与 CPU/CUDA 证据仍绑定 `compatibility.json`；host 配置不授予设备验收。当前运行时固定到公开的 `2.0-refactor` 提交；历史证据不因依赖更新而重新授予设备验收。
 
 [旧框架证据归档](../support/prior-framework-evidence.json)保留上游 main 新增的昇腾记录、原始核心版本与原始结果文件哈希；这些记录需要在当前 pin 上重新执行后，才能授予当前设备验收。

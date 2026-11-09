@@ -9,8 +9,8 @@ Integrate a pinned **Transformers** release with **Jittor + jittor-compat**. Aft
 | Component | Compatible version |
 |---|---|
 | Transformers | 5.9.0 |
-| Jittor core | 2.0.2 / `e9f936937565` (local integration) |
-| jittor-compat | 2.0.2 / `e9f936937565` (local integration) |
+| Jittor core | 2.0.2 / `3aff473e3946` (published `2.0-refactor` commit) |
+| jittor-compat | 2.0.2 / `3aff473e3946` (published `2.0-refactor` commit) |
 | Adapter | 2.0.0.dev1 (development release) |
 
 Current acceptance is defined by source-bound records in the [support matrix](docs/support.en.md) and [validation ledger](docs/validation.en.md). The integration owns private custom-operation registration and Trainer lifecycle/resume workflows. [Historical records](https://github.com/JittorEcosystem/jittor-transformers/blob/0e6a6138607642a7925efdff16a030712ea72d53/support/results.json) keep their original framework and hardware identity; only rerun scopes are granted to the current pin.
