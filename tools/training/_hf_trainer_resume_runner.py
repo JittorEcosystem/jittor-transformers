@@ -496,7 +496,9 @@ def _compare(args):
             if a.shape != b.shape or a.dtype != b.dtype:
                 failures.append({"key": name, "kind": "shape_or_dtype"})
                 continue
-            if a.dtype.kind in "US":
+            discrete = (a.dtype.kind in "biuUS" or "/scheduler/" in name
+                        or ("/optimizer/" in name and name.endswith("/step")))
+            if discrete:
                 if not np.array_equal(a, b):
                     failures.append({"key": name, "kind": "exact"})
                 continue
