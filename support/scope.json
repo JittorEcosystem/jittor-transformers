@@ -1661,7 +1661,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:test:tests/models/bert/test_modeling_bert.py:cpu",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "test_nodes": [
+            "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -3149,7 +3154,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:test:tests/models/clip/test_modeling_clip.py:cpu",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "test_nodes": [
+            "tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -22090,7 +22100,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:test:tests/models/t5/test_modeling_t5.py:cpu",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "test_nodes": [
+            "tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -23795,7 +23810,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:test:tests/models/vit/test_modeling_vit.py:cpu",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "test_nodes": [
+            "tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"
@@ -24632,7 +24652,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:test:tests/models/whisper/test_modeling_whisper.py:cpu",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "test_nodes": [
+            "tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism"
+          ]
         },
         "cuda": {
           "status": "unverified"

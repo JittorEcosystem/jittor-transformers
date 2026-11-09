@@ -14,7 +14,11 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | official:test:tests/models/bert/test_modeling_bert.py; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) | 其他配置 |
+| CPU | official:test:tests/models/clip/test_modeling_clip.py; test_nodes: tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-clip-test-modeling-clip-py-cpu) | 其他配置 |
+| CPU | official:test:tests/models/t5/test_modeling_t5.py; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-t5-test-modeling-t5-py-cpu) | 其他配置 |
+| CPU | official:test:tests/models/vit/test_modeling_vit.py; test_nodes: tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-vit-test-modeling-vit-py-cpu) | 其他配置 |
+| CPU | official:test:tests/models/whisper/test_modeling_whisper.py; test_nodes: tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-whisper-test-modeling-whisper-py-cpu) | 其他配置 |
 | NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
@@ -355,7 +359,135 @@
 
 ## 执行摘要
 
-尚未登记官方候选端执行。
+<a id="execution-official-test-tests-models-t5-test-modeling-t5-py-cpu"></a>
+
+### official:test:tests/models/t5/test_modeling_t5.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 9554 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | c540b4bae153b036ed5fec8736b685ebaaf84c69 |
+| compat_source_commit | c540b4bae153b036ed5fec8736b685ebaaf84c69 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism`
+
+<a id="execution-official-test-tests-models-whisper-test-modeling-whisper-py-cpu"></a>
+
+### official:test:tests/models/whisper/test_modeling_whisper.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 9554 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | c540b4bae153b036ed5fec8736b685ebaaf84c69 |
+| compat_source_commit | c540b4bae153b036ed5fec8736b685ebaaf84c69 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism`
+
+<a id="execution-official-test-tests-models-clip-test-modeling-clip-py-cpu"></a>
+
+### official:test:tests/models/clip/test_modeling_clip.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 9554 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | c540b4bae153b036ed5fec8736b685ebaaf84c69 |
+| compat_source_commit | c540b4bae153b036ed5fec8736b685ebaaf84c69 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism`
+
+<a id="execution-official-test-tests-models-bert-test-modeling-bert-py-cpu"></a>
+
+### official:test:tests/models/bert/test_modeling_bert.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 9554 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | c540b4bae153b036ed5fec8736b685ebaaf84c69 |
+| compat_source_commit | c540b4bae153b036ed5fec8736b685ebaaf84c69 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism`
+
+<a id="execution-official-test-tests-models-vit-test-modeling-vit-py-cpu"></a>
+
+### official:test:tests/models/vit/test_modeling_vit.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| backend | jittor |
+| device | cpu |
+| hardware | AMD EPYC 9554 64-Core Processor |
+| exit_code | 0 |
+| collected_nodes | 1 |
+| call_results | passed: 1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| framework_source_commit | c540b4bae153b036ed5fec8736b685ebaaf84c69 |
+| compat_source_commit | c540b4bae153b036ed5fec8736b685ebaaf84c69 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism`
 
 <a id="resolved-findings"></a>
 
@@ -371,6 +503,6 @@
 
 已记录 Host：196 项通过、0 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。
 
-官方候选端记录：0 份；记录内节点执行数：0。
+官方候选端记录：5 份；记录内节点执行数：5。
 
 执行 `python tools/run_host_tests.py`；官方测试与复现命令及边界见[测试与验证](testing.md)。
