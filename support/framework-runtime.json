@@ -1,6 +1,6 @@
 {
   "jittor": {
-    "commit": "3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df",
+    "commit": "0f16a676fd2275aa4ee606d971f68491a8f06f5d",
     "files": {
       "__init__.py": "f0e0ca442a7f4c6daa6dcb01ae510b47171c8111c5df36f8d6a65a67b48ecf84",
       "__init__.pyi": "ec555481ece40893ec610d6599944380c279373740626721326dee4f0f22ed20",
@@ -686,7 +686,7 @@
       "nn/modules/pooling.py": "238bef412da9d3486bcb2cd9d9fdf466abf813524ec01ba795b988178dab52b9",
       "nn/modules/pooling_legacy.py": "f29a1b93b0c65ce5857dccc69ab4c7fa801db62e6bb47196c7946b0c613b7e3d",
       "nn/modules/recurrent.py": "e1645cd086090ceb93f3f8645d83433599ef99e9d81c59fb8cb3cf5e0a2965d5",
-      "nn/modules/recurrent_base.py": "e1bb4c9cc8e11193e4ba44c6586917568983492b0301d901f82403de768ca698",
+      "nn/modules/recurrent_base.py": "e87c6a9f6cbf20654cf7c2353d77a50424339b84e0a8a75a000f6b085f624cda",
       "nn/modules/recurrent_cells.py": "704eed8b55f93b50ee0807b29f26d8280bf03199aed0b9f3ba698ffa8c5cbfcc",
       "nn/modules/shape.py": "b6c6a9fb26bbade8a655981598b9063d80303a1b8aad467f854e6ba7fe09a140",
       "nn/modules/upsampling.py": "82c25752560159dc79cbcb0feda9c27d98f15c1c359570c150b637f283a7761a",
@@ -706,7 +706,7 @@
       "ops/image.py": "240a373f27c3288e26cebf2d55b97b91ea9561ce453de2ff57cb32d0dac09054",
       "ops/indexing.py": "643ec70a78580e19b7e4082c46b5503762271bb2870cafd5e178f3e0d8790f55",
       "ops/numerical.py": "4f044f93b42ecd96b3b95ca84b4d4de77b6d4fc0e6995d1e48abf3fdc000de72",
-      "ops/random.py": "6df4d54e5425ce94af47e171e408e88c4c1422265c6cb4135454c7819132bff6",
+      "ops/random.py": "cfface1bc8c4de5995044e89434dbbe5d902f0f5d0e6c4e62c0fef7a3327b1cc",
       "ops/reductions.py": "61b24ff41ff7e4ec3ec936c75b48141496aae5e0d3ae0225e29a78ea274c478a",
       "ops/scan.py": "d7df579c38b8d902328d863d7d298a4509cbb5cad1d2804bff38d59f42ca33a0",
       "ops/search.py": "2e174e14ac94e9dfb6076f1399b4cd3774bfef74fe42c00ee7f3b138db9f67fb",
@@ -769,8 +769,8 @@
       "src/bindings/pyjt/py_array_op.cc": "7eb2042c2cfecf8b8bc8bb78c3f52a59552aaac8f31fc2f8d72f9d4e110edc5b",
       "src/bindings/pyjt/py_caller.cc": "88100b5247332602941e62d6df9d65533a1d39226669c8675e378605f33445aa",
       "src/bindings/pyjt/py_caller.h": "8f6c813ad8a5ae7c02132cd38591b4320f2eb344ec3decd69c3230d3c921a171",
-      "src/bindings/pyjt/py_compat_fast.cc": "28cef32eb9fc6de8a9129b50053f8fc6159c80b740a60fd76c4398ce7358f4f2",
-      "src/bindings/pyjt/py_compat_fast.h": "7a5348d66690f73b0b024d5d535c63c52a0a9d75fbba6a348a2b0ac81c395990",
+      "src/bindings/pyjt/py_compat_fast.cc": "b474894cc69a1a69d60886d12f2688f2cc4e40a7d0ebdf7d25af1af5cdb4823d",
+      "src/bindings/pyjt/py_compat_fast.h": "66e3b8dfa65fd8fffea55ed094a9b3618c46fb2f380a512d2edbdf22d898b5a7",
       "src/bindings/pyjt/py_converter.h": "ab4de908dd80cc9fa6ccb5abc60e6bc7507601e424a2006356f3c690fbbe16df",
       "src/bindings/pyjt/py_dispatch_context.h": "7f8680576c85b62d1325f3ae3983ccbc11423850b5a26e57848ae2a6603387d4",
       "src/bindings/pyjt/py_dtype.cc": "ac646467ff9d4331cb0ca4a21ff6fa78f62976e1774da9acc089d483150e180a",
@@ -1191,7 +1191,7 @@
     }
   },
   "jittor-compat": {
-    "commit": "3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df",
+    "commit": "0f16a676fd2275aa4ee606d971f68491a8f06f5d",
     "files": {
       "__init__.py": "47970d6ecfa5b44aec048a42fa76163e44859e9d1a41860e4b7afc6c3b377a43",
       "_aliases.py": "4daadba7e2e2d134cc92b3b679de50abc465f9db066426c92b67c867c0feb58b",
@@ -1326,7 +1326,7 @@
       "torch/installers/distributed.py": "3552b740c727ebada9fd647e90794ea1962e5fe397ddbff45d795dd08103d39a",
       "torch/installers/distributions.py": "f6f81d2e2c04693935d90a1b7a4adb31e88cf18d7d4cccb73ed56812bee34e9d",
       "torch/installers/export.py": "a39558ac425218edbd24045f1f1dd5e0511dd9e8a64824e458b15b4929447510",
-      "torch/installers/factories.py": "fb1bc80fdf32bb02b2fc4f9879be2b8456bae4980a01f5ed3df78fba2e094460",
+      "torch/installers/factories.py": "ec68c69ce461eefb6986a6015bae9629cdfb19fc6b06e9db2d21b0cb99427fd3",
       "torch/installers/nn/__init__.py": "3ca37b4cb6f5daef7c2d316db35d6c5a2d04349117768f4b68aca0c8b1ef65f4",
       "torch/installers/nn/attention.py": "8803780f486082412fd17e2565eddd27eff7002e10bdc66a8f31c7b4e1726e96",
       "torch/installers/nn/extra_api.py": "82b7fa2c8e25ea64bba18debb6e62d2e7a2fdc4f26819f598a5472b41667aade",
@@ -1359,7 +1359,7 @@
       "torch/installers/tensor/autograd_api.py": "dba899476c0fa96320554af8750127bb9c8fe7f3af6825463e099a12f84e482c",
       "torch/installers/tensor/distributed.py": "b94974b50db7125c05114bdcc326ddf2de34a3bd2c5786781f4bd5df648d1011",
       "torch/installers/tensor/indexing.py": "649d6805f3a45885b6e7f9d4337dc01ffdcd128796e789689da2da0d2dc3da72",
-      "torch/installers/tensor/method_api.py": "331c025bf2a7bc8f564d7875408c0ed565a572968baa1fc8d7d781f7d15adc97",
+      "torch/installers/tensor/method_api.py": "eab84365733325a151a5b70db2e1829acd30b8082a0596e90ca03eb1103f173a",
       "torch/installers/tensor/methods.py": "1ecbac17a94c96e9bda746e6387ad855ff7a2dda3ac1063091e008ae464091c3",
       "torch/installers/tensor/ordering.py": "583b076fcb4bc7c783ebf548e7a5d9734ac12109ac9d0ed046a78be576134740",
       "torch/installers/tensor/reductions.py": "7c1d5443ac7f11cbf6440e4a575268141e278cfcc65257585c0e6247d732af2b",

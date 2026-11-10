@@ -57,7 +57,7 @@ python tools/bench_cuda.py report --reference "$WORK/torch" \
 
 ## 结果与范围
 
-普通执行优化的实现、数值校验和测速记录见[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)。当前安装固定 core / compat `3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df`；每轮测速以 PR 标注的源码提交为准。支持声明以[验证记录](validation.md)中与源码绑定的范围为准。
+普通执行优化的实现、数值校验和测速记录见[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)。当前安装固定 core / compat `0f16a676fd2275aa4ee606d971f68491a8f06f5d`；每轮测速以 PR 标注的源码提交为准。支持声明以[验证记录](validation.md)中与源码绑定的范围为准。
 
 这些小规模前向对比不覆盖完整训练、后续解码、所有 KV cache 状态、峰值显存或其它芯片。训练需要独立比较 loss、梯度和参数更新轨迹。性能结果写入 issue/PR，原始日志与数据留在仓外。
 

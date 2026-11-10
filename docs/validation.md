@@ -14,11 +14,11 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:test:tests/models/bert/test_modeling_bert.py; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) | 其他配置 |
-| CPU | official:test:tests/models/clip/test_modeling_clip.py; test_nodes: tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-clip-test-modeling-clip-py-cpu) | 其他配置 |
-| CPU | official:test:tests/models/t5/test_modeling_t5.py; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-t5-test-modeling-t5-py-cpu) | 其他配置 |
-| CPU | official:test:tests/models/vit/test_modeling_vit.py; test_nodes: tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-vit-test-modeling-vit-py-cpu) | 其他配置 |
-| CPU | official:test:tests/models/whisper/test_modeling_whisper.py; test_nodes: tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-whisper-test-modeling-whisper-py-cpu) | 其他配置 |
+| CPU | official:test:tests/models/bert/test_modeling_bert.py; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) | 其他配置 |
+| CPU | official:test:tests/models/clip/test_modeling_clip.py; test_nodes: tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-clip-test-modeling-clip-py-cpu) | 其他配置 |
+| CPU | official:test:tests/models/t5/test_modeling_t5.py; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-t5-test-modeling-t5-py-cpu) | 其他配置 |
+| CPU | official:test:tests/models/vit/test_modeling_vit.py; test_nodes: tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-vit-test-modeling-vit-py-cpu) | 其他配置 |
+| CPU | official:test:tests/models/whisper/test_modeling_whisper.py; test_nodes: tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism; hardware: AMD EPYC 7763 64-Core Processor | 验证 | [执行摘要](#execution-official-test-tests-models-whisper-test-modeling-whisper-py-cpu) | 其他配置 |
 | NVIDIA / CUDA | official:test:tests/models/bert/test_modeling_bert.py; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) | 其他配置 |
 | NVIDIA / CUDA | official:test:tests/models/clip/test_modeling_clip.py; test_nodes: tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-test-tests-models-clip-test-modeling-clip-py-cuda) | 其他配置 |
 | NVIDIA / CUDA | official:test:tests/models/t5/test_modeling_t5.py; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 验证 | [执行摘要](#execution-official-test-tests-models-t5-test-modeling-t5-py-cuda) | 其他配置 |
@@ -371,14 +371,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 9554 64-Core Processor |
+| hardware | AMD EPYC 7763 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
-| compat_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
+| framework_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
+| compat_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -397,14 +397,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 9554 64-Core Processor |
+| hardware | AMD EPYC 7763 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
-| compat_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
+| framework_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
+| compat_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -423,14 +423,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 9554 64-Core Processor |
+| hardware | AMD EPYC 7763 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
-| compat_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
+| framework_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
+| compat_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -449,14 +449,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 9554 64-Core Processor |
+| hardware | AMD EPYC 7763 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
-| compat_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
+| framework_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
+| compat_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -475,14 +475,14 @@
 |---|---|
 | backend | jittor |
 | device | cpu |
-| hardware | AMD EPYC 9554 64-Core Processor |
+| hardware | AMD EPYC 7763 64-Core Processor |
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
-| compat_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
+| framework_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
+| compat_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -507,8 +507,8 @@
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
-| compat_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
+| framework_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
+| compat_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -533,8 +533,8 @@
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
-| compat_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
+| framework_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
+| compat_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -559,8 +559,8 @@
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
-| compat_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
+| framework_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
+| compat_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -585,8 +585,8 @@
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
-| compat_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
+| framework_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
+| compat_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -611,8 +611,8 @@
 | call_results | passed: 1 |
 | versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
-| compat_source_commit | 3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df |
+| framework_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
+| compat_source_commit | 0f16a676fd2275aa4ee606d971f68491a8f06f5d |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |

@@ -5,9 +5,9 @@
   "version": "2.0.0.dev1",
   "framework_source": {
     "repository": "https://github.com/Jittor/jittor",
-    "commit": "3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df",
+    "commit": "0f16a676fd2275aa4ee606d971f68491a8f06f5d",
     "version": "2.0.2",
-    "compat_commit": "3983a2b4c19c5b2b50ffc1ab8723ad25e6b8a5df"
+    "compat_commit": "0f16a676fd2275aa4ee606d971f68491a8f06f5d"
   },
   "upstream": {
     "package": "transformers",

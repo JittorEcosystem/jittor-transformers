@@ -9,8 +9,8 @@
 | 组件 | 配套版本 |
 |---|---|
 | Transformers | 5.9.0 |
-| Jittor core | 2.0.2 / `3983a2b4c19c`（[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)，待合并） |
-| jittor-compat | 2.0.2 / `3983a2b4c19c`（[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)，待合并） |
+| Jittor core | 2.0.2 / `0f16a676fd22`（[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)，待合并） |
+| jittor-compat | 2.0.2 / `0f16a676fd22`（[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)，待合并） |
 | 本 adapter | 2.0.0.dev1 （开发版） |
 
 当前验收以[支持表](docs/support.md)和[验证记录](docs/validation.md)中绑定当前源码的记录为准。本仓维护私有自定义算子注册及 Trainer 训练、保存和新进程恢复流程。[历史记录](https://github.com/JittorEcosystem/jittor-transformers/blob/58a834f1c3590f84a33beb98fe80a480e6640b2d/support/results.json) 保留原框架与硬件身份，当前提交仅授予已经重新执行的范围。
