@@ -57,7 +57,7 @@ Repeat each configuration at least twice and check for other compute processes o
 
 ## Results and scope
 
-Implementation, numerical checks and performance records for the ordinary eager changes are in [core PR #18126](https://github.com/Jittor/jittor/pull/18126). Installation currently pins core / compat `0f16a676fd2275aa4ee606d971f68491a8f06f5d`; each measurement uses the source commit stated in the PR. Support claims follow the source-bound scope in the [validation ledger](validation.en.md).
+Implementation, numerical checks and performance records for the ordinary eager changes are in [core PR #18126](https://github.com/Jittor/jittor/pull/18126). Installation currently pins core / compat `37231dc6da832351971df348ac9e056fd28113e9`; each measurement uses the source commit stated in the PR. Support claims follow the source-bound scope in the [validation ledger](validation.en.md).
 
 These small forward comparisons do not cover full training, subsequent decoding, all KV-cache states, peak memory or other chips. Training requires separate loss, gradient and parameter-update comparisons. Record performance results in issues/PRs and keep raw logs and data outside the repository.
 
