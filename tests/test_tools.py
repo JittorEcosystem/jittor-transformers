@@ -274,6 +274,8 @@ def test_matrix_starts_with_tests_and_defines_acceptance_depth(english):
     assert ('all relevant input and parameter gradients' if english else '全部相关输入梯度与参数梯度') in text
     assert ('evidence is pending at the required depth' if english else '所需深度的证据待完成') in text
     assert ('optimizer-state trajectories' if english else '优化器状态轨迹') in text
+    assert ('layered training acceptance' if english else '分层训练验收') in text
+    assert ('joint hard gates' if english else '共同设门槛') in text
 
 
 def test_support_discovery_excludes_internal_symbols_and_helpers():

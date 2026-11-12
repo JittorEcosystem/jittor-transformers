@@ -59,6 +59,6 @@ python tools/bench_cuda.py report --reference "$WORK/torch" \
 
 普通执行优化的实现、数值校验和测速记录见[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)。当前安装固定 core / compat `37231dc6da832351971df348ac9e056fd28113e9`；每轮测速以 PR 标注的源码提交为准。支持声明以[验证记录](validation.md)中与源码绑定的范围为准。
 
-这些小规模前向对比不覆盖完整训练、后续解码、所有 KV cache 状态、峰值显存或其它芯片。训练需要独立比较 loss、梯度和参数更新轨迹。性能结果写入 issue/PR，原始日志与数据留在仓外。
+这些小规模前向对比不覆盖完整训练、后续解码、所有 KV cache 状态、峰值显存或其它芯片。训练采用[分层数值验收](training-quality.md)，同时要求同状态完整计算、独立优化器和独立任务质量通过；自由参数轨迹保留用于归因。性能结果写入 issue/PR，原始日志与数据留在仓外。
 
 历史测速表可在[固定提交](https://github.com/JittorEcosystem/jittor-transformers/blob/58a834f1c3590f84a33beb98fe80a480e6640b2d/docs/benchmarks.md)查看，其中包含不同的图策略。选择编译实验时另建输出目录，并记录具体模式：`--torch-compile default --no-cuda-graphs` 可用于原生 PyTorch 编译对照；`--compile` 与 `--torch-compile reduce-overhead` 属于显式重放模式，工具拒绝将其与 `--no-cuda-graphs` 组合。不同执行模式分别报告。

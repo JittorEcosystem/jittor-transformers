@@ -635,7 +635,7 @@ Original selected nodes:
 
 ## Unit tests and current acceptance
 
-Recorded host: 196 passed, 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only; no numerical or device acceptance.
+Recorded host: 222 passed, 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only; no numerical or device acceptance.
 
 Official candidate records: 10; recorded node executions: 10.
 
