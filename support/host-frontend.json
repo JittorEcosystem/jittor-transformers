@@ -3,7 +3,7 @@
   "purpose": "host-contracts-only",
   "repository": "https://github.com/Jittor/jittor",
   "commit": "0fa1e0a563ff72d0f33cb9f3cc12c8e6a28c27d5",
-  "runtime_commit": "37231dc6da832351971df348ac9e056fd28113e9",
+  "runtime_commit": "036b74ee7c6b12848eb08bf349828807301cc3dd",
   "archive_sha256": "5eddfbe556f3646811d5c539cd5664ba26295146a3134eccc590a24b7e0bd31a",
   "files_sha256": {
     "module_patcher.py": "c443682048b034ece19908b3368531f363d115d1a519689eaf918c0f58463d7c",

@@ -1,6 +1,6 @@
 # 安装与使用
 
-本分支固定到已公开的 Jittor core / compat 提交 `37231dc6da832351971df348ac9e056fd28113e9`，对应[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)。该 PR 基于最新 `2.0-refactor`，尚未合并；安装会自动取得固定源码。历史验收仍以各记录中的源码提交为准；切换依赖不会自动继承旧提交的验收结论。
+本分支固定到已公开的 Jittor core / compat 提交 `036b74ee7c6b12848eb08bf349828807301cc3dd`，对应[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)。该 PR 基于最新 `2.0-refactor`，尚未合并；安装会自动取得固定源码。历史验收仍以各记录中的源码提交为准；切换依赖不会自动继承旧提交的验收结论。
 
 [中文](quickstart.md) · [English](quickstart.en.md)
 

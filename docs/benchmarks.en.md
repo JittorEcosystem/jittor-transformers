@@ -20,7 +20,7 @@ python tools/benchmark.py --backend jittor --device cpu --model "$MODEL_DIR" \
 
 ## CUDA ordinary eager comparison
 
-`tools/bench_cuda.py` prepares configuration, safetensors weights and npz inputs once in an independent native PyTorch environment, then loads exactly the same content in both environments. Common small forward cases:
+`tools/bench_cuda.py` prepares configuration, safetensors weights and npz inputs once in an independent native PyTorch environment, then loads exactly the same content in both environments. Common small cases:
 
 | Case | Default workload |
 |---|---|
@@ -29,8 +29,10 @@ python tools/benchmark.py --backend jittor --device cpu --model "$MODEL_DIR" \
 | `clip_contrastive` | B=8, text S=128, images 3×32×32 |
 | `bert_inference` | B=8, S=128 |
 | `vit_inference` | B=8, images 3×64×64, 8×8 patches |
+| `bert_train` | B=8, S=128; ordinary forward, backward and AdamW update |
+| `vit_train` | B=8, images 3×64×64; ordinary forward, backward and AdamW update |
 
-These cases use small generated model configurations to identify framework overhead. Local-model tasks such as `qwen3_prefill` can be selected separately; pass `--qwen3-model "$MODEL_DIR"` when preparing Qwen3.
+These cases use small generated model configurations to identify framework overhead. Prepare and run training separately with `--cases bert_train vit_train`. Keep larger configurations and complete weights in a separate `WORK` directory, retaining actual configuration, weight and input hashes; fixed acceptance configurations are recorded in the core PR. Local-model tasks such as `qwen3_prefill` can be selected separately; pass `--qwen3-model "$MODEL_DIR"` when preparing Qwen3.
 
 Run each command in its corresponding environment; the native reference must not inherit the Jittor shim. Set `WORK` to an external directory. Run both stacks sequentially on the same idle GPU with matching thread, precision, attention and cache settings.
 
@@ -57,8 +59,8 @@ Repeat each configuration at least twice and check for other compute processes o
 
 ## Results and scope
 
-Implementation, numerical checks and performance records for the ordinary eager changes are in [core PR #18126](https://github.com/Jittor/jittor/pull/18126). Installation currently pins core / compat `37231dc6da832351971df348ac9e056fd28113e9`; each measurement uses the source commit stated in the PR. Support claims follow the source-bound scope in the [validation ledger](validation.en.md).
+Implementation, numerical checks and performance records for the ordinary eager changes are in [core PR #18126](https://github.com/Jittor/jittor/pull/18126). Installation currently pins core / compat `036b74ee7c6b12848eb08bf349828807301cc3dd`; each measurement uses the source commit stated in the PR. Support claims follow the source-bound scope in the [validation ledger](validation.en.md).
 
-These small forward comparisons do not cover full training, subsequent decoding, all KV-cache states, peak memory or other chips. Training uses [layered numerical acceptance](training-quality.en.md): same-state complete computation, independent optimizer and independent task quality are joint requirements; free parameter trajectories remain attribution evidence. Record performance results in issues/PRs and keep raw logs and data outside the repository.
+Each conclusion binds its actual model configuration, dtype, device and execution mode. Subsequent decoding, KV cache, Trainer, save/resume, mixed precision, distributed execution, peak memory and other chips require separate acceptance. Training uses [layered numerical acceptance](training-quality.en.md): same-state complete computation, independent optimizer and independent task quality are joint requirements; free parameter trajectories remain attribution evidence. Record performance results in issues/PRs and keep raw logs and data outside the repository.
 
 Historical benchmark tables remain at a [fixed commit](https://github.com/JittorEcosystem/jittor-transformers/blob/58a834f1c3590f84a33beb98fe80a480e6640b2d/docs/benchmarks.en.md) and include different graph policies. Give compilation experiments separate output directories and record their exact mode: `--torch-compile default --no-cuda-graphs` supports a native PyTorch compilation comparison; `--compile` and `--torch-compile reduce-overhead` are explicit replay modes and cannot be combined with `--no-cuda-graphs`. Report execution modes separately.

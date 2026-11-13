@@ -375,10 +375,10 @@
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
-| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
-| compat_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -401,10 +401,10 @@
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
-| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
-| compat_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -427,10 +427,10 @@
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
-| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
-| compat_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -453,10 +453,10 @@
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
-| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
-| compat_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -479,10 +479,10 @@
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
-| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
-| compat_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -505,10 +505,10 @@
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
-| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
-| compat_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -531,10 +531,10 @@
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
-| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
-| compat_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -557,10 +557,10 @@
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
-| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
-| compat_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -583,10 +583,10 @@
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
-| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
-| compat_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -609,10 +609,10 @@
 | exit_code | 0 |
 | collected_nodes | 1 |
 | call_results | passed: 1 |
-| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
 | upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
-| framework_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
-| compat_source_commit | 37231dc6da832351971df348ac9e056fd28113e9 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |

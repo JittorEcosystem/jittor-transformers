@@ -20,7 +20,7 @@ python tools/benchmark.py --backend jittor --device cpu --model "$MODEL_DIR" \
 
 ## CUDA 普通执行对比
 
-`tools/bench_cuda.py` 在独立的原生 PyTorch 环境中一次性生成 config、safetensors 权重和 npz 输入，再让两套环境加载完全相同的内容。常用的小规模前向用例：
+`tools/bench_cuda.py` 在独立的原生 PyTorch 环境中一次性生成 config、safetensors 权重和 npz 输入，再让两套环境加载完全相同的内容。常用的小规模用例：
 
 | 用例 | 默认工作负载 |
 |---|---|
@@ -29,8 +29,10 @@ python tools/benchmark.py --backend jittor --device cpu --model "$MODEL_DIR" \
 | `clip_contrastive` | B=8，文本 S=128，图像 3×32×32 |
 | `bert_inference` | B=8，S=128 |
 | `vit_inference` | B=8，图像 3×64×64，8×8 patch |
+| `bert_train` | B=8，S=128；普通前向、反向与 AdamW 更新 |
+| `vit_train` | B=8，图像 3×64×64；普通前向、反向与 AdamW 更新 |
 
-这些用例使用工具生成的小模型配置，用于定位框架开销。`qwen3_prefill` 等本地模型任务可另行选取；准备 Qwen3 时传入 `--qwen3-model "$MODEL_DIR"`。
+这些用例使用工具生成的小模型配置，用于定位框架开销。训练用例可通过 `--cases bert_train vit_train` 单独准备和运行。更大的模型配置与完整权重放在独立 `WORK` 目录，记录实际 config、权重与输入哈希；固定验收配置见核心 PR。`qwen3_prefill` 等本地模型任务可另行选取；准备 Qwen3 时传入 `--qwen3-model "$MODEL_DIR"`。
 
 下面命令分别在对应环境运行；原生参考环境不继承 Jittor shim。`WORK` 指向仓外目录。两侧依次使用同一张空闲 GPU，保持相同的线程、精度、注意力和 cache 设置。
 
@@ -57,8 +59,8 @@ python tools/bench_cuda.py report --reference "$WORK/torch" \
 
 ## 结果与范围
 
-普通执行优化的实现、数值校验和测速记录见[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)。当前安装固定 core / compat `37231dc6da832351971df348ac9e056fd28113e9`；每轮测速以 PR 标注的源码提交为准。支持声明以[验证记录](validation.md)中与源码绑定的范围为准。
+普通执行优化的实现、数值校验和测速记录见[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)。当前安装固定 core / compat `036b74ee7c6b12848eb08bf349828807301cc3dd`；每轮测速以 PR 标注的源码提交为准。支持声明以[验证记录](validation.md)中与源码绑定的范围为准。
 
-这些小规模前向对比不覆盖完整训练、后续解码、所有 KV cache 状态、峰值显存或其它芯片。训练采用[分层数值验收](training-quality.md)，同时要求同状态完整计算、独立优化器和独立任务质量通过；自由参数轨迹保留用于归因。性能结果写入 issue/PR，原始日志与数据留在仓外。
+每项结论绑定实际模型配置、dtype、设备和执行模式。后续解码、KV cache、Trainer、保存/恢复、混合精度、分布式、峰值显存和其它芯片分别验收。训练采用[分层数值验收](training-quality.md)，同时要求同状态完整计算、独立优化器和独立任务质量通过；自由参数轨迹保留用于归因。性能结果写入 issue/PR，原始日志与数据留在仓外。
 
 历史测速表可在[固定提交](https://github.com/JittorEcosystem/jittor-transformers/blob/58a834f1c3590f84a33beb98fe80a480e6640b2d/docs/benchmarks.md)查看，其中包含不同的图策略。选择编译实验时另建输出目录，并记录具体模式：`--torch-compile default --no-cuda-graphs` 可用于原生 PyTorch 编译对照；`--compile` 与 `--torch-compile reduce-overhead` 属于显式重放模式，工具拒绝将其与 `--no-cuda-graphs` 组合。不同执行模式分别报告。
