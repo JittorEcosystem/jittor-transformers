@@ -53,7 +53,7 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 | Host | 仅工具、fixture、元数据与打包契约，不是数值或设备验收。 |
 | L1：可执行 | 在声明设备上真实调用官方 API，完成且无错误。 |
 | L2：数值一致 | 独立原生 PyTorch 参考使用相同上游版本、checkpoint、全部参数与 buffers、输入、seed、dtype 和设备。按场景比较前向输出/logits/loss；指标库比较输出与累积状态。可微或训练声明还必须比较全部相关输入梯度与参数梯度，包括 None/零/NaN/Inf 语义一致。逐 dtype 声明 atol/rtol，不要求逐位相等；纯推理的反向可注明理由后标为不适用。 |
-| L3：可训练 | 在 L2 基础上比较多步 loss、参数与优化器状态轨迹；声明保存/恢复能力时，还需验证 save/reload 后继续训练。单次前向反向或仅 loss 下降不足。 |
+| L3：可训练 | 在 L2 基础上采用[分层训练验收](training-quality.md)：同状态完整计算、独立优化器与独立持续训练质量共同设门槛，自由参数与优化器状态轨迹用于归因并保留原始差异。声明保存/恢复能力时，另验证 save/reload 后继续训练，保留原有恢复断言。单次前向反向或仅 loss 下降不足。 |
 | L4：性能验收 | 满足所需正确性深度，再用真实规模任务、同步预热测量、峰值内存、独立基线和预先声明的阈值验收；只有计时结果不足。 |
 
 **各适用等级都要求真实设备 placement 与零 fallback。**CPU 对比原生 CPU；CUDA、ROCm、Ascend 分别绑定具体实测硬件。记录每个测试节点及子进程的真实设备。
@@ -85,6 +85,6 @@ CUDA 使用同一分配内的独立解释器，将 `--device` 改为 `cuda`。�
 
 ## Host CI 的公共依赖
 
-push/PR 的 host 作业通过 `requirements/host-frontend.txt` 安装公共 frontend，并校验归档哈希；随后用 `tools/check_host_frontend.py` 检查 `support/host-frontend.json`。该公开版本的注册、事务辅助代码与数值验收所用核心版本的六个记录文件逐字节一致。Host 测试在受控 fixture 中加载这些辅助代码，不导入原生运行时。运行时依赖与 CPU/CUDA 证据仍绑定 `compatibility.json`；host 配置不授予设备验收。核心提交尚未公开期间，运行时回放仍需要匹配的本地 core/compat wheel 交付。
+push/PR 的 host 作业通过 `requirements/host-frontend.txt` 安装公共 frontend，并校验归档哈希；随后用 `tools/check_host_frontend.py` 检查 `support/host-frontend.json`。该公开版本的注册、事务辅助代码与数值验收所用核心版本的六个记录文件逐字节一致。Host 测试在受控 fixture 中加载这些辅助代码，不导入原生运行时。运行时依赖与 CPU/CUDA 证据仍绑定 `compatibility.json`；host 配置不授予设备验收。当前运行时固定到公开的 `2.0-refactor` 提交；历史证据不因依赖更新而重新授予设备验收。
 
 [旧框架证据归档](../support/prior-framework-evidence.json)保留上游 main 新增的昇腾记录、原始核心版本与原始结果文件哈希；这些记录需要在当前 pin 上重新执行后，才能授予当前设备验收。

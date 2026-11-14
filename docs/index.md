@@ -5,6 +5,7 @@
 - [安装](quickstart.md)
 - [支持范围](support.md)
 - [测试](testing.md)
+- [持续训练的数值验收](training-quality.md)
 - [测速](benchmarks.md)
 - [官方教程](upstream-guide.md)
 - [维护](development.md)

@@ -10,8 +10,8 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE.txt"}
 dependencies = [
-    "jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/e9f936937565ecf5608eabaa86b82f91385fcd60",
-    "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/e9f936937565ecf5608eabaa86b82f91385fcd60#subdirectory=compat",
+    "jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/036b74ee7c6b12848eb08bf349828807301cc3dd",
+    "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/036b74ee7c6b12848eb08bf349828807301cc3dd#subdirectory=compat",
     "transformers==5.9.0",
 ]
 

@@ -1,6 +1,6 @@
 # Installation and usage
 
-This working branch uses a local integration commit. Install the local wheel delivery described below; its source archive, Git bundle and manifest preserve the full source identity.
+This branch pins published Jittor core / compat commit `036b74ee7c6b12848eb08bf349828807301cc3dd` from [core PR #18126](https://github.com/Jittor/jittor/pull/18126). That PR targets the latest `2.0-refactor` and is pending merge. Installation fetches the pinned source automatically. Historical acceptance remains tied to the source commit in each record; changing dependencies does not transfer those acceptance claims.
 
 [中文](quickstart.md) · [English](quickstart.en.md)
 
@@ -36,7 +36,3 @@ python examples/generate.py --model "$MODEL_DIR" --backend jittor --device cpu
 The path must already contain complete weights/config/tokenizer. No model is downloaded. Materialized construction uses real CPU storage; it is not meta support. Custom loaders, quantization and hub kernels are outside this policy.
 
 See [official tutorials](upstream-guide.en.md) for API usage and [support](support.en.md) for the current boundary. Use a completely separate native-PyTorch environment for reference runs, without candidate shim paths.
-
-## Local wheel delivery
-
-An unpublished framework integration commit can be delivered as source and wheels. For that delivery, use its `install.py` to install the supplied core/compat and integration wheels into an independent environment with the pinned upstream dependencies, then source its `activate.sh`. The installer verifies artifact hashes and avoids resolving unpublished GitHub archive URLs. Treat the full commit in this repository's compatibility configuration and the Git-derived runtime locks as the source identity.

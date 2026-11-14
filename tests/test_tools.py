@@ -61,6 +61,19 @@ def test_jittor_cpu_measurement_flushes_lazy_work(monkeypatch):
     assert events==['flush']
 
 
+@pytest.mark.parametrize('device,owner', [('cuda', 'cuda'), ('ascend', 'npu')])
+def test_accelerator_measurement_uses_one_public_synchronize(monkeypatch, device, owner):
+    events=[]
+    class Var:pass
+    jt=SimpleNamespace(Var=Var, sync_all=lambda:events.append('extra_flush'))
+    monkeypatch.setitem(sys.modules, 'jittor', jt)
+    # The compat device API submits lazy work and waits for the device itself.
+    torch=SimpleNamespace(Tensor=Var, **{
+        owner:SimpleNamespace(synchronize=lambda:events.append('submit_and_wait'))})
+    _runtime.synchronize(torch, device)
+    assert events==['submit_and_wait']
+
+
 def test_measurement_counts_warmup_and_waits_after_each_step(monkeypatch):
     events=[];clock=iter([0.,2.,4.,7.])
     monkeypatch.setattr(_measure.time,'perf_counter',lambda:next(clock))
@@ -261,6 +274,8 @@ def test_matrix_starts_with_tests_and_defines_acceptance_depth(english):
     assert ('all relevant input and parameter gradients' if english else '全部相关输入梯度与参数梯度') in text
     assert ('evidence is pending at the required depth' if english else '所需深度的证据待完成') in text
     assert ('optimizer-state trajectories' if english else '优化器状态轨迹') in text
+    assert ('layered training acceptance' if english else '分层训练验收') in text
+    assert ('joint hard gates' if english else '共同设门槛') in text
 
 
 def test_support_discovery_excludes_internal_symbols_and_helpers():

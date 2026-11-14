@@ -97,8 +97,10 @@ def register(register_module_patch):
     from .transformers_qwen35 import register as register_qwen35
 
     from .custom_ops import register as register_custom_ops
+    from .transformers_t5 import register as register_t5
 
     register_custom_ops(register_module_patch)
     register_materialized_loading(register_module_patch)
     register_qwen35(register_module_patch)
+    register_t5(register_module_patch)
     register_module_patch("transformers.utils.import_utils", patch_import_utils)
