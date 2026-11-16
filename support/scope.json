@@ -29493,10 +29493,30 @@
           "historical_l2_run_id": "l2:official:test:tests/utils/test_model_output.py:cpu"
         },
         "cuda": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:test:tests/utils/test_model_output.py:cuda",
+          "hardware": "NVIDIA A800 80GB PCIe",
+          "test_nodes": [
+            "tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_set_keys",
+            "tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree"
+          ],
           "historical_run_id": "official:test:tests/utils/test_model_output.py:cuda",
-          "historical_l2_run_id": "l2:official:test:tests/utils/test_model_output.py:cuda"
+          "historical_l2_run_id": "l2:official:test:tests/utils/test_model_output.py:cuda",
+          "required_level": "L2",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "native PyTorch with explicit CUDA fixture placement",
+            "official execution": "asynchronous"
+          },
+          "l2_run_id": "l2:official:test:tests/utils/test_model_output.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -29846,10 +29866,22 @@
           "l2_run_id": "l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu"
         },
         "cuda": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/audio-classification/run_audio_classification.py:cuda",
+          "hardware": "NVIDIA A800 80GB PCIe",
+          "test_nodes": [
+            "tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism"
+          ],
           "historical_run_id": "official:example:examples/pytorch/audio-classification/run_audio_classification.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cuda",
+          "required_level": "L2",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture",
+            "official execution": "asynchronous"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -29987,10 +30019,15 @@
           "test_nodes": [
             "tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/contrastive-image-text/run_clip.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/contrastive-image-text/run_clip.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/contrastive-image-text/run_clip.py:cuda",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/contrastive-image-text/run_clip.py:cuda"
         },
         "rocm": {
           "status": "unverified"
@@ -30037,10 +30074,15 @@
           "test_nodes": [
             "tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/image-classification/run_image_classification.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/image-classification/run_image_classification.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/image-classification/run_image_classification.py:cuda",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/image-classification/run_image_classification.py:cuda"
         },
         "rocm": {
           "status": "unverified"
@@ -30110,10 +30152,22 @@
           "l2_run_id": "l2:official:example:examples/pytorch/image-pretraining/run_mae.py:cpu"
         },
         "cuda": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/image-pretraining/run_mae.py:cuda",
+          "hardware": "NVIDIA A800 80GB PCIe",
+          "test_nodes": [
+            "tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load"
+          ],
           "historical_run_id": "official:example:examples/pytorch/image-pretraining/run_mae.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/image-pretraining/run_mae.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/image-pretraining/run_mae.py:cuda",
+          "required_level": "L2",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture",
+            "official execution": "asynchronous"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/image-pretraining/run_mae.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -30212,10 +30266,22 @@
           "l2_run_id": "l2:official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu"
         },
         "cuda": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cuda",
+          "hardware": "NVIDIA A800 80GB PCIe",
+          "test_nodes": [
+            "tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism"
+          ],
           "historical_run_id": "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cuda",
+          "required_level": "L2",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture",
+            "official execution": "asynchronous"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -30407,10 +30473,15 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/language-modeling/run_mlm.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/language-modeling/run_mlm.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/language-modeling/run_mlm.py:cuda",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/language-modeling/run_mlm.py:cuda"
         },
         "rocm": {
           "status": "unverified"
@@ -30544,10 +30615,15 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/multiple-choice/run_swag.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cuda",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cuda"
         },
         "rocm": {
           "status": "unverified"
@@ -30622,10 +30698,22 @@
           "l2_run_id": "l2:official:example:examples/pytorch/object-detection/run_object_detection.py:cpu"
         },
         "cuda": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/object-detection/run_object_detection.py:cuda",
+          "hardware": "NVIDIA A800 80GB PCIe",
+          "test_nodes": [
+            "tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism"
+          ],
           "historical_run_id": "official:example:examples/pytorch/object-detection/run_object_detection.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/object-detection/run_object_detection.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/object-detection/run_object_detection.py:cuda",
+          "required_level": "L2",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture",
+            "official execution": "asynchronous"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/object-detection/run_object_detection.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -30701,10 +30789,15 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/question-answering/run_qa.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cuda",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cuda"
         },
         "rocm": {
           "status": "unverified"
@@ -30861,10 +30954,22 @@
           "l2_run_id": "l2:official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu"
         },
         "cuda": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cuda",
+          "hardware": "NVIDIA A800 80GB PCIe",
+          "test_nodes": [
+            "tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism"
+          ],
           "historical_run_id": "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cuda",
+          "required_level": "L2",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture",
+            "official execution": "asynchronous"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -30934,10 +31039,22 @@
           "l2_run_id": "l2:official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu"
         },
         "cuda": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cuda",
+          "hardware": "NVIDIA A800 80GB PCIe",
+          "test_nodes": [
+            "tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism"
+          ],
           "historical_run_id": "official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cuda",
+          "required_level": "L2",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture",
+            "official execution": "asynchronous"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -30984,10 +31101,15 @@
           "test_nodes": [
             "tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cuda",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cuda"
         },
         "rocm": {
           "status": "unverified"
@@ -31092,10 +31214,15 @@
           "test_nodes": [
             "tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/summarization/run_summarization.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/summarization/run_summarization.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/summarization/run_summarization.py:cuda",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/summarization/run_summarization.py:cuda"
         },
         "rocm": {
           "status": "unverified"
@@ -31173,10 +31300,15 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/text-classification/run_classification.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/text-classification/run_classification.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/text-classification/run_classification.py:cuda",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/text-classification/run_classification.py:cuda"
         },
         "rocm": {
           "status": "unverified"
@@ -31304,10 +31436,22 @@
           "l2_run_id": "l2:official:example:examples/pytorch/text-generation/run_generation.py:cpu"
         },
         "cuda": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/text-generation/run_generation.py:cuda",
+          "hardware": "NVIDIA A800 80GB PCIe",
+          "test_nodes": [
+            "tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor"
+          ],
           "historical_run_id": "official:example:examples/pytorch/text-generation/run_generation.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/text-generation/run_generation.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/text-generation/run_generation.py:cuda",
+          "required_level": "L2",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture",
+            "official execution": "asynchronous"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/text-generation/run_generation.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -31383,10 +31527,15 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/token-classification/run_ner.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cuda",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cuda"
         },
         "rocm": {
           "status": "unverified"
@@ -31516,10 +31665,22 @@
           "l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cpu"
         },
         "cuda": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/translation/run_translation.py:cuda",
+          "hardware": "NVIDIA A800 80GB PCIe",
+          "test_nodes": [
+            "tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism"
+          ],
           "historical_run_id": "official:example:examples/pytorch/translation/run_translation.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cuda",
+          "required_level": "L2",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "archived native PyTorch CUDA capture",
+            "official execution": "asynchronous"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
@@ -31712,10 +31873,22 @@
           "l2_run_id": "l2:official:example:examples/scheduler/run_greedy.py:cpu"
         },
         "cuda": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/scheduler/run_greedy.py:cuda",
+          "hardware": "NVIDIA A800 80GB PCIe",
+          "test_nodes": [
+            "tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params"
+          ],
           "historical_run_id": "official:example:examples/scheduler/run_greedy.py:cuda",
-          "historical_l2_run_id": "l2:official:example:examples/scheduler/run_greedy.py:cuda"
+          "historical_l2_run_id": "l2:official:example:examples/scheduler/run_greedy.py:cuda",
+          "required_level": "L2",
+          "selection": {
+            "L2 hardware": "NVIDIA A800 80GB PCIe",
+            "L2 reference": "native PyTorch with explicit CUDA fixture placement",
+            "official execution": "asynchronous"
+          },
+          "l2_run_id": "l2:official:example:examples/scheduler/run_greedy.py:cuda",
+          "level": "L2"
         },
         "rocm": {
           "status": "unverified"
