@@ -57,6 +57,17 @@ def validate_evidence(record, case, device, lock):
         raise ValueError('runtime identity is missing')
     return sorted(calls)
 
+
+def official_execution_claim(previous, run_id, hardware, nodes):
+    """Refresh L1 execution while keeping separate L2 evidence and scope."""
+    claim = dict(status='bounded_pass', run_id=run_id, hardware=hardware, test_nodes=nodes)
+    for key in ('level', 'required_level', 'l2_run_id', 'l2_failure_id',
+                'historical_run_id', 'historical_l2_run_id'):
+        if key in previous:
+            claim[key] = previous[key]
+    return claim
+
+
 def validate(scope, results, lock):
     for case in scope['cases']+scope.get('upstream_features',[]):
         if any(path not in lock['files'] or not path.startswith('tests/') for path in case['official_paths']):
@@ -352,7 +363,8 @@ def main():
         run_id=case['id']+':'+args.device
         record['raw_sha256']=hashlib.sha256(raw).hexdigest()
         results['official_runs'][run_id]=record
-        case['backends'][args.device]=dict(status='bounded_pass',run_id=run_id,hardware=args.hardware,test_nodes=nodes)
+        case['backends'][args.device] = official_execution_claim(
+            case['backends'][args.device], run_id, args.hardware, nodes)
         changed=True
     if args.l2_record:
         if import_l2(args.l2_record,scope,results):

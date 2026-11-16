@@ -494,5 +494,12 @@ def test_task_remains_partial_until_its_evidenced_level_matches_the_l2_target():
     assert case_status(case, 'cpu') == 'partial'
     assert status([case], 'cpu') == 'partial'
     assert status([case], 'cuda') == 'verified'
-    case['backends']['cpu']['level'] = 'L2'
+    case['backends']['cpu'] = support_matrix.official_execution_claim(
+        case['backends']['cpu'], 'updated-run', 'CPU', ['tests/demo.py::test_demo'])
+    assert case['backends']['cpu']['run_id'] == 'updated-run'
+    assert status([case], 'cpu') == 'partial'
+    case['backends']['cpu'].update(level='L2', l2_run_id='comparison')
+    case['backends']['cpu'] = support_matrix.official_execution_claim(
+        case['backends']['cpu'], 'final-run', 'CPU', ['tests/demo.py::test_demo'])
+    assert case['backends']['cpu']['l2_run_id'] == 'comparison'
     assert status([case], 'cpu') == 'verified'
