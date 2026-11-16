@@ -116,6 +116,9 @@ def validate_l2(scope,results,lock):
     bound=set()
     for case in scope['cases']+scope.get('upstream_features',[]):
         for device,claim in case['backends'].items():
+            if 'required_level' in claim and (claim['required_level'] != 'L2'
+                    or claim.get('level') not in ('L1','L2') or claim.get('status') != 'bounded_pass'):
+                raise ValueError('an L2 target requires bounded execution evidence at L1 or L2')
             if claim.get('level')=='L2' and not claim.get('l2_run_id'):
                 raise ValueError('L2 level requires a comparison record')
             if claim.get('l2_run_id') and claim.get('l2_failure_id'):

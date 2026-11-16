@@ -55,8 +55,16 @@ def task_complete(cases):
     # accelerator must not block a CPU/CUDA configuration whose own evidence
     # passes, so other devices are deliberately not consulted here.
     return not any(case.get('limitations') for case in cases)
+def case_status(case, device):
+    evidence = claim(case, device)
+    if (evidence['status'] in PASS and evidence.get('required_level') == 'L2'
+            and evidence.get('level') != 'L2'):
+        return 'partial'
+    return evidence['status']
+
+
 def status(cases,device):
-    states={claim(c,device)['status'] for c in cases}
+    states={case_status(c,device) for c in cases}
     claimed=states-{'unverified','not_applicable'}
     if claimed&PASS:
         # A task whose declared representative configuration is fully covered
@@ -64,7 +72,7 @@ def status(cases,device):
         # and any recorded limitation keeps the task partial. The unit-test
         # task declares only the selected official nodes, so the same rule
         # applies to it.
-        if claimed<=PASS and task_complete(cases) and cases:
+        if claimed<=PASS and 'partial' not in claimed and task_complete(cases) and cases:
             return 'verified'
         return 'partial'
     # A failure or incompatibility in one selected configuration is not a task-wide conclusion.
@@ -134,7 +142,10 @@ def validation(tasks,results,english,preface=''):
             if not cases:
                 lines.append('| '+DEVICE_NAMES[device]+' | '+('No configuration recorded' if english else '尚未登记配置')+' | '+label('unverified',english)+' | — | '+('All configurations unverified' if english else '全部配置未验证')+' |');continue
             for case in cases:
-                c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state=('verified' if c['status'] in PASS and task_complete(task['cases']) and task['cases'] else 'partial') if c['status'] in PASS else c['status']
+                c=claim(case,device);run=runs(results).get(c.get('run_id'),{})
+                state = case_status(case, device)
+                if state in PASS and state != 'partial':
+                    state = 'verified' if task_complete(task['cases']) else 'partial'
                 if run and run.get('exit_code') not in (None,0):state='failed'
                 selected={k:c[k] for k in ('level','selection','scope','test_nodes','hardware') if c.get(k)}
                 selected.update({k:case[k] for k in ('models','parameters','oracle','tolerances') if case.get(k)})
@@ -146,7 +157,11 @@ def validation(tasks,results,english,preface=''):
                 if c.get('l2_failure_id'):
                     evidence_parts.append('['+('L2 finding' if english else 'L2 发现')+'](#execution-'+anchor(c['l2_failure_id'])+')')
                 evidence=' · '.join(evidence_parts) or '—'
-                lines.append('| '+DEVICE_NAMES[device]+' | '+inline(case.get('id'))+'; '+(inline(selected) if selected else ('Selection not recorded' if english else '未记录选择细节'))+' | '+label(state,english)+' | '+evidence+' | '+inline(case.get('limitations') or ('Other configurations' if english else '其他配置'))+' |')
+                uncovered = case.get('limitations') or ('Other configurations' if english else '其他配置')
+                if c.get('required_level') == 'L2' and c.get('level') != 'L2':
+                    pending = 'L2 comparison pending' if english else 'L2 数值对照待复验'
+                    uncovered = [pending, uncovered]
+                lines.append('| '+DEVICE_NAMES[device]+' | '+inline(case.get('id'))+'; '+(inline(selected) if selected else ('Selection not recorded' if english else '未记录选择细节'))+' | '+label(state,english)+' | '+evidence+' | '+inline(uncovered)+' |')
         lines.append('')
     lines+=['<a id="execution-results"></a>','','## '+('Execution summaries' if english else '执行摘要'),'']
     records=runs(results)
