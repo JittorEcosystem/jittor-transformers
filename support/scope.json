@@ -29833,10 +29833,17 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu",
+          "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
+          "test_nodes": [
+            "tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism"
+          ],
           "historical_run_id": "official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu",
+          "level": "L2",
+          "required_level": "L2",
+          "l2_run_id": "l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu"
         },
         "cuda": {
           "status": "unverified",
@@ -29967,10 +29974,11 @@
           "test_nodes": [
             "tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/contrastive-image-text/run_clip.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/contrastive-image-text/run_clip.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/contrastive-image-text/run_clip.py:cpu",
+          "l2_run_id": "l2:official:example:examples/pytorch/contrastive-image-text/run_clip.py:cpu"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30016,10 +30024,11 @@
           "test_nodes": [
             "tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/image-classification/run_image_classification.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/image-classification/run_image_classification.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/image-classification/run_image_classification.py:cpu",
+          "l2_run_id": "l2:official:example:examples/pytorch/image-classification/run_image_classification.py:cpu"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30088,10 +30097,17 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/image-pretraining/run_mae.py:cpu",
+          "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
+          "test_nodes": [
+            "tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load"
+          ],
           "historical_run_id": "official:example:examples/pytorch/image-pretraining/run_mae.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/image-pretraining/run_mae.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/image-pretraining/run_mae.py:cpu",
+          "level": "L2",
+          "required_level": "L2",
+          "l2_run_id": "l2:official:example:examples/pytorch/image-pretraining/run_mae.py:cpu"
         },
         "cuda": {
           "status": "unverified",
@@ -30183,10 +30199,17 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu",
+          "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
+          "test_nodes": [
+            "tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism"
+          ],
           "historical_run_id": "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu",
+          "level": "L2",
+          "required_level": "L2",
+          "l2_run_id": "l2:official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu"
         },
         "cuda": {
           "status": "unverified",
@@ -30371,10 +30394,11 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/language-modeling/run_mlm.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/language-modeling/run_mlm.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/language-modeling/run_mlm.py:cpu",
+          "l2_run_id": "l2:official:example:examples/pytorch/language-modeling/run_mlm.py:cpu"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30507,10 +30531,11 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/multiple-choice/run_swag.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cpu",
+          "l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cpu"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30579,10 +30604,22 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/object-detection/run_object_detection.py:cpu",
+          "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
+          "test_nodes": [
+            "tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism"
+          ],
           "historical_run_id": "official:example:examples/pytorch/object-detection/run_object_detection.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/object-detection/run_object_detection.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/object-detection/run_object_detection.py:cpu",
+          "level": "L2",
+          "required_level": "L2",
+          "selection": {
+            "cpu_threads": "OMP_NUM_THREADS=4, OPENBLAS_NUM_THREADS=4, MKL_NUM_THREADS=4",
+            "separate_two_thread_run": "DETR self-attention output-projection bias gradient exceeded its original tolerance",
+            "separate_two_thread_report_sha256": "6f52cef48a881a8e58f1683dbede905858082a9bcdc2b9cd8aca6593f7addfaf"
+          },
+          "l2_run_id": "l2:official:example:examples/pytorch/object-detection/run_object_detection.py:cpu"
         },
         "cuda": {
           "status": "unverified",
@@ -30651,10 +30688,11 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/question-answering/run_qa.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cpu",
+          "l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cpu"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30810,10 +30848,17 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu",
+          "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
+          "test_nodes": [
+            "tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism"
+          ],
           "historical_run_id": "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu",
+          "level": "L2",
+          "required_level": "L2",
+          "l2_run_id": "l2:official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu"
         },
         "cuda": {
           "status": "unverified",
@@ -30876,10 +30921,17 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu",
+          "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
+          "test_nodes": [
+            "tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism"
+          ],
           "historical_run_id": "official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu",
+          "level": "L2",
+          "required_level": "L2",
+          "l2_run_id": "l2:official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu"
         },
         "cuda": {
           "status": "unverified",
@@ -30919,10 +30971,11 @@
           "test_nodes": [
             "tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cpu",
+          "l2_run_id": "l2:official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cpu"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31317,10 +31370,11 @@
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ],
-          "level": "L1",
+          "level": "L2",
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/token-classification/run_ner.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cpu",
+          "l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cpu"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31449,10 +31503,17 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/pytorch/translation/run_translation.py:cpu",
+          "hardware": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
+          "test_nodes": [
+            "tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism"
+          ],
           "historical_run_id": "official:example:examples/pytorch/translation/run_translation.py:cpu",
-          "historical_l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cpu"
+          "historical_l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cpu",
+          "level": "L2",
+          "required_level": "L2",
+          "l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cpu"
         },
         "cuda": {
           "status": "unverified",
