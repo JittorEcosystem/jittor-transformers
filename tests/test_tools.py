@@ -482,3 +482,24 @@ def test_unreferenced_l2_records_are_rejected():
     lock,_=upstream_inventory.check()
     with pytest.raises(ValueError,match='Unreferenced L2'):
         support_matrix.validate_l2(scope,{'l2_checks':{'l2:x':record}},lock)
+
+
+def test_task_remains_partial_until_its_evidenced_level_matches_the_l2_target():
+    from validation_report import case_status, status
+
+    case = {'backends': {'cpu': {'status': 'bounded_pass', 'level': 'L1',
+                                 'required_level': 'L2'},
+                         'cuda': {'status': 'bounded_pass', 'level': 'L2',
+                                  'required_level': 'L2'}}}
+    assert case_status(case, 'cpu') == 'partial'
+    assert status([case], 'cpu') == 'partial'
+    assert status([case], 'cuda') == 'verified'
+    case['backends']['cpu'] = support_matrix.official_execution_claim(
+        case['backends']['cpu'], 'updated-run', 'CPU', ['tests/demo.py::test_demo'])
+    assert case['backends']['cpu']['run_id'] == 'updated-run'
+    assert status([case], 'cpu') == 'partial'
+    case['backends']['cpu'].update(level='L2', l2_run_id='comparison')
+    case['backends']['cpu'] = support_matrix.official_execution_claim(
+        case['backends']['cpu'], 'final-run', 'CPU', ['tests/demo.py::test_demo'])
+    assert case['backends']['cpu']['l2_run_id'] == 'comparison'
+    assert status([case], 'cpu') == 'verified'

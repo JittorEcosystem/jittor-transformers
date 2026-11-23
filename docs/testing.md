@@ -36,6 +36,8 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 
 **代表配置验收**：每项任务在运行前选择当前硬件可执行的代表脚本、模型/checkpoint、dtype、device、容差及目标验收等级，并与相同配置的独立原生 PyTorch 参考比较。指标任务可不涉及模型/checkpoint，但须声明具体指标、输入和状态。以选定配置为验收范围。其他配置保持未验证；部分验证记录已覆盖的配置。
 
+同一个已执行的官方测试节点可对应多个任务。验证页链接同一份当前版本执行摘要，确认已有的 L1 范围。任务原有验收目标为 L2 时，缺少当前版本的数值对照会显示「部分验证」。旧版本的完整对照仍可在[历史验证页](https://github.com/JittorEcosystem/jittor-transformers/blob/58a834f1c3590f84a33beb98fe80a480e6640b2d/docs/validation.md)查阅。
+
 ### L2 数值对比
 
 `tools/l2_parity.py` 生成上述独立对比。参考环境安装固定官方 Transformers 载荷与原生 PyTorch 构建，候选侧在 Jittor 环境执行。`weights` 在参考侧为每项任务物化一个微小代表配置；`emit --backend torch|jittor` 在两侧用同一 config 重建模型、加载逐字节相同的参数与 buffer、用同一 numpy seed 生成输入，并采集前向输出；可微任务另做固定权重 loss 的全部参数与输入梯度。`compare` 绑定 config/权重/输入摘要、上游与框架载荷哈希、device/硬件、seed、dtype、torch API 级别、精度策略及零回退区间，再应用声明的逐设备容差：CPU float32 `atol=1e-4`、`rtol=1e-3`；CUDA float32 `atol=5e-3`、`rtol=2e-2`（本仓既有 CUDA scorecard 预算）。CUDA 运行在两侧关闭 matmul 与 cuDNN 的 TF32，并使用 Jittor 自带的 jtcuda nvcc，因为 CUDA 13 的 CCCL 不再提供部分生成内核引用的 `cub::LaneId`。结构契约与 GreedyLR 学习率轨迹要求精确相等。通过的报告用 `tools/support_matrix.py --l2-record` 导入；失败用例只记为发现，绝不作为证据。
@@ -79,9 +81,9 @@ CUDA 使用同一分配内的独立解释器，将 `--device` 改为 `cuda`。�
 
 可选 `--stateful-dataloader` 使用本仓 `jittor_transformers.trainer_stateful` 的显式 Trainer 子类，保留原 4.56.2 / Accelerate 1.10.1 版本限制、单进程和首个 epoch 内的检查点约束。默认 5.9.0 轨迹不启用此项；此迁移提供受控契约回归，其真实 torchdata 端到端轨迹尚未重新验收。
 
-本轮 CUDA 训练协议与新进程恢复验收使用 `CUDA_LAUNCH_BLOCKING=1` 的同步配置；异步配置下超出预算的原始记录单独保留，不据此授予异步恢复通过状态。
+归档版本 `e9f9369` 的 CUDA 训练协议与新进程恢复验收使用 `CUDA_LAUNCH_BLOCKING=1` 的同步配置；异步配置下超出预算的原始记录单独保留，不据此授予异步恢复通过状态。
 
-默认 5.9.0 的 CUDA 官方节点验收同样使用 `CUDA_LAUNCH_BLOCKING=1`；原始上游断言不变，并在相同同步配置下另跑原生参考。候选异步整组复验两次均仅 DETR 确定性节点失败（单项隔离复验通过），原因尚未定位；该异步组合不授予通过状态。完整命令、环境及原始报告 SHA 记录在外部 invocation 收据和本仓验证配置摘要中。
+归档版本 `e9f9369` 的 Transformers 5.9.0 CUDA 官方节点验收同样使用 `CUDA_LAUNCH_BLOCKING=1`；原始上游断言不变，并在相同同步配置下另跑原生参考。候选异步整组复验两次均仅 DETR 确定性节点失败（单项隔离复验通过），原因尚未定位；该异步组合不授予通过状态。完整命令、环境及原始报告 SHA 记录在外部 invocation 收据和本仓验证配置摘要中。
 
 ## Host CI 的公共依赖
 
