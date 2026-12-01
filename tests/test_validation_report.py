@@ -112,3 +112,95 @@ def test_device_labels_and_support_introduction_follow_shared_template():
         for name in ('CPU','NVIDIA / CUDA','AMD / ROCm','Ascend'):
             assert '| '+name+' |' in ledger
         assert ('Click a device status to see selected configurations and results.' if english else '点击芯片状态查看已测配置与结果。') in matrix
+
+
+def test_official_example_requires_workflow_run_for_verified_status():
+    case = {
+        'id': 'official:example:examples/pytorch/text-generation/run_generation.py',
+        'group': 'examples',
+        'sources': ['examples/pytorch/text-generation/run_generation.py'],
+        'backends': {
+            'cpu': {'status': 'bounded_pass', 'run_id': 'ut-cpu', 'level': 'L2', 'l2_run_id': 'l2-cpu'},
+            'cuda': {'status': 'bounded_pass', 'run_id': 'ut-cuda', 'workflow_run_id': 'wf-cuda', 'level': 'L2', 'l2_run_id': 'l2-cuda'},
+            'rocm': {'status': 'unverified'},
+            'ascend': {'status': 'unverified'},
+        },
+    }
+    task = {'id': 'examples/pytorch/text-generation', 'title': {'zh': '文本生成', 'en': 'Text generation'}, 'url': 'https://example.invalid', 'cases': [case]}
+    results = {
+        'official_runs': {
+            'ut-cpu': {'backend': 'jittor', 'device': 'cpu', 'exit_code': 0},
+            'ut-cuda': {'backend': 'jittor', 'device': 'cuda', 'exit_code': 0},
+        },
+        'workflow_runs': {
+            'wf-cuda': {'kind': 'workflow', 'backend': 'jittor', 'device': 'cuda', 'exit_code': 0, 'script': 'examples/pytorch/text-generation/run_generation.py'},
+        },
+        'l2_checks': {'l2-cpu': {'passed': True}, 'l2-cuda': {'passed': True}},
+    }
+    # Unit test + L2 without actual official example script execution must stay partial.
+    assert vr.case_status(case, 'cpu') == 'partial'
+    assert vr.status([case], 'cpu') == 'partial'
+    # Official example script execution + L2 earns verified.
+    assert vr.case_status(case, 'cuda') == 'bounded_pass'
+    assert vr.status([case], 'cuda') == 'verified'
+    zh_ledger = vr.validation([task], results, False)
+    en_ledger = vr.validation([task], results, True)
+    assert '官方示例脚本未实跑' in zh_ledger
+    assert 'Official example script not executed' in en_ledger
+    assert '[官方示例实跑](#execution-wf-cuda)' in zh_ledger
+    assert '[Workflow run](#execution-wf-cuda)' in en_ledger
+
+
+def test_workflow_evidence_rejects_native_pytorch_and_fallbacks():
+    import hashlib
+    import framework_identity
+    lock, _ = sm.check()
+    config = json.loads((ROOT / 'compatibility.json').read_text())
+    wheel = json.loads((ROOT / 'upstream/runtime-wheel.json').read_text())
+    script = 'examples/pytorch/text-generation/run_generation.py'
+    case = {'id': 'official:example:' + script, 'sources': [script]}
+    good = {
+        'kind': 'workflow',
+        'case': case['id'],
+        'script': script,
+        'script_sha256': lock['files'][script],
+        'command': ['python', script, '--model_type', 'gpt2'],
+        'backend': 'jittor',
+        'device': 'cuda',
+        'tensor_device': 'cuda:0',
+        'hardware': 'NVIDIA GeForce RTX 4090',
+        'exit_code': 0,
+        'torch_namespace_owned': True,
+        'native_torch_modules': [],
+        'upstream_commit': lock['commit'],
+        'upstream_payload_sha256': sm._canonical_digest(wheel['files']),
+        'framework_payload_sha256': framework_identity.expected_digests(),
+        'framework_source_commit': config['framework_source']['commit'],
+        'compat_source_commit': config['framework_source'].get('compat_commit', config['framework_source']['commit']),
+        'versions': {
+            'transformers': wheel['version'],
+            'torch': '2.0.2',
+            'jittor': config['framework_source']['version'],
+            'jittor-compat': config['framework_source']['version'],
+            config['package']: config['version'],
+        },
+        'runtime_files_sha256': {
+            str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in (ROOT / config['module']).rglob('*.py')
+        },
+        'fallback_before': 0,
+        'fallback_after': 0,
+    }
+    assert sm.validate_workflow_evidence(good, case, 'cuda', lock) == script
+    for patch in (
+        {'torch_namespace_owned': False},
+        {'native_torch_modules': ['torch._C']},
+        {'fallback_after': 1},
+        {'script': 'examples/pytorch/language-modeling/run_mlm.py'},
+        {'versions': dict(good['versions'], torch='2.15.0+cu132')},
+        {'command': []},
+    ):
+        bad = copy.deepcopy(good)
+        bad.update(patch)
+        with pytest.raises(ValueError):
+            sm.validate_workflow_evidence(bad, case, 'cuda', lock)

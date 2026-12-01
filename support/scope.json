@@ -30606,7 +30606,9 @@
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/multiple-choice/run_swag.py:cpu",
           "historical_l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cpu",
-          "l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cpu"
+          "l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cpu",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/multiple-choice/run_swag.py:cpu",
+          "workflow_hardware": "AMD EPYC 7763 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30623,7 +30625,9 @@
             "L2 hardware": "NVIDIA A800 80GB PCIe",
             "L2 reference": "archived native PyTorch CUDA capture"
           },
-          "l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cuda"
+          "l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cuda",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/multiple-choice/run_swag.py:cuda",
+          "workflow_hardware": "NVIDIA GeForce RTX 4090"
         },
         "rocm": {
           "status": "unverified"
@@ -31433,7 +31437,9 @@
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/text-generation/run_generation.py:cpu",
           "historical_l2_run_id": "l2:official:example:examples/pytorch/text-generation/run_generation.py:cpu",
-          "l2_run_id": "l2:official:example:examples/pytorch/text-generation/run_generation.py:cpu"
+          "l2_run_id": "l2:official:example:examples/pytorch/text-generation/run_generation.py:cpu",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/text-generation/run_generation.py:cpu",
+          "workflow_hardware": "AMD EPYC 7763 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31451,7 +31457,9 @@
             "official execution": "asynchronous"
           },
           "l2_run_id": "l2:official:example:examples/pytorch/text-generation/run_generation.py:cuda",
-          "level": "L2"
+          "level": "L2",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/text-generation/run_generation.py:cuda",
+          "workflow_hardware": "NVIDIA GeForce RTX 4090"
         },
         "rocm": {
           "status": "unverified"
