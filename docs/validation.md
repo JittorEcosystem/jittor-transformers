@@ -93,8 +93,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/text-classification/run_classification.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 部分验证 | [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 对比](#execution-l2-official-example-examples-pytorch-text-classification-run-classification-py-cpu) | 官方示例脚本未实跑（当前仅单测节点 + L2 数值对拍）, 其他配置 |
-| NVIDIA / CUDA | official:example:examples/pytorch/text-classification/run_classification.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 部分验证 | [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 对比](#execution-l2-official-example-examples-pytorch-text-classification-run-classification-py-cuda) | 官方示例脚本未实跑（当前仅单测节点 + L2 数值对拍）, 其他配置 |
+| CPU | official:example:examples/pytorch/text-classification/run_classification.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor; workflow_hardware: AMD EPYC 7763 64-Core Processor | 验证 | [官方示例实跑](#execution-workflow-official-example-examples-pytorch-text-classification-run-classification-py-cpu) · [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 对比](#execution-l2-official-example-examples-pytorch-text-classification-run-classification-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/text-classification/run_classification.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090; workflow_hardware: NVIDIA GeForce RTX 4090 | 验证 | [官方示例实跑](#execution-workflow-official-example-examples-pytorch-text-classification-run-classification-py-cuda) · [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 对比](#execution-l2-official-example-examples-pytorch-text-classification-run-classification-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -106,8 +106,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/question-answering/run_qa.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 部分验证 | [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 对比](#execution-l2-official-example-examples-pytorch-question-answering-run-qa-py-cpu) | 官方示例脚本未实跑（当前仅单测节点 + L2 数值对拍）, 其他配置 |
-| NVIDIA / CUDA | official:example:examples/pytorch/question-answering/run_qa.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 部分验证 | [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 对比](#execution-l2-official-example-examples-pytorch-question-answering-run-qa-py-cuda) | 官方示例脚本未实跑（当前仅单测节点 + L2 数值对拍）, 其他配置 |
+| CPU | official:example:examples/pytorch/question-answering/run_qa.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor; workflow_hardware: AMD EPYC 7763 64-Core Processor | 验证 | [官方示例实跑](#execution-workflow-official-example-examples-pytorch-question-answering-run-qa-py-cpu) · [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 对比](#execution-l2-official-example-examples-pytorch-question-answering-run-qa-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/question-answering/run_qa.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090; workflow_hardware: NVIDIA GeForce RTX 4090 | 验证 | [官方示例实跑](#execution-workflow-official-example-examples-pytorch-question-answering-run-qa-py-cuda) · [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 对比](#execution-l2-official-example-examples-pytorch-question-answering-run-qa-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -119,9 +119,9 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/summarization/run_summarization.py; level: L2; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 部分验证 | [执行摘要](#execution-official-test-tests-models-t5-test-modeling-t5-py-cpu) · [L2 对比](#execution-l2-official-example-examples-pytorch-summarization-run-summarization-py-cpu) | 官方示例脚本未实跑（当前仅单测节点 + L2 数值对拍）, 其他配置 |
+| CPU | official:example:examples/pytorch/summarization/run_summarization.py; level: L2; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor; workflow_hardware: AMD EPYC 7763 64-Core Processor | 验证 | [官方示例实跑](#execution-workflow-official-example-examples-pytorch-summarization-run-summarization-py-cpu) · [执行摘要](#execution-official-test-tests-models-t5-test-modeling-t5-py-cpu) · [L2 对比](#execution-l2-official-example-examples-pytorch-summarization-run-summarization-py-cpu) | 其他配置 |
 | CPU | official:example:examples/pytorch/summarization/run_summarization_no_trainer.py; scope: Variant outside the declared representative scope: the summarization task declares the run_summarization.py workflow. This no-trainer script has no official test mapping (official_paths is empty) and needs an external summarization corpus that is not available offline. | 不适用 | — | 其他配置 |
-| NVIDIA / CUDA | official:example:examples/pytorch/summarization/run_summarization.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 部分验证 | [执行摘要](#execution-official-test-tests-models-t5-test-modeling-t5-py-cuda) · [L2 对比](#execution-l2-official-example-examples-pytorch-summarization-run-summarization-py-cuda) | 官方示例脚本未实跑（当前仅单测节点 + L2 数值对拍）, 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/summarization/run_summarization.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090; workflow_hardware: NVIDIA GeForce RTX 4090 | 验证 | [官方示例实跑](#execution-workflow-official-example-examples-pytorch-summarization-run-summarization-py-cuda) · [执行摘要](#execution-official-test-tests-models-t5-test-modeling-t5-py-cuda) · [L2 对比](#execution-l2-official-example-examples-pytorch-summarization-run-summarization-py-cuda) | 其他配置 |
 | NVIDIA / CUDA | official:example:examples/pytorch/summarization/run_summarization_no_trainer.py; scope: Variant outside the declared representative scope: the summarization task declares the run_summarization.py workflow. This no-trainer script has no official test mapping (official_paths is empty) and needs an external summarization corpus that is not available offline. | 不适用 | — | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
@@ -134,8 +134,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/translation/run_translation.py; level: L2; test_nodes: tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-translation-run-translation-py-cpu) · [L2 对比](#execution-l2-official-example-examples-pytorch-translation-run-translation-py-cpu) | 官方示例脚本未实跑（当前仅单测节点 + L2 数值对拍）, 其他配置 |
-| NVIDIA / CUDA | official:example:examples/pytorch/translation/run_translation.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe | 部分验证 | [执行摘要](#execution-official-example-examples-pytorch-translation-run-translation-py-cuda) · [L2 对比](#execution-l2-official-example-examples-pytorch-translation-run-translation-py-cuda) | 官方示例脚本未实跑（当前仅单测节点 + L2 数值对拍）, 其他配置 |
+| CPU | official:example:examples/pytorch/translation/run_translation.py; level: L2; test_nodes: tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz; workflow_hardware: AMD EPYC 7763 64-Core Processor | 验证 | [官方示例实跑](#execution-workflow-official-example-examples-pytorch-translation-run-translation-py-cpu) · [执行摘要](#execution-official-example-examples-pytorch-translation-run-translation-py-cpu) · [L2 对比](#execution-l2-official-example-examples-pytorch-translation-run-translation-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/translation/run_translation.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe; workflow_hardware: NVIDIA GeForce RTX 4090 | 验证 | [官方示例实跑](#execution-workflow-official-example-examples-pytorch-translation-run-translation-py-cuda) · [执行摘要](#execution-official-example-examples-pytorch-translation-run-translation-py-cuda) · [L2 对比](#execution-l2-official-example-examples-pytorch-translation-run-translation-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -147,8 +147,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/token-classification/run_ner.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | 部分验证 | [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 对比](#execution-l2-official-example-examples-pytorch-token-classification-run-ner-py-cpu) | 官方示例脚本未实跑（当前仅单测节点 + L2 数值对拍）, 其他配置 |
-| NVIDIA / CUDA | official:example:examples/pytorch/token-classification/run_ner.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | 部分验证 | [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 对比](#execution-l2-official-example-examples-pytorch-token-classification-run-ner-py-cuda) | 官方示例脚本未实跑（当前仅单测节点 + L2 数值对拍）, 其他配置 |
+| CPU | official:example:examples/pytorch/token-classification/run_ner.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor; workflow_hardware: AMD EPYC 7763 64-Core Processor | 验证 | [官方示例实跑](#execution-workflow-official-example-examples-pytorch-token-classification-run-ner-py-cpu) · [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 对比](#execution-l2-official-example-examples-pytorch-token-classification-run-ner-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/pytorch/token-classification/run_ner.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090; workflow_hardware: NVIDIA GeForce RTX 4090 | 验证 | [官方示例实跑](#execution-workflow-official-example-examples-pytorch-token-classification-run-ner-py-cuda) · [执行摘要](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 对比](#execution-l2-official-example-examples-pytorch-token-classification-run-ner-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -331,8 +331,8 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | official:example:examples/scheduler/run_greedy.py; level: L2; test_nodes: tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | 部分验证 | [执行摘要](#execution-official-example-examples-scheduler-run-greedy-py-cpu) · [L2 对比](#execution-l2-official-example-examples-scheduler-run-greedy-py-cpu) | 官方示例脚本未实跑（当前仅单测节点 + L2 数值对拍）, 其他配置 |
-| NVIDIA / CUDA | official:example:examples/scheduler/run_greedy.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: native PyTorch with explicit CUDA fixture placement; official execution: asynchronous; test_nodes: tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params; hardware: NVIDIA A800 80GB PCIe | 部分验证 | [执行摘要](#execution-official-example-examples-scheduler-run-greedy-py-cuda) · [L2 对比](#execution-l2-official-example-examples-scheduler-run-greedy-py-cuda) | 官方示例脚本未实跑（当前仅单测节点 + L2 数值对拍）, 其他配置 |
+| CPU | official:example:examples/scheduler/run_greedy.py; level: L2; test_nodes: tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz; workflow_hardware: AMD EPYC 7763 64-Core Processor | 验证 | [官方示例实跑](#execution-workflow-official-example-examples-scheduler-run-greedy-py-cpu) · [执行摘要](#execution-official-example-examples-scheduler-run-greedy-py-cpu) · [L2 对比](#execution-l2-official-example-examples-scheduler-run-greedy-py-cpu) | 其他配置 |
+| NVIDIA / CUDA | official:example:examples/scheduler/run_greedy.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: native PyTorch with explicit CUDA fixture placement; official execution: asynchronous; test_nodes: tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params; hardware: NVIDIA A800 80GB PCIe; workflow_hardware: NVIDIA GeForce RTX 4090 | 验证 | [官方示例实跑](#execution-workflow-official-example-examples-scheduler-run-greedy-py-cuda) · [执行摘要](#execution-official-example-examples-scheduler-run-greedy-py-cuda) · [L2 对比](#execution-l2-official-example-examples-scheduler-run-greedy-py-cuda) | 其他配置 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
 
@@ -476,6 +476,342 @@
 | duration_sec | 87.694 |
 | command | python, examples/pytorch/multiple-choice/run_swag.py, --model_name_or_path, &lt;FIXTURES>/tiny-bert-mc, --train_file, &lt;FIXTURES>/swag.csv, --do_train, --use_cpu, --max_steps, 2, --per_device_train_batch_size, 2, --max_seq_length, 32, --dataloader_num_workers, 0, --save_strategy, no, --report_to, none, --output_dir, &lt;OUTPUT_DIR> |
 | notes | tiny BertForMultipleChoice SWAG 2 steps on local CSV fixture (CPU) |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-pytorch-text-classification-run-classification-py-cuda"></a>
+
+### workflow:official:example:examples/pytorch/text-classification/run_classification.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/text-classification/run_classification.py |
+| script_sha256 | e2294347269cf7db6c9b2b84e9ecabca17a04b221291f5873a87e78c7c6622fc |
+| backend | jittor |
+| device | cuda |
+| tensor_device | cuda:0 |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 53.354 |
+| command | python, examples/pytorch/text-classification/run_classification.py, --model_name_or_path, hf-internal-testing/tiny-random-bert, --train_file, &lt;FIXTURES>/cls.csv, --validation_file, &lt;FIXTURES>/cls.csv, --text_column_names, text, --do_train, --do_eval, --max_steps, 2, --per_device_train_batch_size, 2, --max_seq_length, 32, --dataloader_num_workers, 0, --save_strategy, no, --report_to, none, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny-random-bert sequence classification 2 steps + eval on local CSV fixture (RTX 4090 CUDA) |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-pytorch-text-classification-run-classification-py-cpu"></a>
+
+### workflow:official:example:examples/pytorch/text-classification/run_classification.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/text-classification/run_classification.py |
+| script_sha256 | e2294347269cf7db6c9b2b84e9ecabca17a04b221291f5873a87e78c7c6622fc |
+| backend | jittor |
+| device | cpu |
+| tensor_device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 16.08 |
+| command | python, examples/pytorch/text-classification/run_classification.py, --model_name_or_path, hf-internal-testing/tiny-random-bert, --train_file, &lt;FIXTURES>/cls.csv, --validation_file, &lt;FIXTURES>/cls.csv, --text_column_names, text, --do_train, --do_eval, --use_cpu, --max_steps, 2, --per_device_train_batch_size, 2, --max_seq_length, 32, --dataloader_num_workers, 0, --save_strategy, no, --report_to, none, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny-random-bert sequence classification 2 steps + eval on local CSV fixture (CPU) |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-pytorch-question-answering-run-qa-py-cuda"></a>
+
+### workflow:official:example:examples/pytorch/question-answering/run_qa.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/question-answering/run_qa.py |
+| script_sha256 | f733c117645d0af88878c0feb69681133fffdb055c4e448abb6fa17f774c65ec |
+| backend | jittor |
+| device | cuda |
+| tensor_device | cuda:0 |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 126.865 |
+| command | python, examples/pytorch/question-answering/run_qa.py, --model_name_or_path, hf-internal-testing/tiny-random-bert, --train_file, &lt;FIXTURES>/qa.json, --validation_file, &lt;FIXTURES>/qa.json, --do_train, --do_eval, --max_steps, 2, --per_device_train_batch_size, 2, --max_seq_length, 64, --doc_stride, 8, --dataloader_num_workers, 0, --save_strategy, no, --report_to, none, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny-random-bert extractive QA 2 steps on local SQuAD fixture (RTX 4090 CUDA) |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-pytorch-question-answering-run-qa-py-cpu"></a>
+
+### workflow:official:example:examples/pytorch/question-answering/run_qa.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/question-answering/run_qa.py |
+| script_sha256 | f733c117645d0af88878c0feb69681133fffdb055c4e448abb6fa17f774c65ec |
+| backend | jittor |
+| device | cpu |
+| tensor_device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 35.608 |
+| command | python, examples/pytorch/question-answering/run_qa.py, --model_name_or_path, hf-internal-testing/tiny-random-bert, --train_file, &lt;FIXTURES>/qa.json, --validation_file, &lt;FIXTURES>/qa.json, --do_train, --do_eval, --use_cpu, --max_steps, 2, --per_device_train_batch_size, 2, --max_seq_length, 64, --doc_stride, 8, --dataloader_num_workers, 0, --save_strategy, no, --report_to, none, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny-random-bert extractive QA 2 steps on local SQuAD fixture (CPU) |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-pytorch-token-classification-run-ner-py-cuda"></a>
+
+### workflow:official:example:examples/pytorch/token-classification/run_ner.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/token-classification/run_ner.py |
+| script_sha256 | b7c03aea70210dc17fe5e787b3ae305002d0d723defc730d3e012f3ca5cd9ec2 |
+| backend | jittor |
+| device | cuda |
+| tensor_device | cuda:0 |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 69.626 |
+| command | python, examples/pytorch/token-classification/run_ner.py, --model_name_or_path, hf-internal-testing/tiny-random-bert, --train_file, &lt;FIXTURES>/ner.json, --validation_file, &lt;FIXTURES>/ner.json, --do_train, --do_eval, --ignore_mismatched_sizes, true, --max_steps, 2, --per_device_train_batch_size, 2, --max_seq_length, 32, --dataloader_num_workers, 0, --save_strategy, no, --report_to, none, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny-random-bert NER token classification 2 steps on local JSONL fixture (RTX 4090 CUDA) |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-pytorch-token-classification-run-ner-py-cpu"></a>
+
+### workflow:official:example:examples/pytorch/token-classification/run_ner.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/token-classification/run_ner.py |
+| script_sha256 | b7c03aea70210dc17fe5e787b3ae305002d0d723defc730d3e012f3ca5cd9ec2 |
+| backend | jittor |
+| device | cpu |
+| tensor_device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 15.068 |
+| command | python, examples/pytorch/token-classification/run_ner.py, --model_name_or_path, hf-internal-testing/tiny-random-bert, --train_file, &lt;FIXTURES>/ner.json, --validation_file, &lt;FIXTURES>/ner.json, --do_train, --do_eval, --use_cpu, --ignore_mismatched_sizes, true, --max_steps, 2, --per_device_train_batch_size, 2, --max_seq_length, 32, --dataloader_num_workers, 0, --save_strategy, no, --report_to, none, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny-random-bert NER token classification 2 steps on local JSONL fixture (CPU) |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-pytorch-translation-run-translation-py-cuda"></a>
+
+### workflow:official:example:examples/pytorch/translation/run_translation.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/translation/run_translation.py |
+| script_sha256 | 0870bb80937011dc10e7fd985a199c8b488bbf5969800764ab24ba55ece58fe7 |
+| backend | jittor |
+| device | cuda |
+| tensor_device | cuda:0 |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 238.618 |
+| command | python, examples/pytorch/translation/run_translation.py, --model_name_or_path, &lt;FIXTURES>/tiny-bart, --source_lang, en, --target_lang, ro, --train_file, &lt;FIXTURES>/trans.json, --validation_file, &lt;FIXTURES>/trans.json, --do_train, --do_eval, --predict_with_generate, --max_steps, 2, --per_device_train_batch_size, 2, --max_source_length, 24, --max_target_length, 24, --dataloader_num_workers, 0, --save_strategy, no, --report_to, none, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny BART seq2seq translation 2 steps on local JSONL fixture (RTX 4090 CUDA) |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-pytorch-translation-run-translation-py-cpu"></a>
+
+### workflow:official:example:examples/pytorch/translation/run_translation.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/translation/run_translation.py |
+| script_sha256 | 0870bb80937011dc10e7fd985a199c8b488bbf5969800764ab24ba55ece58fe7 |
+| backend | jittor |
+| device | cpu |
+| tensor_device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 50.903 |
+| command | python, examples/pytorch/translation/run_translation.py, --model_name_or_path, &lt;FIXTURES>/tiny-bart, --source_lang, en, --target_lang, ro, --train_file, &lt;FIXTURES>/trans.json, --validation_file, &lt;FIXTURES>/trans.json, --do_train, --do_eval, --use_cpu, --predict_with_generate, --max_steps, 2, --per_device_train_batch_size, 2, --max_source_length, 24, --max_target_length, 24, --dataloader_num_workers, 0, --save_strategy, no, --report_to, none, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny BART seq2seq translation 2 steps on local JSONL fixture (CPU) |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-pytorch-summarization-run-summarization-py-cuda"></a>
+
+### workflow:official:example:examples/pytorch/summarization/run_summarization.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/summarization/run_summarization.py |
+| script_sha256 | d2daf841a3540b8738ba690e1b2ba0a0035e5a81da267e11bb150d5eb9a17512 |
+| backend | jittor |
+| device | cuda |
+| tensor_device | cuda:0 |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 99.422 |
+| command | python, examples/pytorch/summarization/run_summarization.py, --model_name_or_path, &lt;FIXTURES>/tiny-bart, --text_column, text, --summary_column, summary, --train_file, &lt;FIXTURES>/summ.json, --validation_file, &lt;FIXTURES>/summ.json, --do_train, --do_eval, --predict_with_generate, --max_steps, 2, --per_device_train_batch_size, 2, --max_source_length, 32, --max_target_length, 16, --dataloader_num_workers, 0, --save_strategy, no, --report_to, none, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny BART seq2seq summarization 2 steps + ROUGE eval on local JSONL fixture (RTX 4090 CUDA) |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-pytorch-summarization-run-summarization-py-cpu"></a>
+
+### workflow:official:example:examples/pytorch/summarization/run_summarization.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/summarization/run_summarization.py |
+| script_sha256 | d2daf841a3540b8738ba690e1b2ba0a0035e5a81da267e11bb150d5eb9a17512 |
+| backend | jittor |
+| device | cpu |
+| tensor_device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 14.268 |
+| command | python, examples/pytorch/summarization/run_summarization.py, --model_name_or_path, &lt;FIXTURES>/tiny-bart, --text_column, text, --summary_column, summary, --train_file, &lt;FIXTURES>/summ.json, --validation_file, &lt;FIXTURES>/summ.json, --do_train, --do_eval, --use_cpu, --predict_with_generate, --max_steps, 2, --per_device_train_batch_size, 2, --max_source_length, 32, --max_target_length, 16, --dataloader_num_workers, 0, --save_strategy, no, --report_to, none, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny BART seq2seq summarization 2 steps + ROUGE eval on local JSONL fixture (CPU) |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-scheduler-run-greedy-py-cuda"></a>
+
+### workflow:official:example:examples/scheduler/run_greedy.py:cuda
+
+| 字段 | 记录值 |
+|---|---|
+| kind | workflow |
+| script | examples/scheduler/run_greedy.py |
+| script_sha256 | 69f2f7f890740ae2cd986d69ca0eb3db668611afb51458b46b28364ae89f0358 |
+| backend | jittor |
+| device | cuda |
+| tensor_device | cuda:0 |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 193.852 |
+| command | python, examples/scheduler/run_greedy.py, --model_name_or_path, hf-internal-testing/tiny-random-gpt2, --dataset_name, &lt;FIXTURES>/greedy_ds, --dataset_config_name, default, --lr_scheduler_type, greedy, --max_steps, 2, --per_device_train_batch_size, 2, --gradient_accumulation_steps, 1, --block_size, 32, --finetune, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny-random-gpt2 GreedyLR scheduler 2 steps on local text dataset (RTX 4090 CUDA) |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-scheduler-run-greedy-py-cpu"></a>
+
+### workflow:official:example:examples/scheduler/run_greedy.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| kind | workflow |
+| script | examples/scheduler/run_greedy.py |
+| script_sha256 | 69f2f7f890740ae2cd986d69ca0eb3db668611afb51458b46b28364ae89f0358 |
+| backend | jittor |
+| device | cpu |
+| tensor_device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 82.66 |
+| command | python, examples/scheduler/run_greedy.py, --model_name_or_path, hf-internal-testing/tiny-random-gpt2, --dataset_name, &lt;FIXTURES>/greedy_ds, --dataset_config_name, default, --lr_scheduler_type, greedy, --max_steps, 2, --per_device_train_batch_size, 2, --gradient_accumulation_steps, 1, --block_size, 32, --finetune, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny-random-gpt2 GreedyLR scheduler 2 steps on local text dataset (CPU) |
 | error | — |
 
 <a id="execution-official-test-tests-models-t5-test-modeling-t5-py-cpu"></a>
