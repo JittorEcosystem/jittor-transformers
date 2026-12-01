@@ -9,8 +9,8 @@ Integrate a pinned **Transformers** release with **Jittor + jittor-compat**. Aft
 | Component | Compatible version |
 |---|---|
 | Transformers | 5.9.0 |
-| Jittor core | 2.0.2 / `036b74ee7c6b` ([core PR #18126](https://github.com/Jittor/jittor/pull/18126), pending merge) |
-| jittor-compat | 2.0.2 / `036b74ee7c6b` ([core PR #18126](https://github.com/Jittor/jittor/pull/18126), pending merge) |
+| Jittor core | 2.0.2 / `9c418cc73335` (merged on `2.0-refactor`, including [#18347](https://github.com/Jittor/jittor/pull/18347), [#18348](https://github.com/Jittor/jittor/pull/18348), [#18349](https://github.com/Jittor/jittor/pull/18349), [#18351](https://github.com/Jittor/jittor/pull/18351)) |
+| jittor-compat | 2.0.2 / `9c418cc73335` (merged on `2.0-refactor`, including [#18347](https://github.com/Jittor/jittor/pull/18347), [#18348](https://github.com/Jittor/jittor/pull/18348), [#18349](https://github.com/Jittor/jittor/pull/18349), [#18351](https://github.com/Jittor/jittor/pull/18351)) |
 | Adapter | 2.0.0.dev1 (development release) |
 
 Current acceptance is defined by source-bound records in the [support matrix](docs/support.en.md) and [validation ledger](docs/validation.en.md). The integration owns private custom-operation registration and Trainer lifecycle/resume workflows. [Historical records](https://github.com/JittorEcosystem/jittor-transformers/blob/58a834f1c3590f84a33beb98fe80a480e6640b2d/support/results.json) keep their original framework and hardware identity; only rerun scopes are granted to the current pin.

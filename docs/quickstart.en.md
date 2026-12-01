@@ -1,6 +1,6 @@
 # Installation and usage
 
-This branch pins published Jittor core / compat commit `036b74ee7c6b12848eb08bf349828807301cc3dd` from [core PR #18126](https://github.com/Jittor/jittor/pull/18126). That PR targets the latest `2.0-refactor` and is pending merge. Installation fetches the pinned source automatically. Historical acceptance remains tied to the source commit in each record; changing dependencies does not transfer those acceptance claims.
+This branch pins merged `2.0-refactor` Jittor core / compat commit `9c418cc7333512a197df6c07e0d0a01c6951a1bf` (including [PR #18347](https://github.com/Jittor/jittor/pull/18347), [PR #18348](https://github.com/Jittor/jittor/pull/18348), [PR #18349](https://github.com/Jittor/jittor/pull/18349), and [PR #18351](https://github.com/Jittor/jittor/pull/18351)). Installation fetches the pinned source automatically. Historical acceptance remains tied to the source commit in each record; changing dependencies does not transfer those acceptance claims.
 
 [中文](quickstart.md) · [English](quickstart.en.md)
 

@@ -59,7 +59,7 @@ python tools/bench_cuda.py report --reference "$WORK/torch" \
 
 ## 结果与范围
 
-普通执行优化的实现、数值校验和测速记录见[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)。当前安装固定 core / compat `036b74ee7c6b12848eb08bf349828807301cc3dd`；每轮测速以 PR 标注的源码提交为准。支持声明以[验证记录](validation.md)中与源码绑定的范围为准。
+普通执行优化的实现、数值校验和测速记录见[核心 PR #18126](https://github.com/Jittor/jittor/pull/18126)。当前安装固定已合并的 `2.0-refactor` core / compat 提交 `9c418cc7333512a197df6c07e0d0a01c6951a1bf`；每轮测速以 PR 标注的源码提交为准。支持声明以[验证记录](validation.md)中与源码绑定的范围为准。
 
 每项结论绑定实际模型配置、dtype、设备和执行模式。后续解码、KV cache、Trainer、保存/恢复、混合精度、分布式、峰值显存和其它芯片分别验收。训练采用[分层数值验收](training-quality.md)，同时要求同状态完整计算、独立优化器和独立任务质量通过；自由参数轨迹保留用于归因。性能结果写入 issue/PR，原始日志与数据留在仓外。
 
