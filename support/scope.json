@@ -30784,7 +30784,9 @@
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/question-answering/run_qa.py:cpu",
           "historical_l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cpu",
-          "l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cpu"
+          "l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cpu",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/question-answering/run_qa.py:cpu",
+          "workflow_hardware": "AMD EPYC 7763 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30801,7 +30803,9 @@
             "L2 hardware": "NVIDIA A800 80GB PCIe",
             "L2 reference": "archived native PyTorch CUDA capture"
           },
-          "l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cuda"
+          "l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cuda",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/question-answering/run_qa.py:cuda",
+          "workflow_hardware": "NVIDIA GeForce RTX 4090"
         },
         "rocm": {
           "status": "unverified"
@@ -31209,7 +31213,9 @@
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/summarization/run_summarization.py:cpu",
           "historical_l2_run_id": "l2:official:example:examples/pytorch/summarization/run_summarization.py:cpu",
-          "l2_run_id": "l2:official:example:examples/pytorch/summarization/run_summarization.py:cpu"
+          "l2_run_id": "l2:official:example:examples/pytorch/summarization/run_summarization.py:cpu",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/summarization/run_summarization.py:cpu",
+          "workflow_hardware": "AMD EPYC 7763 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31226,7 +31232,9 @@
             "L2 hardware": "NVIDIA A800 80GB PCIe",
             "L2 reference": "archived native PyTorch CUDA capture"
           },
-          "l2_run_id": "l2:official:example:examples/pytorch/summarization/run_summarization.py:cuda"
+          "l2_run_id": "l2:official:example:examples/pytorch/summarization/run_summarization.py:cuda",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/summarization/run_summarization.py:cuda",
+          "workflow_hardware": "NVIDIA GeForce RTX 4090"
         },
         "rocm": {
           "status": "unverified"
@@ -31295,7 +31303,9 @@
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/text-classification/run_classification.py:cpu",
           "historical_l2_run_id": "l2:official:example:examples/pytorch/text-classification/run_classification.py:cpu",
-          "l2_run_id": "l2:official:example:examples/pytorch/text-classification/run_classification.py:cpu"
+          "l2_run_id": "l2:official:example:examples/pytorch/text-classification/run_classification.py:cpu",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/text-classification/run_classification.py:cpu",
+          "workflow_hardware": "AMD EPYC 7763 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31312,7 +31322,9 @@
             "L2 hardware": "NVIDIA A800 80GB PCIe",
             "L2 reference": "archived native PyTorch CUDA capture"
           },
-          "l2_run_id": "l2:official:example:examples/pytorch/text-classification/run_classification.py:cuda"
+          "l2_run_id": "l2:official:example:examples/pytorch/text-classification/run_classification.py:cuda",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/text-classification/run_classification.py:cuda",
+          "workflow_hardware": "NVIDIA GeForce RTX 4090"
         },
         "rocm": {
           "status": "unverified"
@@ -31526,7 +31538,9 @@
           "required_level": "L2",
           "historical_run_id": "official:example:examples/pytorch/token-classification/run_ner.py:cpu",
           "historical_l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cpu",
-          "l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cpu"
+          "l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cpu",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/token-classification/run_ner.py:cpu",
+          "workflow_hardware": "AMD EPYC 7763 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31543,7 +31557,9 @@
             "L2 hardware": "NVIDIA A800 80GB PCIe",
             "L2 reference": "archived native PyTorch CUDA capture"
           },
-          "l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cuda"
+          "l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cuda",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/token-classification/run_ner.py:cuda",
+          "workflow_hardware": "NVIDIA GeForce RTX 4090"
         },
         "rocm": {
           "status": "unverified"
@@ -31670,7 +31686,9 @@
           "historical_l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cpu",
           "level": "L2",
           "required_level": "L2",
-          "l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cpu"
+          "l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cpu",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/translation/run_translation.py:cpu",
+          "workflow_hardware": "AMD EPYC 7763 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31688,7 +31706,9 @@
             "official execution": "asynchronous"
           },
           "l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cuda",
-          "level": "L2"
+          "level": "L2",
+          "workflow_run_id": "workflow:official:example:examples/pytorch/translation/run_translation.py:cuda",
+          "workflow_hardware": "NVIDIA GeForce RTX 4090"
         },
         "rocm": {
           "status": "unverified"
@@ -31878,7 +31898,9 @@
           "required_level": "L2",
           "historical_run_id": "official:example:examples/scheduler/run_greedy.py:cpu",
           "historical_l2_run_id": "l2:official:example:examples/scheduler/run_greedy.py:cpu",
-          "l2_run_id": "l2:official:example:examples/scheduler/run_greedy.py:cpu"
+          "l2_run_id": "l2:official:example:examples/scheduler/run_greedy.py:cpu",
+          "workflow_run_id": "workflow:official:example:examples/scheduler/run_greedy.py:cpu",
+          "workflow_hardware": "AMD EPYC 7763 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31896,7 +31918,9 @@
             "official execution": "asynchronous"
           },
           "l2_run_id": "l2:official:example:examples/scheduler/run_greedy.py:cuda",
-          "level": "L2"
+          "level": "L2",
+          "workflow_run_id": "workflow:official:example:examples/scheduler/run_greedy.py:cuda",
+          "workflow_hardware": "NVIDIA GeForce RTX 4090"
         },
         "rocm": {
           "status": "unverified"
