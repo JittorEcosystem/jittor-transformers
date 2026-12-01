@@ -36,7 +36,7 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 
 **代表配置验收**：每项任务在运行前选择当前硬件可执行的代表脚本、模型/checkpoint、dtype、device、容差及目标验收等级，并与相同配置的独立原生 PyTorch 参考比较。指标任务可不涉及模型/checkpoint，但须声明具体指标、输入和状态。以选定配置为验收范围。其他配置保持未验证；部分验证记录已覆盖的配置。
 
-同一个已执行的官方测试节点可对应多个任务。验证页链接同一份当前版本执行摘要，确认已有的 L1 范围。任务原有验收目标为 L2 时，缺少当前版本的数值对照会显示「部分验证」。旧版本的完整对照仍可在[历史验证页](https://github.com/JittorEcosystem/jittor-transformers/blob/58a834f1c3590f84a33beb98fe80a480e6640b2d/docs/validation.md)查阅。
+同一个已执行的官方测试节点可对应多个任务。验证页链接同一份当前版本执行摘要，确认已有的 L1 范围。任务原有验收目标为 L2 时，缺少当前版本的数值对照会显示「部分验证」。对于 `official:example:*` 任务，仅有单测节点与 L2 数值对拍仍只显示「部分验证」；必须通过 `tools/run_official_example.py` 在声明设备上零回退实跑未修改的官方示例脚本，并用 `tools/support_matrix.py --workflow-record` 汇入 `workflow_runs` 后，才可授予「验证」。旧版本的完整对照仍可在[历史验证页](https://github.com/JittorEcosystem/jittor-transformers/blob/58a834f1c3590f84a33beb98fe80a480e6640b2d/docs/validation.md)查阅。
 
 ### L2 数值对比
 

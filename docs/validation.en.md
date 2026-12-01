@@ -36,8 +36,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/text-generation/run_generation.py; level: L2; test_nodes: tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Verified | [Execution summary](#execution-official-example-examples-pytorch-text-generation-run-generation-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-text-generation-run-generation-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/text-generation/run_generation.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor; hardware: NVIDIA A800 80GB PCIe | Verified | [Execution summary](#execution-official-example-examples-pytorch-text-generation-run-generation-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-text-generation-run-generation-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/text-generation/run_generation.py; level: L2; test_nodes: tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz; workflow_hardware: AMD EPYC 7763 64-Core Processor | Verified | [Workflow run](#execution-workflow-official-example-examples-pytorch-text-generation-run-generation-py-cpu) · [Execution summary](#execution-official-example-examples-pytorch-text-generation-run-generation-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-text-generation-run-generation-py-cpu) | Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/text-generation/run_generation.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor; hardware: NVIDIA A800 80GB PCIe; workflow_hardware: NVIDIA GeForce RTX 4090 | Verified | [Workflow run](#execution-workflow-official-example-examples-pytorch-text-generation-run-generation-py-cuda) · [Execution summary](#execution-official-example-examples-pytorch-text-generation-run-generation-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-text-generation-run-generation-py-cuda) | Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -49,8 +49,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/language-modeling/run_mlm.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-language-modeling-run-mlm-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/language-modeling/run_mlm.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-language-modeling-run-mlm-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/language-modeling/run_mlm.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Partially verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-language-modeling-run-mlm-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/language-modeling/run_mlm.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Partially verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-language-modeling-run-mlm-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -93,8 +93,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/text-classification/run_classification.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-text-classification-run-classification-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/text-classification/run_classification.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-text-classification-run-classification-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/text-classification/run_classification.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Partially verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-text-classification-run-classification-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/text-classification/run_classification.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Partially verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-text-classification-run-classification-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -106,8 +106,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/question-answering/run_qa.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-question-answering-run-qa-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/question-answering/run_qa.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-question-answering-run-qa-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/question-answering/run_qa.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Partially verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-question-answering-run-qa-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/question-answering/run_qa.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Partially verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-question-answering-run-qa-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -119,9 +119,9 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/summarization/run_summarization.py; level: L2; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Verified | [Execution summary](#execution-official-test-tests-models-t5-test-modeling-t5-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-summarization-run-summarization-py-cpu) | Other configurations |
+| CPU | official:example:examples/pytorch/summarization/run_summarization.py; level: L2; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Partially verified | [Execution summary](#execution-official-test-tests-models-t5-test-modeling-t5-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-summarization-run-summarization-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | CPU | official:example:examples/pytorch/summarization/run_summarization_no_trainer.py; scope: Variant outside the declared representative scope: the summarization task declares the run_summarization.py workflow. This no-trainer script has no official test mapping (official_paths is empty) and needs an external summarization corpus that is not available offline. | Not applicable | — | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/summarization/run_summarization.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-test-tests-models-t5-test-modeling-t5-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-summarization-run-summarization-py-cuda) | Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/summarization/run_summarization.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Partially verified | [Execution summary](#execution-official-test-tests-models-t5-test-modeling-t5-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-summarization-run-summarization-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | NVIDIA / CUDA | official:example:examples/pytorch/summarization/run_summarization_no_trainer.py; scope: Variant outside the declared representative scope: the summarization task declares the run_summarization.py workflow. This no-trainer script has no official test mapping (official_paths is empty) and needs an external summarization corpus that is not available offline. | Not applicable | — | Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
@@ -134,8 +134,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/translation/run_translation.py; level: L2; test_nodes: tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Verified | [Execution summary](#execution-official-example-examples-pytorch-translation-run-translation-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-translation-run-translation-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/translation/run_translation.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe | Verified | [Execution summary](#execution-official-example-examples-pytorch-translation-run-translation-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-translation-run-translation-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/translation/run_translation.py; level: L2; test_nodes: tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-translation-run-translation-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-translation-run-translation-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/translation/run_translation.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-translation-run-translation-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-translation-run-translation-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -147,8 +147,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/token-classification/run_ner.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-token-classification-run-ner-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/token-classification/run_ner.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-token-classification-run-ner-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/token-classification/run_ner.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Partially verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-token-classification-run-ner-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/token-classification/run_ner.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Partially verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-token-classification-run-ner-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -160,8 +160,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/image-classification/run_image_classification.py; level: L2; test_nodes: tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Verified | [Execution summary](#execution-official-test-tests-models-vit-test-modeling-vit-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-image-classification-run-image-classification-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/image-classification/run_image_classification.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-test-tests-models-vit-test-modeling-vit-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-image-classification-run-image-classification-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/image-classification/run_image_classification.py; level: L2; test_nodes: tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Partially verified | [Execution summary](#execution-official-test-tests-models-vit-test-modeling-vit-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-image-classification-run-image-classification-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/image-classification/run_image_classification.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Partially verified | [Execution summary](#execution-official-test-tests-models-vit-test-modeling-vit-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-image-classification-run-image-classification-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -173,8 +173,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py; level: L2; test_nodes: tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Verified | [Execution summary](#execution-official-test-tests-models-whisper-test-modeling-whisper-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-speech-recognition-run-speech-recognition-ctc-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-test-tests-models-whisper-test-modeling-whisper-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-speech-recognition-run-speech-recognition-ctc-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py; level: L2; test_nodes: tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Partially verified | [Execution summary](#execution-official-test-tests-models-whisper-test-modeling-whisper-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-speech-recognition-run-speech-recognition-ctc-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Partially verified | [Execution summary](#execution-official-test-tests-models-whisper-test-modeling-whisper-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-speech-recognition-run-speech-recognition-ctc-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -186,8 +186,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/contrastive-image-text/run_clip.py; level: L2; test_nodes: tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Verified | [Execution summary](#execution-official-test-tests-models-clip-test-modeling-clip-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-contrastive-image-text-run-clip-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/contrastive-image-text/run_clip.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-test-tests-models-clip-test-modeling-clip-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-contrastive-image-text-run-clip-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/contrastive-image-text/run_clip.py; level: L2; test_nodes: tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Partially verified | [Execution summary](#execution-official-test-tests-models-clip-test-modeling-clip-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-contrastive-image-text-run-clip-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/contrastive-image-text/run_clip.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Partially verified | [Execution summary](#execution-official-test-tests-models-clip-test-modeling-clip-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-contrastive-image-text-run-clip-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -199,8 +199,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/object-detection/run_object_detection.py; level: L2; selection: cpu_threads: OMP_NUM_THREADS=4, OPENBLAS_NUM_THREADS=4, MKL_NUM_THREADS=4; separate_two_thread_run: DETR self-attention output-projection bias gradient exceeded its original tolerance; separate_two_thread_report_sha256: 6f52cef48a881a8e58f1683dbede905858082a9bcdc2b9cd8aca6593f7addfaf; test_nodes: tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Verified | [Execution summary](#execution-official-example-examples-pytorch-object-detection-run-object-detection-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-object-detection-run-object-detection-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/object-detection/run_object_detection.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe | Verified | [Execution summary](#execution-official-example-examples-pytorch-object-detection-run-object-detection-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-object-detection-run-object-detection-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/object-detection/run_object_detection.py; level: L2; selection: cpu_threads: OMP_NUM_THREADS=4, OPENBLAS_NUM_THREADS=4, MKL_NUM_THREADS=4; separate_two_thread_run: DETR self-attention output-projection bias gradient exceeded its original tolerance; separate_two_thread_report_sha256: 6f52cef48a881a8e58f1683dbede905858082a9bcdc2b9cd8aca6593f7addfaf; test_nodes: tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-object-detection-run-object-detection-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-object-detection-run-object-detection-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/object-detection/run_object_detection.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-object-detection-run-object-detection-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-object-detection-run-object-detection-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -212,8 +212,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; level: L2; test_nodes: tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Verified | [Execution summary](#execution-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe | Verified | [Execution summary](#execution-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; level: L2; test_nodes: tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-semantic-segmentation-run-semantic-segmentation-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -225,8 +225,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; level: L2; test_nodes: tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Verified | [Execution summary](#execution-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe | Verified | [Execution summary](#execution-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; level: L2; test_nodes: tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-instance-segmentation-run-instance-segmentation-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -238,8 +238,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/audio-classification/run_audio_classification.py; level: L2; test_nodes: tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Verified | [Execution summary](#execution-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/audio-classification/run_audio_classification.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe | Verified | [Execution summary](#execution-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/audio-classification/run_audio_classification.py; level: L2; test_nodes: tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/audio-classification/run_audio_classification.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-audio-classification-run-audio-classification-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -251,8 +251,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/multiple-choice/run_swag.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor | Verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-multiple-choice-run-swag-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/multiple-choice/run_swag.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-multiple-choice-run-swag-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/multiple-choice/run_swag.py; level: L2; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: AMD EPYC 9554 64-Core Processor; workflow_hardware: AMD EPYC 7763 64-Core Processor | Verified | [Workflow run](#execution-workflow-official-example-examples-pytorch-multiple-choice-run-swag-py-cpu) · [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-multiple-choice-run-swag-py-cpu) | Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/multiple-choice/run_swag.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; test_nodes: tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism; hardware: NVIDIA GeForce RTX 4090; workflow_hardware: NVIDIA GeForce RTX 4090 | Verified | [Workflow run](#execution-workflow-official-example-examples-pytorch-multiple-choice-run-swag-py-cuda) · [Execution summary](#execution-official-test-tests-models-bert-test-modeling-bert-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-multiple-choice-run-swag-py-cuda) | Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -305,8 +305,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/image-pretraining/run_mae.py; level: L2; test_nodes: tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Verified | [Execution summary](#execution-official-example-examples-pytorch-image-pretraining-run-mae-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-image-pretraining-run-mae-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/image-pretraining/run_mae.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load; hardware: NVIDIA A800 80GB PCIe | Verified | [Execution summary](#execution-official-example-examples-pytorch-image-pretraining-run-mae-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-image-pretraining-run-mae-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/image-pretraining/run_mae.py; level: L2; test_nodes: tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-image-pretraining-run-mae-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-image-pretraining-run-mae-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/image-pretraining/run_mae.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load; hardware: NVIDIA A800 80GB PCIe | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-image-pretraining-run-mae-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-image-pretraining-run-mae-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -318,8 +318,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py; level: L2; test_nodes: tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Verified | [Execution summary](#execution-official-example-examples-pytorch-speech-pretraining-run-wav2vec2-pretraining-no-trainer-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-speech-pretraining-run-wav2vec2-pretraining-no-trainer-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe | Verified | [Execution summary](#execution-official-example-examples-pytorch-speech-pretraining-run-wav2vec2-pretraining-no-trainer-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-speech-pretraining-run-wav2vec2-pretraining-no-trainer-py-cuda) | Other configurations |
+| CPU | official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py; level: L2; test_nodes: tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-speech-pretraining-run-wav2vec2-pretraining-no-trainer-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-pytorch-speech-pretraining-run-wav2vec2-pretraining-no-trainer-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: archived native PyTorch CUDA capture; official execution: asynchronous; test_nodes: tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism; hardware: NVIDIA A800 80GB PCIe | Partially verified | [Execution summary](#execution-official-example-examples-pytorch-speech-pretraining-run-wav2vec2-pretraining-no-trainer-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-pytorch-speech-pretraining-run-wav2vec2-pretraining-no-trainer-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -331,8 +331,8 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/scheduler/run_greedy.py; level: L2; test_nodes: tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Verified | [Execution summary](#execution-official-example-examples-scheduler-run-greedy-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-scheduler-run-greedy-py-cpu) | Other configurations |
-| NVIDIA / CUDA | official:example:examples/scheduler/run_greedy.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: native PyTorch with explicit CUDA fixture placement; official execution: asynchronous; test_nodes: tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params; hardware: NVIDIA A800 80GB PCIe | Verified | [Execution summary](#execution-official-example-examples-scheduler-run-greedy-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-scheduler-run-greedy-py-cuda) | Other configurations |
+| CPU | official:example:examples/scheduler/run_greedy.py; level: L2; test_nodes: tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params; hardware: Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz | Partially verified | [Execution summary](#execution-official-example-examples-scheduler-run-greedy-py-cpu) · [L2 comparison](#execution-l2-official-example-examples-scheduler-run-greedy-py-cpu) | Official example script not executed (unit test + L2 parity only), Other configurations |
+| NVIDIA / CUDA | official:example:examples/scheduler/run_greedy.py; level: L2; selection: L2 hardware: NVIDIA A800 80GB PCIe; L2 reference: native PyTorch with explicit CUDA fixture placement; official execution: asynchronous; test_nodes: tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params; hardware: NVIDIA A800 80GB PCIe | Partially verified | [Execution summary](#execution-official-example-examples-scheduler-run-greedy-py-cuda) · [L2 comparison](#execution-l2-official-example-examples-scheduler-run-greedy-py-cuda) | Official example script not executed (unit test + L2 parity only), Other configurations |
 | AMD / ROCm | No configuration recorded | Unverified | — | All configurations unverified |
 | Ascend | No configuration recorded | Unverified | — | All configurations unverified |
 
@@ -365,6 +365,118 @@ Generated from the same scope and evidence as the support matrix. Each task has 
 <a id="execution-results"></a>
 
 ## Execution summaries
+
+<a id="execution-workflow-official-example-examples-pytorch-text-generation-run-generation-py-cuda"></a>
+
+### workflow:official:example:examples/pytorch/text-generation/run_generation.py:cuda
+
+| Field | Recorded value |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/text-generation/run_generation.py |
+| script_sha256 | 3afb382607f3eac645d67f4af1f182b34c9964f2cc00c1bf8ed3aa8e45bdccca |
+| backend | jittor |
+| device | cuda |
+| tensor_device | cuda:0 |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 272.062 |
+| command | python, examples/pytorch/text-generation/run_generation.py, --model_type, gpt2, --model_name_or_path, hf-internal-testing/tiny-random-gpt2, --prompt, Hello world, --length, 8 |
+| notes | tiny-random-gpt2 greedy text generation (length=8) on RTX 4090 |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-pytorch-text-generation-run-generation-py-cpu"></a>
+
+### workflow:official:example:examples/pytorch/text-generation/run_generation.py:cpu
+
+| Field | Recorded value |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/text-generation/run_generation.py |
+| script_sha256 | 3afb382607f3eac645d67f4af1f182b34c9964f2cc00c1bf8ed3aa8e45bdccca |
+| backend | jittor |
+| device | cpu |
+| tensor_device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 82.534 |
+| command | python, examples/pytorch/text-generation/run_generation.py, --model_type, gpt2, --model_name_or_path, hf-internal-testing/tiny-random-gpt2, --prompt, Hello world, --length, 8, --use_cpu |
+| notes | tiny-random-gpt2 greedy text generation (length=8) on CPU |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-pytorch-multiple-choice-run-swag-py-cuda"></a>
+
+### workflow:official:example:examples/pytorch/multiple-choice/run_swag.py:cuda
+
+| Field | Recorded value |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/multiple-choice/run_swag.py |
+| script_sha256 | 75a1c2bf880a4607bd71417a11ab6bdc078c2ce339109080f6d9eec05ca3e846 |
+| backend | jittor |
+| device | cuda |
+| tensor_device | cuda:0 |
+| hardware | NVIDIA GeForce RTX 4090 |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 328.047 |
+| command | python, examples/pytorch/multiple-choice/run_swag.py, --model_name_or_path, &lt;FIXTURES>/tiny-bert-mc, --train_file, &lt;FIXTURES>/swag.csv, --do_train, --max_steps, 2, --per_device_train_batch_size, 2, --max_seq_length, 32, --dataloader_num_workers, 0, --save_strategy, no, --report_to, none, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny BertForMultipleChoice SWAG 2 steps on local CSV fixture (RTX 4090 CUDA) |
+| error | — |
+
+<a id="execution-workflow-official-example-examples-pytorch-multiple-choice-run-swag-py-cpu"></a>
+
+### workflow:official:example:examples/pytorch/multiple-choice/run_swag.py:cpu
+
+| Field | Recorded value |
+|---|---|
+| kind | workflow |
+| script | examples/pytorch/multiple-choice/run_swag.py |
+| script_sha256 | 75a1c2bf880a4607bd71417a11ab6bdc078c2ce339109080f6d9eec05ca3e846 |
+| backend | jittor |
+| device | cpu |
+| tensor_device | cpu |
+| hardware | AMD EPYC 7763 64-Core Processor |
+| exit_code | 0 |
+| torch_namespace_owned | True |
+| native_torch_modules | — |
+| versions | transformers: 5.9.0; torch: 2.0.2; numpy: 2.4.6; safetensors: 0.8.0; tokenizers: 0.22.2; huggingface-hub: 1.33.0; accelerate: 1.15.0; pytest: 7.4.4; pytest-xdist: 3.6.1; pytest-env: 1.1.3; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-transformers: 2.0.0.dev1 |
+| upstream_commit | 0a2757da521a7a49b8143d9e0c938f08747d682e |
+| upstream_payload_sha256 | ae41b335472a8f7285d2c76653e2961083a7ff6eb5709ccd1b64f55ed3769470 |
+| framework_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| compat_source_commit | 036b74ee7c6b12848eb08bf349828807301cc3dd |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| duration_sec | 87.694 |
+| command | python, examples/pytorch/multiple-choice/run_swag.py, --model_name_or_path, &lt;FIXTURES>/tiny-bert-mc, --train_file, &lt;FIXTURES>/swag.csv, --do_train, --use_cpu, --max_steps, 2, --per_device_train_batch_size, 2, --max_seq_length, 32, --dataloader_num_workers, 0, --save_strategy, no, --report_to, none, --output_dir, &lt;OUTPUT_DIR> |
+| notes | tiny BertForMultipleChoice SWAG 2 steps on local CSV fixture (CPU) |
+| error | — |
 
 <a id="execution-official-test-tests-models-t5-test-modeling-t5-py-cpu"></a>
 
@@ -2361,7 +2473,7 @@ Original selected nodes:
 
 ## Unit tests and current acceptance
 
-Recorded host: 222 passed, 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only; no numerical or device acceptance.
+Recorded host: 225 passed, 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only; no numerical or device acceptance.
 
 Official candidate records: 29; recorded node executions: 37.
 

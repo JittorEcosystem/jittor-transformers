@@ -59,13 +59,64 @@ def validate_evidence(record, case, device, lock):
 
 
 def official_execution_claim(previous, run_id, hardware, nodes):
-    """Refresh L1 execution while keeping separate L2 evidence and scope."""
+    """Refresh L1 execution while keeping separate L2 and workflow evidence."""
     claim = dict(status='bounded_pass', run_id=run_id, hardware=hardware, test_nodes=nodes)
     for key in ('level', 'required_level', 'l2_run_id', 'l2_failure_id',
+                'workflow_run_id', 'workflow_hardware',
                 'historical_run_id', 'historical_l2_run_id'):
         if key in previous:
             claim[key] = previous[key]
     return claim
+
+
+def validate_workflow_evidence(run, case, device, lock):
+    """Verify one official example script execution against locked payloads."""
+    config = json.loads((ROOT / 'compatibility.json').read_text())
+    wheel = json.loads((ROOT / 'upstream/runtime-wheel.json').read_text())
+    expected_upstream = _canonical_digest(wheel['files'])
+    expected_compat = config['framework_source'].get('compat_commit', config['framework_source']['commit'])
+    if run.get('case') != case['id'] or run.get('backend') != 'jittor' or run.get('device') != device:
+        raise ValueError('workflow evidence backend, device or case differs from claim')
+    if run.get('exit_code') != 0:
+        raise ValueError('workflow evidence did not complete successfully')
+    script = run.get('script')
+    if not script or script not in case.get('sources', []):
+        raise ValueError('workflow evidence script does not belong to this scenario')
+    if script not in lock.get('files', {}) or run.get('script_sha256') != lock['files'][script]:
+        raise ValueError('workflow evidence script bytes differ from upstream/lock.json')
+    if not run.get('command'):
+        raise ValueError('workflow evidence lacks executed command')
+    if run.get('torch_namespace_owned') is not True or run.get('native_torch_modules'):
+        raise ValueError('workflow evidence lacks verified Jittor torch namespace ownership')
+    versions = run.get('versions') or {}
+    if not str(versions.get('torch', '')).startswith('2.0.'):
+        raise ValueError('workflow evidence recorded non-Jittor torch version')
+    if versions.get('transformers') != wheel['version'] or run.get('upstream_payload_sha256') != expected_upstream:
+        raise ValueError('workflow evidence upstream version or complete payload differs')
+    if run.get('upstream_commit') != lock['commit']:
+        raise ValueError('workflow evidence has a different upstream commit')
+    if run.get('framework_payload_sha256') != framework_identity.expected_digests():
+        raise ValueError('workflow framework runtime payload differs')
+    if run.get('framework_source_commit') != config['framework_source']['commit']:
+        raise ValueError('workflow framework source differs from declared integration')
+    if run.get('compat_source_commit') != expected_compat:
+        raise ValueError('workflow compat source differs')
+    if versions.get(config['package']) != config['version']:
+        raise ValueError('workflow integration package version differs')
+    for name in ('jittor', 'jittor-compat'):
+        if versions.get(name) != config['framework_source']['version']:
+            raise ValueError('workflow framework package version differs')
+    expected_rt = {
+        str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in (ROOT / config['module']).rglob('*.py')
+    }
+    if run.get('runtime_files_sha256') != expected_rt:
+        raise ValueError('workflow integration source hashes differ')
+    if not tensor_device_matches(run.get('tensor_device', ''), device) or not run.get('hardware'):
+        raise ValueError('workflow measured device or hardware identity differs')
+    if run.get('fallback_before') is None or run.get('fallback_after') != run['fallback_before']:
+        raise ValueError('workflow evidence has no verified zero-fallback interval')
+    return script
 
 
 def validate(scope, results, lock):
@@ -93,18 +144,17 @@ def validate(scope, results, lock):
                     run=results.get('workflow_runs',{}).get(claim.get('run_id'))
                     if run is None:
                         raise ValueError('workflow claim has no execution record')
-                    config=json.loads((ROOT/'compatibility.json').read_text())
-                    if run.get('case')!=case['id'] or run.get('backend')!='jittor' or run.get('device')!=device or run.get('exit_code')!=0:
-                        raise ValueError('workflow evidence did not complete successfully for this scenario')
-                    if not run.get('hardware') or run.get('upstream_commit')!=lock['commit']:
-                        raise ValueError('workflow evidence lacks locked upstream/hardware identity')
-                    if run.get('framework_payload_sha256')!=framework_identity.expected_digests():
-                        raise ValueError('workflow framework runtime payload differs')
-                    if run.get('compat_source_commit')!=config['framework_source'].get('compat_commit',config['framework_source']['commit']):
-                        raise ValueError('workflow compat source differs')
+                    validate_workflow_evidence(run,case,device,lock)
                     if claim.get('hardware')!=run['hardware']:
                         raise ValueError('workflow claim hardware differs from the record')
                     continue
+                if claim.get('workflow_run_id'):
+                    wrun=results.get('workflow_runs',{}).get(claim['workflow_run_id'])
+                    if wrun is None:
+                        raise ValueError('workflow_run_id has no execution record')
+                    validate_workflow_evidence(wrun,case,device,lock)
+                    if claim.get('workflow_hardware') and claim['workflow_hardware']!=wrun['hardware']:
+                        raise ValueError('workflow claim hardware differs from the record')
                 run=results['official_runs'].get(claim.get('run_id'))
                 if run is None:
                     raise ValueError('accepted claim has no execution record')
@@ -339,6 +389,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--update',action='store_true')
     parser.add_argument('--record',type=Path,help='import one completed external evidence JSON')
+    parser.add_argument('--workflow-record',type=Path,help='import one completed official example workflow JSON')
     parser.add_argument('--l2-record',type=Path,help='import one passed torch/jittor L2 comparison report')
     parser.add_argument('--case')
     parser.add_argument('--device',choices=DEVICES)
@@ -348,7 +399,7 @@ def main():
     scope_path=ROOT/'support/scope.json';results_path=ROOT/'support/results.json'
     scope=json.loads(scope_path.read_text());results=json.loads(results_path.read_text())
     refreshed=refresh(scope,catalog)
-    if not args.update and not args.record and not args.l2_record and refreshed!=scope:
+    if not args.update and not args.record and not args.workflow_record and not args.l2_record and refreshed!=scope:
         raise ValueError('Official capability rows missing or stale; regenerate and review')
     scope=refreshed
     changed=False
@@ -365,6 +416,27 @@ def main():
         results['official_runs'][run_id]=record
         case['backends'][args.device] = official_execution_claim(
             case['backends'][args.device], run_id, args.hardware, nodes)
+        changed=True
+    if args.workflow_record:
+        if not args.case or not args.device:
+            parser.error('--workflow-record needs --case and --device')
+        case=next(c for c in scope['cases']+scope['upstream_features'] if c['id']==args.case)
+        raw=args.workflow_record.read_bytes();record=json.loads(raw)
+        validate_workflow_evidence(record,case,args.device,lock)
+        if args.hardware and args.hardware!=record['hardware']:
+            raise ValueError('hardware label must equal measured hardware identity')
+        wrun_id='workflow:'+case['id']+':'+args.device
+        record['raw_sha256']=hashlib.sha256(raw).hexdigest()
+        results.setdefault('workflow_runs',{})[wrun_id]=record
+        claim=case['backends'][args.device]
+        if claim['status']=='bounded_pass' and claim.get('run_id'):
+            claim['workflow_run_id']=wrun_id
+            claim['workflow_hardware']=record['hardware']
+        else:
+            case['backends'][args.device]=dict(
+                status='bounded_pass',workflow=True,run_id=wrun_id,
+                hardware=record['hardware'],
+                **{k:claim[k] for k in ('level','required_level','l2_run_id','l2_failure_id') if k in claim})
         changed=True
     if args.l2_record:
         if import_l2(args.l2_record,scope,results):

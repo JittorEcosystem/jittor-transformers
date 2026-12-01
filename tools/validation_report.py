@@ -55,10 +55,20 @@ def task_complete(cases):
     # accelerator must not block a CPU/CUDA configuration whose own evidence
     # passes, so other devices are deliberately not consulted here.
     return not any(case.get('limitations') for case in cases)
+def is_official_example(case):
+    return case.get('group') == 'examples' or str(case.get('id', '')).startswith('official:example:')
+
+
+def has_workflow_run(evidence):
+    return bool(evidence.get('workflow_run_id') or evidence.get('workflow'))
+
+
 def case_status(case, device):
     evidence = claim(case, device)
     if (evidence['status'] in PASS and evidence.get('required_level') == 'L2'
             and evidence.get('level') != 'L2'):
+        return 'partial'
+    if evidence['status'] in PASS and is_official_example(case) and not has_workflow_run(evidence):
         return 'partial'
     return evidence['status']
 
@@ -90,6 +100,11 @@ def validate(tasks,results):
             for case in registered(task['cases'],device):
                 c=claim(case,device);run=records.get(c.get('run_id'))
                 if c.get('run_id') and not run:raise ValueError('Missing execution record')
+                if c.get('workflow_run_id'):
+                    wrun=results.get('workflow_runs',{}).get(c['workflow_run_id'])
+                    if not wrun:raise ValueError('Missing workflow execution record')
+                    if wrun.get('backend')!='jittor' or wrun.get('device')!=device or wrun.get('exit_code')!=0:
+                        raise ValueError('Accepted workflow record is not matching candidate execution')
                 if c.get('l2_run_id') and c['l2_run_id'] not in results.get('l2_checks',{}):raise ValueError('Missing L2 comparison record')
                 if c.get('l2_failure_id') and c['l2_failure_id'] not in results.get('l2_failures',{}):raise ValueError('Missing L2 finding record')
                 if c['status'] in PASS and (not run or run.get('backend')!='jittor' or run.get('device')!=device or run.get('exit_code')!=0):raise ValueError('Accepted record is not matching candidate execution')
@@ -147,9 +162,11 @@ def validation(tasks,results,english,preface=''):
                 if state in PASS and state != 'partial':
                     state = 'verified' if task_complete(task['cases']) else 'partial'
                 if run and run.get('exit_code') not in (None,0):state='failed'
-                selected={k:c[k] for k in ('level','selection','scope','test_nodes','hardware') if c.get(k)}
+                selected={k:c[k] for k in ('level','selection','scope','test_nodes','hardware','workflow_hardware') if c.get(k)}
                 selected.update({k:case[k] for k in ('models','parameters','oracle','tolerances') if case.get(k)})
                 evidence_parts=[]
+                if c.get('workflow_run_id'):
+                    evidence_parts.append('['+('Workflow run' if english else '官方示例实跑')+'](#execution-'+anchor(c['workflow_run_id'])+')')
                 if c.get('run_id'):
                     evidence_parts.append('['+('Execution summary' if english else '执行摘要')+'](#execution-'+anchor(c['run_id'])+')')
                 if c.get('l2_run_id'):
@@ -158,6 +175,10 @@ def validation(tasks,results,english,preface=''):
                     evidence_parts.append('['+('L2 finding' if english else 'L2 发现')+'](#execution-'+anchor(c['l2_failure_id'])+')')
                 evidence=' · '.join(evidence_parts) or '—'
                 uncovered = case.get('limitations') or ('Other configurations' if english else '其他配置')
+                if c['status'] in PASS and is_official_example(case) and not has_workflow_run(c):
+                    missing_wf = ('Official example script not executed (unit test + L2 parity only)' if english
+                                  else '官方示例脚本未实跑（当前仅单测节点 + L2 数值对拍）')
+                    uncovered = [missing_wf, uncovered]
                 if c.get('required_level') == 'L2' and c.get('level') != 'L2':
                     pending = 'L2 comparison pending' if english else 'L2 数值对照待复验'
                     uncovered = [pending, uncovered]
@@ -169,6 +190,33 @@ def validation(tasks,results,english,preface=''):
     for key,run in records.items():
         lines+=['<a id="execution-'+anchor(key)+'"></a>','','### '+inline(key),'',
                 '| '+('Field | Recorded value' if english else '字段 | 记录值')+' |','|---|---|']
+        if run.get('kind')=='workflow':
+            summary={
+                'kind':'workflow',
+                'script':run.get('script'),
+                'script_sha256':run.get('script_sha256'),
+                'backend':run.get('backend'),
+                'device':run.get('device'),
+                'tensor_device':run.get('tensor_device'),
+                'hardware':run.get('hardware'),
+                'exit_code':run.get('exit_code'),
+                'torch_namespace_owned':run.get('torch_namespace_owned'),
+                'native_torch_modules':run.get('native_torch_modules'),
+                'versions':run.get('versions'),
+                'upstream_commit':run.get('upstream_commit'),
+                'upstream_payload_sha256':run.get('upstream_payload_sha256'),
+                'framework_source_commit':run.get('framework_source_commit'),
+                'compat_source_commit':run.get('compat_source_commit'),
+                'fallback_before':run.get('fallback_before'),
+                'fallback_after':run.get('fallback_after'),
+                'duration_sec':run.get('duration_sec'),
+                'command':run.get('command'),
+                'notes':run.get('notes'),
+                'error':run.get('error'),
+            }
+            for field,value in summary.items():lines.append('| '+field+' | '+inline(value)+' |')
+            lines.append('')
+            continue
         counts=Counter(r.get('outcome') for r in run.get('reports',[]) if r.get('when')=='call')
         summary={'backend':run.get('backend'),'device':run.get('device'),'hardware':run.get('hardware'),'exit_code':run.get('exit_code'),'collected_nodes':len(set(run.get('collected',[]))),'call_results':dict(counts),'versions':run.get('versions') or {k:v for k,v in run.items() if k.endswith('_version')},'upstream_commit':run.get('upstream_commit'),'framework_source_commit':run.get('framework_source_commit'),'compat_source_commit':run.get('compat_source_commit'),'fallback_before':run.get('fallback_before'),'fallback_after':run.get('fallback_after'),'placement_scope':run.get('placement_scope'),'command':run.get('command'),'error':run.get('error')}
         for field,value in summary.items():lines.append('| '+field+' | '+inline(value)+' |')
