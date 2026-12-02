@@ -1,6 +1,6 @@
 # Installation and usage
 
-This branch pins merged `2.0-refactor` Jittor core / compat commit `9c418cc7333512a197df6c07e0d0a01c6951a1bf` (including [PR #18347](https://github.com/Jittor/jittor/pull/18347), [PR #18348](https://github.com/Jittor/jittor/pull/18348), [PR #18349](https://github.com/Jittor/jittor/pull/18349), and [PR #18351](https://github.com/Jittor/jittor/pull/18351)). Installation fetches the pinned source automatically. Historical acceptance remains tied to the source commit in each record; changing dependencies does not transfer those acceptance claims.
+This branch pins merged `2.0-refactor` Jittor core / compat commit `aee29b0da2e67b298d9d17cf8bfd56db192bf84f` (including [PR #18347](https://github.com/Jittor/jittor/pull/18347), [PR #18348](https://github.com/Jittor/jittor/pull/18348), [PR #18349](https://github.com/Jittor/jittor/pull/18349), [PR #18351](https://github.com/Jittor/jittor/pull/18351), and [PR #18371](https://github.com/Jittor/jittor/pull/18371)). Installation fetches the pinned source automatically. Historical acceptance remains tied to the source commit in each record; changing dependencies does not transfer those acceptance claims.
 
 [中文](quickstart.md) · [English](quickstart.en.md)
 
