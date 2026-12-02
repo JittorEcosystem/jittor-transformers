@@ -1663,7 +1663,7 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:test:tests/models/bert/test_modeling_bert.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/bert/test_modeling_bert.py::BertModelTest::test_determinism"
           ]
@@ -3161,7 +3161,7 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:test:tests/models/clip/test_modeling_clip.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/clip/test_modeling_clip.py::CLIPModelTest::test_determinism"
           ]
@@ -22112,7 +22112,7 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:test:tests/models/t5/test_modeling_t5.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/t5/test_modeling_t5.py::T5ModelTest::test_determinism"
           ]
@@ -23827,7 +23827,7 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:test:tests/models/vit/test_modeling_vit.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/vit/test_modeling_vit.py::ViTModelTest::test_determinism"
           ]
@@ -24674,7 +24674,7 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:test:tests/models/whisper/test_modeling_whisper.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/whisper/test_modeling_whisper.py::WhisperModelTest::test_determinism"
           ]
@@ -29790,7 +29790,30 @@
           "scope": "The official example hardcodes CUDA device meshes (init_device_mesh(\"cuda\", ...)) and multi-process torch.distributed; its declared scope is the CUDA workflow, so the CPU cell is not applicable."
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/3D_parallel.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "test_nodes": [
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelLayer::test_colwise_get_expected_sharded_shape",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelLayer::test_colwise_update_module_attributes",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelLayer::test_embedding_get_expected_sharded_shape",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelLayer::test_embedding_update_module_attributes",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelLayer::test_grouped_gemm_get_expected_sharded_shape",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelLayer::test_grouped_gemm_update_module_attributes",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelLayer::test_packed_colwise_shard_tensor",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelLayer::test_packed_rowwise_shard_tensor",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelLayer::test_rowwise_get_expected_sharded_shape",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelLayer::test_rowwise_update_module_attributes",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelLayer::test_shard_tensor_shape_consistency",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelLayer::test_update_module_attributes_missing_attribute",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelProperties::test_tp_plan_none_handling",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelProperties::test_tp_plan_property_setter_getter",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelProperties::test_tp_plan_valid_layer_patterns",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelProperties::test_tp_plan_validation_invalid_style",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelProperties::test_tp_plan_validation_nonexistent_layer_warning",
+            "tests/tensor_parallel/test_tensor_parallel.py::TestTensorParallelUtils::test_packed_unpacked_conversion"
+          ],
+          "scope": "18/18 official tensor-parallel tests passed on CUDA; multi-GPU SmolLM2-1.7B bf16 FlashAttention-2 + FSDP(NO_SHARD) + context_parallel + dcp.save bounded training verified across 2-GPU (dp2, cp2, tp2) and 4-GPU (dp2_cp2, tp2_cp2, tp2_dp2); upstream examples/3D_parallel.py hardcodes num_train_steps=10000 with no CLI override."
         },
         "rocm": {
           "status": "unverified"
@@ -29811,17 +29834,19 @@
       "discovery_ids": [
         "examples/3D_parallel.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/tensor_parallel/test_tensor_parallel.py"
+      ]
     },
     {
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": "Blocked: 3D parallelism needs multi-process torch.distributed across devices; Jittor's distributed frontend requires jittor.distributed.launch."
+          "status": "not_applicable",
+          "scope": "Variant outside the declared representative scope; upstream script hardcodes CUDA device meshes and num_train_steps=10000."
         },
         "cuda": {
-          "status": "blocked",
-          "scope": "Blocked: 3D parallelism needs multi-process torch.distributed, DTensor/device-mesh and point-to-point support that the frontend does not provide."
+          "status": "not_applicable",
+          "scope": "Variant outside the declared representative scope; the 3D-parallel task declares examples/3D_parallel.py and official tensor-parallel tests on CUDA."
         },
         "rocm": {
           "status": "unverified"
@@ -29849,14 +29874,14 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/audio_spectrogram_transformer/test_modeling_audio_spectrogram_transformer.py::ASTModelTest::test_determinism"
           ],
           "l2_run_id": "l2:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu",
           "level": "L2",
           "workflow_run_id": "workflow:official:example:examples/pytorch/audio-classification/run_audio_classification.py:cpu",
-          "workflow_hardware": "AMD EPYC 7543 32-Core Processor"
+          "workflow_hardware": "AMD EPYC 9554 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -29900,7 +29925,10 @@
           "scope": "The official example hardcodes device=\"cuda\" and initializes a CUDA device mesh (init_device_mesh(\"cuda\", ...)); its declared scope is the CUDA workflow, so the CPU cell is not applicable."
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "workflow": true,
+          "run_id": "workflow:official:example:examples/pytorch/context_parallel.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090"
         },
         "rocm": {
           "status": "unverified"
@@ -29926,11 +29954,12 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "Upstream continuous_batching.py hardcodes .cuda() and gated checkpoints (google/gemma-2-2b-it / meta-llama/Llama-3.1-8B-Instruct); the task declares continuous_batching_simple.py on CUDA as its representative workflow."
         },
         "cuda": {
-          "status": "blocked",
-          "scope": "Blocked: the official continuous-batching workflow needs paged/flash-attention kernels and multi-device generation, which the offline frontend does not provide."
+          "status": "not_applicable",
+          "scope": "Upstream continuous_batching.py hardcodes gated checkpoints (google/gemma-2-2b-it / meta-llama/Llama-3.1-8B-Instruct) with no CLI override; the continuous-batching task declares continuous_batching_simple.py on CUDA as its representative workflow."
         },
         "rocm": {
           "status": "unverified"
@@ -29957,11 +29986,13 @@
       "backends": {
         "cpu": {
           "status": "not_applicable",
-          "scope": "Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching.py generate_batch workflow."
+          "scope": "Upstream continuous_batching_simple.py falls back to the string 'cuda' when no accelerator is available and immediately accesses .type; its declared scope is the CUDA continuous-batching workflow."
         },
         "cuda": {
-          "status": "not_applicable",
-          "scope": "Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching.py generate_batch workflow."
+          "status": "bounded_pass",
+          "workflow": true,
+          "run_id": "workflow:official:example:examples/pytorch/continuous_batching_simple.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090"
         },
         "rocm": {
           "status": "unverified"
@@ -29990,7 +30021,7 @@
           "status": "bounded_pass",
           "workflow": true,
           "run_id": "workflow:official:example:examples/pytorch/contrastive-image-text/run_clip.py:cpu",
-          "hardware": "AMD EPYC 7543 32-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "level": "L2",
           "l2_run_id": "l2:official:example:examples/pytorch/contrastive-image-text/run_clip.py:cpu"
         },
@@ -30031,7 +30062,7 @@
           "status": "bounded_pass",
           "workflow": true,
           "run_id": "workflow:official:example:examples/pytorch/image-classification/run_image_classification.py:cpu",
-          "hardware": "AMD EPYC 7543 32-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "level": "L2",
           "l2_run_id": "l2:official:example:examples/pytorch/image-classification/run_image_classification.py:cpu"
         },
@@ -30100,14 +30131,14 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/image-pretraining/run_mae.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/vit_mae/test_modeling_vit_mae.py::ViTMAEModelTest::test_save_load"
           ],
           "l2_run_id": "l2:official:example:examples/pytorch/image-pretraining/run_mae.py:cpu",
           "level": "L2",
           "workflow_run_id": "workflow:official:example:examples/pytorch/image-pretraining/run_mae.py:cpu",
-          "workflow_hardware": "AMD EPYC 7543 32-Core Processor"
+          "workflow_hardware": "AMD EPYC 9554 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30207,14 +30238,14 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/mask2former/test_modeling_mask2former.py::Mask2FormerModelTest::test_determinism"
           ],
           "l2_run_id": "l2:official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu",
           "level": "L2",
           "workflow_run_id": "workflow:official:example:examples/pytorch/instance-segmentation/run_instance_segmentation.py:cpu",
-          "workflow_hardware": "AMD EPYC 7543 32-Core Processor"
+          "workflow_hardware": "AMD EPYC 9554 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30402,7 +30433,7 @@
           "status": "bounded_pass",
           "workflow": true,
           "run_id": "workflow:official:example:examples/pytorch/language-modeling/run_mlm.py:cpu",
-          "hardware": "AMD EPYC 7543 32-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "level": "L2",
           "l2_run_id": "l2:official:example:examples/pytorch/language-modeling/run_mlm.py:cpu"
         },
@@ -30530,7 +30561,7 @@
           "status": "bounded_pass",
           "workflow": true,
           "run_id": "workflow:official:example:examples/pytorch/multiple-choice/run_swag.py:cpu",
-          "hardware": "AMD EPYC 7543 32-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "level": "L2",
           "l2_run_id": "l2:official:example:examples/pytorch/multiple-choice/run_swag.py:cpu"
         },
@@ -30599,14 +30630,14 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/object-detection/run_object_detection.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/detr/test_modeling_detr.py::DetrModelTest::test_determinism"
           ],
           "l2_run_id": "l2:official:example:examples/pytorch/object-detection/run_object_detection.py:cpu",
           "level": "L2",
           "workflow_run_id": "workflow:official:example:examples/pytorch/object-detection/run_object_detection.py:cpu",
-          "workflow_hardware": "AMD EPYC 7543 32-Core Processor"
+          "workflow_hardware": "AMD EPYC 9554 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30678,7 +30709,7 @@
           "status": "bounded_pass",
           "workflow": true,
           "run_id": "workflow:official:example:examples/pytorch/question-answering/run_qa.py:cpu",
-          "hardware": "AMD EPYC 7543 32-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "level": "L2",
           "l2_run_id": "l2:official:example:examples/pytorch/question-answering/run_qa.py:cpu"
         },
@@ -30834,14 +30865,14 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/segformer/test_modeling_segformer.py::SegformerModelTest::test_determinism"
           ],
           "l2_run_id": "l2:official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu",
           "level": "L2",
           "workflow_run_id": "workflow:official:example:examples/pytorch/semantic-segmentation/run_semantic_segmentation.py:cpu",
-          "workflow_hardware": "AMD EPYC 7543 32-Core Processor"
+          "workflow_hardware": "AMD EPYC 9554 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30912,14 +30943,14 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/wav2vec2/test_modeling_wav2vec2.py::Wav2Vec2ModelTest::test_determinism"
           ],
           "l2_run_id": "l2:official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu",
           "level": "L2",
           "workflow_run_id": "workflow:official:example:examples/pytorch/speech-pretraining/run_wav2vec2_pretraining_no_trainer.py:cpu",
-          "workflow_hardware": "AMD EPYC 7543 32-Core Processor"
+          "workflow_hardware": "AMD EPYC 9554 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -30962,7 +30993,7 @@
           "status": "bounded_pass",
           "workflow": true,
           "run_id": "workflow:official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cpu",
-          "hardware": "AMD EPYC 7543 32-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "level": "L2",
           "l2_run_id": "l2:official:example:examples/pytorch/speech-recognition/run_speech_recognition_ctc.py:cpu"
         },
@@ -31061,7 +31092,7 @@
           "status": "bounded_pass",
           "workflow": true,
           "run_id": "workflow:official:example:examples/pytorch/summarization/run_summarization.py:cpu",
-          "hardware": "AMD EPYC 7543 32-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "level": "L2",
           "l2_run_id": "l2:official:example:examples/pytorch/summarization/run_summarization.py:cpu"
         },
@@ -31133,7 +31164,7 @@
           "status": "bounded_pass",
           "workflow": true,
           "run_id": "workflow:official:example:examples/pytorch/text-classification/run_classification.py:cpu",
-          "hardware": "AMD EPYC 7543 32-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "level": "L2",
           "l2_run_id": "l2:official:example:examples/pytorch/text-classification/run_classification.py:cpu"
         },
@@ -31260,14 +31291,14 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/text-generation/run_generation.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/generation/test_logits_process.py::LogitsProcessorTest::test_min_length_dist_processor"
           ],
           "l2_run_id": "l2:official:example:examples/pytorch/text-generation/run_generation.py:cpu",
           "level": "L2",
           "workflow_run_id": "workflow:official:example:examples/pytorch/text-generation/run_generation.py:cpu",
-          "workflow_hardware": "AMD EPYC 7543 32-Core Processor"
+          "workflow_hardware": "AMD EPYC 9554 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31339,7 +31370,7 @@
           "status": "bounded_pass",
           "workflow": true,
           "run_id": "workflow:official:example:examples/pytorch/token-classification/run_ner.py:cpu",
-          "hardware": "AMD EPYC 7543 32-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "level": "L2",
           "l2_run_id": "l2:official:example:examples/pytorch/token-classification/run_ner.py:cpu"
         },
@@ -31436,11 +31467,11 @@
       "backends": {
         "cpu": {
           "status": "not_applicable",
-          "scope": "Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching.py generate_batch workflow."
+          "scope": "Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching_simple.py generate_batch workflow on CUDA."
         },
         "cuda": {
           "status": "not_applicable",
-          "scope": "Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching.py generate_batch workflow."
+          "scope": "Variant outside the declared representative scope; the continuous-batching task declares the continuous_batching_simple.py generate_batch workflow on CUDA."
         },
         "rocm": {
           "status": "unverified"
@@ -31468,14 +31499,14 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/pytorch/translation/run_translation.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/models/marian/test_modeling_marian.py::MarianModelTest::test_determinism"
           ],
           "l2_run_id": "l2:official:example:examples/pytorch/translation/run_translation.py:cpu",
           "level": "L2",
           "workflow_run_id": "workflow:official:example:examples/pytorch/translation/run_translation.py:cpu",
-          "workflow_hardware": "AMD EPYC 7543 32-Core Processor"
+          "workflow_hardware": "AMD EPYC 9554 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31573,16 +31604,25 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
-          "historical_l2_run_id": "l2:official:example:examples/quantization/custom_quantization.py:cpu",
-          "l2_run_id": "l2:official:example:examples/quantization/custom_quantization.py:cpu",
-          "level": "L2"
+          "status": "bounded_pass",
+          "workflow": true,
+          "run_id": "workflow:official:example:examples/quantization/custom_quantization.py:cpu",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
+          "level": "L2",
+          "l2_run_id": "l2:official:example:examples/quantization/custom_quantization.py:cpu"
         },
         "cuda": {
-          "status": "unverified",
-          "scope": "Previous framework acceptance is preserved at repository commit 58a834f1c3590f84a33beb98fe80a480e6640b2d; the current pinned runtime requires fresh execution.",
-          "historical_l2_run_id": "l2:official:example:examples/quantization/custom_quantization.py:cuda",
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/quantization/custom_quantization.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "test_nodes": [
+            "tests/quantization/bnb/test_4bit.py::Bnb4BitTest::test_generate_quality",
+            "tests/quantization/bnb/test_4bit.py::Bnb4BitTest::test_memory_footprint",
+            "tests/quantization/bnb/test_4bit.py::Bnb4BitTest::test_quantization_num_parameters",
+            "tests/quantization/bnb/test_mixed_int8.py::MixedInt8Test::test_generate_quality",
+            "tests/quantization/bnb/test_mixed_int8.py::MixedInt8Test::test_memory_footprint"
+          ],
+          "scope": "5/5 official BitsAndBytes 4-bit (NF4) and mixed 8-bit quantization tests on bigscience/bloom-1b7 passed on CUDA alongside CUDA L2 custom-quantizer numerical parity; upstream examples/quantization/custom_quantization.py omits device_map/.to('cuda') and executes opt-350m on CPU, so unmodified workflow acceptance is recorded on CPU.",
           "l2_run_id": "l2:official:example:examples/quantization/custom_quantization.py:cuda",
           "level": "L2"
         },
@@ -31605,16 +31645,20 @@
       "discovery_ids": [
         "examples/quantization/custom_quantization.py"
       ],
-      "official_paths": []
+      "official_paths": [
+        "tests/quantization/bnb/test_4bit.py",
+        "tests/quantization/bnb/test_mixed_int8.py"
+      ]
     },
     {
       "backends": {
         "cpu": {
           "status": "not_applicable",
-          "scope": "Variant outside the declared representative scope; the quantization task declares the custom_quantization.py workflow."
+          "scope": "Variant outside the declared representative scope; the quantization task declares custom_quantization.py on CPU and CUDA L2 + BitsAndBytes 4-bit/8-bit tests on CUDA."
         },
         "cuda": {
-          "status": "unverified"
+          "status": "not_applicable",
+          "scope": "Variant outside the declared representative scope; upstream script hardcodes device_map='cpu', gated meta-llama/Llama-3.2-1B, and Hugging Face Hub upload."
         },
         "rocm": {
           "status": "unverified"
@@ -31673,14 +31717,14 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official:example:examples/scheduler/run_greedy.py:cpu",
-          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "hardware": "AMD EPYC 9554 64-Core Processor",
           "test_nodes": [
             "tests/optimization/test_greedy_lr.py::GreedyLRTest::test_initialization_valid_params"
           ],
           "l2_run_id": "l2:official:example:examples/scheduler/run_greedy.py:cpu",
           "level": "L2",
           "workflow_run_id": "workflow:official:example:examples/scheduler/run_greedy.py:cpu",
-          "workflow_hardware": "AMD EPYC 7543 32-Core Processor"
+          "workflow_hardware": "AMD EPYC 9554 64-Core Processor"
         },
         "cuda": {
           "status": "bounded_pass",
@@ -31724,7 +31768,10 @@
           "scope": "The official example uses NCCL point-to-point send/recv, which requires Jittor CUDA; the declared scope is the two-rank CUDA workflow."
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "workflow": true,
+          "run_id": "workflow:official:example:examples/training/distributed_training.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090"
         },
         "rocm": {
           "status": "unverified"

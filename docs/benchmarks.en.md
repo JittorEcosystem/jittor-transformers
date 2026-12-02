@@ -59,7 +59,7 @@ Repeat each configuration at least twice and check for other compute processes o
 
 ## Results and scope
 
-Implementation, numerical checks and performance records for the ordinary eager changes are in [core PR #18126](https://github.com/Jittor/jittor/pull/18126). Installation currently pins merged `2.0-refactor` core / compat commit `9c418cc7333512a197df6c07e0d0a01c6951a1bf`; each measurement uses the source commit stated in the PR. Support claims follow the source-bound scope in the [validation ledger](validation.en.md).
+Implementation, numerical checks and performance records for the ordinary eager changes are in [core PR #18126](https://github.com/Jittor/jittor/pull/18126). Installation currently pins merged `2.0-refactor` core / compat commit `aee29b0da2e67b298d9d17cf8bfd56db192bf84f`; each measurement uses the source commit stated in the PR. Support claims follow the source-bound scope in the [validation ledger](validation.en.md).
 
 Each conclusion binds its actual model configuration, dtype, device and execution mode. Subsequent decoding, KV cache, Trainer, save/resume, mixed precision, distributed execution, peak memory and other chips require separate acceptance. Training uses [layered numerical acceptance](training-quality.en.md): same-state complete computation, independent optimizer and independent task quality are joint requirements; free parameter trajectories remain attribution evidence. Record performance results in issues/PRs and keep raw logs and data outside the repository.
 

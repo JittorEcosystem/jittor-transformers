@@ -9,8 +9,8 @@
 | 组件 | 配套版本 |
 |---|---|
 | Transformers | 5.9.0 |
-| Jittor core | 2.0.2 / `9c418cc73335`（已合并至 `2.0-refactor`，含 [#18347](https://github.com/Jittor/jittor/pull/18347)、[#18348](https://github.com/Jittor/jittor/pull/18348)、[#18349](https://github.com/Jittor/jittor/pull/18349)、[#18351](https://github.com/Jittor/jittor/pull/18351)） |
-| jittor-compat | 2.0.2 / `9c418cc73335`（已合并至 `2.0-refactor`，含 [#18347](https://github.com/Jittor/jittor/pull/18347)、[#18348](https://github.com/Jittor/jittor/pull/18348)、[#18349](https://github.com/Jittor/jittor/pull/18349)、[#18351](https://github.com/Jittor/jittor/pull/18351)） |
+| Jittor core | 2.0.2 / `aee29b0da2e6`（已合并至 `2.0-refactor`，含 [#18347](https://github.com/Jittor/jittor/pull/18347)、[#18348](https://github.com/Jittor/jittor/pull/18348)、[#18349](https://github.com/Jittor/jittor/pull/18349)、[#18351](https://github.com/Jittor/jittor/pull/18351)、[#18371](https://github.com/Jittor/jittor/pull/18371)） |
+| jittor-compat | 2.0.2 / `aee29b0da2e6`（已合并至 `2.0-refactor`，含 [#18347](https://github.com/Jittor/jittor/pull/18347)、[#18348](https://github.com/Jittor/jittor/pull/18348)、[#18349](https://github.com/Jittor/jittor/pull/18349)、[#18351](https://github.com/Jittor/jittor/pull/18351)、[#18371](https://github.com/Jittor/jittor/pull/18371)） |
 | 本 adapter | 2.0.0.dev1 （开发版） |
 
 当前验收以[支持表](docs/support.md)和[验证记录](docs/validation.md)中绑定当前源码的记录为准。本仓维护私有自定义算子注册及 Trainer 训练、保存和新进程恢复流程。[历史记录](https://github.com/JittorEcosystem/jittor-transformers/blob/58a834f1c3590f84a33beb98fe80a480e6640b2d/support/results.json) 保留原框架与硬件身份，当前提交仅授予已经重新执行的范围。

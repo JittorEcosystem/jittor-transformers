@@ -214,6 +214,11 @@ def validation(tasks,results,english,preface=''):
                 'notes':run.get('notes'),
                 'error':run.get('error'),
             }
+            if run.get('world_size'):
+                summary['world_size']=run.get('world_size')
+                summary['launcher']=run.get('launcher')
+                if run.get('per_rank_devices'):
+                    summary['per_rank_devices']=run.get('per_rank_devices')
             for field,value in summary.items():lines.append('| '+field+' | '+inline(value)+' |')
             lines.append('')
             continue

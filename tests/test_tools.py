@@ -503,3 +503,65 @@ def test_task_remains_partial_until_its_evidenced_level_matches_the_l2_target():
         case['backends']['cpu'], 'final-run', 'CPU', ['tests/demo.py::test_demo'])
     assert case['backends']['cpu']['l2_run_id'] == 'comparison'
     assert status([case], 'cpu') == 'verified'
+
+
+def test_multi_rank_workflow_validation_and_aggregation():
+    import run_official_example as roe
+
+    roe.validate_multi_rank_args(1, 'single')
+    roe.validate_multi_rank_args(2, 'torchrun')
+    roe.validate_multi_rank_args(2, 'jittor')
+    with pytest.raises(ValueError):
+        roe.validate_multi_rank_args(0, 'single')
+    with pytest.raises(ValueError):
+        roe.validate_multi_rank_args(1, 'torchrun')
+    with pytest.raises(ValueError):
+        roe.validate_multi_rank_args(2, 'single')
+
+    cmd_tr = roe.build_launcher_command('torchrun', 2, 'cuda', Path('/tmp/runner.py'), ['--_worker-config', '/tmp/w.json'])
+    assert 'torch.distributed.run' in cmd_tr and '--nproc-per-node' in cmd_tr
+    cmd_jt = roe.build_launcher_command('jittor', 2, 'cuda', Path('/tmp/runner.py'), ['--_worker-config', '/tmp/w.json'], log_dir='/tmp/jlogs')
+    assert 'jittor.distributed.launch' in cmd_jt and '--keep-visible-devices' in cmd_jt and '--log-dir' in cmd_jt
+
+    def rank_rec(rank, device_str, **overrides):
+        rec = dict(
+            rank=rank,
+            backend='jittor',
+            device='cuda',
+            tensor_device=device_str,
+            hardware='NVIDIA GeForce RTX 4090',
+            script='examples/pytorch/context_parallel.py',
+            script_sha256='a' * 64,
+            upstream_commit='u' * 40,
+            upstream_payload_sha256='p' * 64,
+            framework_source_commit='f' * 40,
+            compat_source_commit='f' * 40,
+            framework_payload_sha256={'jittor': '1', 'jittor-compat': '2'},
+            runtime_files_sha256={'jittor_transformers/__init__.py': '3'},
+            versions={'transformers': '5.9.0', 'torch': '2.0.2', 'jittor': '2.0.2', 'jittor-compat': '2.0.2'},
+            torch_namespace_owned=True,
+            native_torch_modules=[],
+            fallback_before=0,
+            fallback_after=0,
+            exit_code=0,
+            error=None,
+        )
+        rec.update(overrides)
+        return rec
+
+    base = dict(schema_version=1, kind='workflow', case='official:example:examples/pytorch/context_parallel.py',
+                script='examples/pytorch/context_parallel.py', script_sha256='a' * 64,
+                command=['torchrun', '--nproc_per_node', '2', '--standalone', 'examples/pytorch/context_parallel.py'])
+    merged = roe.aggregate_rank_records([rank_rec(1, 'cuda:1'), rank_rec(0, 'cuda:0')], 2, 'torchrun', base)
+    assert merged['world_size'] == 2 and merged['launcher'] == 'torchrun'
+    assert merged['per_rank_devices'] == ['cuda:0', 'cuda:1']
+    assert merged['fallback_before'] == 0 and merged['fallback_after'] == 0
+
+    with pytest.raises(RuntimeError, match='Expected 2 rank'):
+        roe.aggregate_rank_records([rank_rec(0, 'cuda:0')], 2, 'torchrun', base)
+    with pytest.raises(RuntimeError, match='exit_code=1'):
+        roe.aggregate_rank_records([rank_rec(0, 'cuda:0'), rank_rec(1, 'cuda:1', exit_code=1)], 2, 'torchrun', base)
+    with pytest.raises(RuntimeError, match='backend fallback'):
+        roe.aggregate_rank_records([rank_rec(0, 'cuda:0'), rank_rec(1, 'cuda:1', fallback_after=1)], 2, 'torchrun', base)
+    with pytest.raises(RuntimeError, match='differs from rank 0'):
+        roe.aggregate_rank_records([rank_rec(0, 'cuda:0'), rank_rec(1, 'cuda:1', upstream_payload_sha256='z' * 64)], 2, 'torchrun', base)
