@@ -93,6 +93,7 @@ def patch_import_utils(module):
 
 
 def register(register_module_patch):
+    from .transformers_gemma4 import register as register_gemma4
     from .transformers_loading import register as register_materialized_loading
     from .transformers_qwen35 import register as register_qwen35
 
@@ -100,6 +101,7 @@ def register(register_module_patch):
     from .transformers_t5 import register as register_t5
 
     register_custom_ops(register_module_patch)
+    register_gemma4(register_module_patch)
     register_materialized_loading(register_module_patch)
     register_qwen35(register_module_patch)
     register_t5(register_module_patch)
