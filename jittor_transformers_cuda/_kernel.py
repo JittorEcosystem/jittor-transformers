@@ -22,15 +22,36 @@ __global__ void frozen_rms(const float *x,const float* w,float *y,float eps) {
     const int lane=threadIdx.x;
     const int base=blockIdx.x*CHANNELS;
     float partial[4]={0.f,0.f,0.f,0.f};
-    for (int j=lane*4;j<CHANNELS;j+=4*blockDim.x){
-        #pragma unroll
-        for(int i=0;i<4 && j+i<CHANNELS;++i) {
-            float v=x[base+j+i];
-            partial[i]=__fadd_rn(partial[i],__fmul_rn(v,v));
+    if (CHANNELS <= 128) {
+        // Short contiguous reductions accumulate strided elements per lane.
+        for(int j=lane;j<CHANNELS;j+=blockDim.x) {
+            float v=x[base+j];
+            partial[0]=__fadd_rn(partial[0],__fmul_rn(v,v));
+        }
+    } else {
+        // Align the groups of four within each row. Leading and trailing
+        // scalars belong to the first accumulator, never to a neighboring row.
+        const int shift=((unsigned long long)(x+base) >> 2) & 3;
+        const int first=(4-shift)&3;
+        const int end=CHANNELS-((CHANNELS-first)&3);
+        if (lane>=shift && lane-shift<first) {
+            float v=x[base+lane-shift];
+            partial[0]=__fmul_rn(v,v);
+        }
+        for (int j=first+lane*4;j<end;j+=4*blockDim.x) {
+            #pragma unroll
+            for(int i=0;i<4;++i) {
+                float v=x[base+j+i];
+                partial[i]=__fadd_rn(partial[i],__fmul_rn(v,v));
+            }
+        }
+        if (lane<CHANNELS-end) {
+            float v=x[base+end+lane];
+            partial[0]=__fadd_rn(partial[0],__fmul_rn(v,v));
         }
     }
     float sum=__fadd_rn(__fadd_rn(__fadd_rn(partial[0],partial[1]),partial[2]),partial[3]);
-    __shared__ float buf[128];
+    __shared__ float buf[512];
     buf[lane]=sum;
     __syncthreads();
     for(int gap=blockDim.x/2;gap>=32;gap/=2){
@@ -41,10 +62,15 @@ __global__ void frozen_rms(const float *x,const float* w,float *y,float eps) {
     sum=buf[lane];
     for (int k=1;k<32;k*=2) sum=__fadd_rn(sum,__shfl_down_sync(0xffffffffu,sum,k));
     const float mean=__fadd_rn(__fmul_rn(__shfl_sync(0xffffffffu,sum,0),1.f/CHANNELS.f),eps);
-    const float inv=POWER ? powf(mean,-0.5f) : rsqrtf(mean);
+    const float inv=rsqrtf(mean);
     for(int j=lane;j<CHANNELS;j+=32) y[base+j]=UNIT ? __fmul_rn(x[base+j],inv) : __fmul_rn(OFFSET ? __fadd_rn(1.f,w[j]) : w[j],__fmul_rn(x[base+j],inv));
 }
 int rows=in0->num/CHANNELS;
-frozen_rms<<<rows,(rows<8?128:rows<16?64:32)>>>(in0_p,WEIGHT_PTR,out0_p,EPS);
+int width=32;
+const int groups=CHANNELS>128 ? CHANNELS/4 : CHANNELS;
+int rows_per_block=1;
+while(rows_per_block<16 && 2*rows_per_block<=rows)rows_per_block*=2;
+while(2*width<=groups && 2*width*rows_per_block<=512)width*=2;
+frozen_rms<<<rows,width>>>(in0_p,WEIGHT_PTR,out0_p,EPS);
 CHECK(cudaGetLastError()==0);
-""".replace("UNIT",str(unit).lower()).replace("WEIGHT_PTR","nullptr" if unit else "in1_p").replace('POWER',str(power).lower()).replace('OFFSET',str(offset).lower()).replace('EPS', str(eps)+'f').replace('CHANNELS', str(d))).detach()
+""".replace("UNIT",str(unit).lower()).replace("WEIGHT_PTR","nullptr" if unit else "in1_p").replace('OFFSET',str(offset).lower()).replace('EPS', str(eps)+'f').replace('CHANNELS', str(d))).detach()
