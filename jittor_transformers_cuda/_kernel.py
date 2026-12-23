@@ -1,5 +1,6 @@
 """CUDA reduction for frozen FP32 RMS normalization."""
 import math
+from functools import lru_cache
 
 
 def frozen_rms(x, w, eps, torch, jt, *, offset=False, power=False):
@@ -17,7 +18,15 @@ def frozen_rms(x, w, eps, torch, jt, *, offset=False, power=False):
     operands = [x.contiguous()]
     if not unit:
         operands.append(w.contiguous())
-    return jt.code(x.shape, 'float32', operands, backend='cuda', cuda_src=r"""
+    return jt.code(x.shape, 'float32', operands, backend='cuda', cuda_src=_source(
+        int(d), eps, bool(unit), bool(offset), math.copysign(1., eps)
+    )).detach()
+
+
+@lru_cache(maxsize=128)
+def _source(d, eps, unit, offset, sign):
+    # Include the sign of zero in the key. Never retain operands or compiled handles.
+    return r"""
 __global__ void frozen_rms(const float *x,const float* w,float *y,float eps) {
     const int lane=threadIdx.x;
     const int base=blockIdx.x*CHANNELS;
@@ -73,4 +82,4 @@ while(rows_per_block<16 && 2*rows_per_block<=rows)rows_per_block*=2;
 while(2*width<=groups && 2*width*rows_per_block<=512)width*=2;
 frozen_rms<<<rows,width>>>(in0_p,WEIGHT_PTR,out0_p,EPS);
 CHECK(cudaGetLastError()==0);
-""".replace("UNIT",str(unit).lower()).replace("WEIGHT_PTR","nullptr" if unit else "in1_p").replace('OFFSET',str(offset).lower()).replace('EPS', str(eps)+'f').replace('CHANNELS', str(d))).detach()
+""".replace("UNIT",str(unit).lower()).replace("WEIGHT_PTR","nullptr" if unit else "in1_p").replace('OFFSET',str(offset).lower()).replace('EPS', str(eps)+'f').replace('CHANNELS', str(d))

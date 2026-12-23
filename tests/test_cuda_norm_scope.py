@@ -190,3 +190,23 @@ def test_no_scale_power_requires_exact_false_and_frozen_input(monkeypatch):
     with pytest.raises(RuntimeError, match="fallback"):
         call(x)
     assert hits == {"power":1, "fallback":2}
+
+
+def test_source_cache_keeps_only_kernel_parameters():
+    from jittor_transformers_cuda._kernel import _source
+    _source.cache_clear()
+    plain = (1537, 1e-6, False, False, 1.)
+    first = _source(*plain)
+    assert _source(*plain) is first
+    assert _source.cache_info().hits == 1
+    assert "1537.f" in first and "1e-06f" in first
+    assert len({first, _source(1538, *plain[1:]),
+                _source(1537, 1e-5, *plain[2:]),
+                _source(1537, 1e-6, False, True, 1.),
+                _source(1537, 1e-6, True, False, 1.),
+                _source(1537, -0., False, False, -1.)}) == 6
+    assert _source(1537, -0., False, False, -1.) != _source(1537, 0., False, False, 1.)
+    for n in range(1, 257):
+        _source(n, *plain[1:])
+    assert _source.cache_info().currsize == 128
+    _source.cache_clear()
