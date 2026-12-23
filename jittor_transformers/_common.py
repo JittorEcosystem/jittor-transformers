@@ -47,3 +47,30 @@ def replace_bound_aliases(package, name, original, replacement):
             continue
         if module is not None and vars(module).get(name) is original:
             replace(module, name, replacement, original)
+
+
+# Only source-verified adapters may declare an equivalent RMS implementation.
+# Never trust copied attributes or unwrap an arbitrary decorator.
+from weakref import WeakKeyDictionary, ref
+
+_norm_origins = WeakKeyDictionary()
+
+
+def _remember_norm(owner, wrapper, original, helper):
+    _norm_origins[wrapper] = (ref(owner), wrapper.__code__, original, helper)
+
+
+def _norm_origin(module, method):
+    from types import MethodType, FunctionType
+    if type(method) is not MethodType or type(method.__func__) is not FunctionType:
+        return method
+    fn = method.__func__
+    entry = _norm_origins.get(fn)
+    if entry is None:
+        return method
+    owner, code, original, helper = entry
+    if (type(module) is not owner() or method.__self__ is not module
+            or fn.__code__ is not code or getattr(fn, '__wrapped__', None) is not original
+            or vars(type(module)).get('_norm') is not helper or '_norm' in vars(module)):
+        return method
+    return MethodType(original, module)

@@ -87,7 +87,8 @@ def _formula(module, torch):
     inner = getattr(module, "_norm", None)
     if _same(module.forward, _offset, torch) and _same(inner, _unit, torch):
         return "offset"
-    if _same(module.forward, _optional, torch) and _same(inner, _pow, torch):
+    from jittor_transformers._common import _norm_origin
+    if _same(_norm_origin(module, module.forward), _optional, torch) and _same(inner, _pow, torch):
         return "power"
     return None
 

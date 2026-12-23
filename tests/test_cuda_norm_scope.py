@@ -124,3 +124,41 @@ def test_module_import_call_spelling():
     m = ns["Independent"]()
     assert cuda._formula(m,ns["torch"]) == "scaled"
     assert cuda._formula(m,torch) is None
+
+
+def test_verified_power_wrapper_identity(monkeypatch):
+    from functools import wraps
+    from jittor_transformers._common import _remember_norm
+
+    class Other:
+        _norm = Power._norm
+        forward = Power.forward
+
+    original = Other.forward
+
+    @wraps(original)
+    def wrapped(self, y):
+        return original(self, y)
+
+    Other.forward = wrapped
+    assert cuda._formula(Other(), torch) is None
+    _remember_norm(Other, wrapped, original, Other._norm)
+    assert cuda._formula(Other(), torch) == "power"
+
+    class Child(Other):
+        pass
+
+    assert cuda._formula(Child(), torch) is None
+    with monkeypatch.context() as m:
+        m.setattr(Other, "_norm", lambda self, y: y)
+        assert cuda._formula(Other(), torch) is None
+    with monkeypatch.context() as m:
+        m.setattr(wrapped, "__wrapped__", lambda self, y: y)
+        assert cuda._formula(Other(), torch) is None
+
+    @wraps(wrapped)
+    def copied(self, y):
+        return wrapped(self, y) + 1
+
+    Other.forward = copied
+    assert cuda._formula(Other(), torch) is None

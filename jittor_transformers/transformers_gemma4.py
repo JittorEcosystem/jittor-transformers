@@ -112,6 +112,8 @@ def patch_gemma4(module):
 
         forward._jittor_transformers_gemma4_rms_norm = True
         forward._jittor_original = original
+        from ._common import _remember_norm
+        _remember_norm(norm_cls, forward, original, original_norm)
         replace(norm_cls, "forward", forward, original)
     if replacement_model is not None:
         replace(model_cls, "forward", replacement_model, original_model)
