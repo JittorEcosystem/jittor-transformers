@@ -49,3 +49,17 @@ def test_scoped_owner_and_different_formula(monkeypatch):
         assert "forward" in vars(a) and "forward" not in vars(b)
         assert counts==dict(grid=0,fallback=0)
     assert "forward" not in vars(a)
+
+
+def test_imported_torch_module_calls(monkeypatch):
+    import inspect
+    from types import MethodType
+    from jittor_transformers_cuda import _same
+    fake=SimpleNamespace()
+    monkeypatch.setitem(sys.modules,"torch",fake)
+    source="import torch\n"+inspect.getsource(_fractional)
+    ns={}
+    exec(source,ns)
+    assert _same(MethodType(ns["_fractional"],object()),_fractional,fake)
+    exec(source.replace("right=True","right=False"),ns)
+    assert not _same(MethodType(ns["_fractional"],object()),_fractional,fake)

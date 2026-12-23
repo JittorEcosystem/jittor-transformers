@@ -52,7 +52,7 @@ def _ops(code):
         op = instructions[i]
         if op.opname == "LOAD_GLOBAL" and op.argval == "torch" and i + 1 < len(instructions):
             attr = instructions[i+1]
-            if (attr.argval in ("pow", "rsqrt") and
+            if (attr.argval in ("pow", "rsqrt", "arange", "full", "clamp", "bucketize") and
                     ((attr.opname == "LOAD_ATTR" and op.argrepr.startswith("NULL + ")) or
                      (attr.opname == "LOAD_METHOD" and op.argrepr == "torch"))):
                 yield ("torch function", attr.argval)
