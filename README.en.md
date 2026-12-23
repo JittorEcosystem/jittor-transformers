@@ -65,3 +65,5 @@ Use `with jittor_transformers_cuda.grouped_decode(model) as stats:` for single-o
 `short_attention(model)` is a separate opt-in scope for frozen CUDA FP32 self-attention with equal query/key lengths of 1 to 64, head widths up to 512 divisible by four, no dropout and no softcap. Unmatched calls retain their original path. Do not nest with grouped decoding.
 
 The frozen-block guard checks plain dict and standard UserDict values recursively on every call. Unknown subclasses, extra state, cycles and trainable values keep the original path.
+
+Use `with jittor_transformers_cuda.fractional_grids(model) as calls` in a single-owner scope for CUDA FP32 vision embeddings matching fractional position bucketing. Integer-indexed edges preserve mask semantics and embedding gradients. Other formulas remain untouched. The scope reports grid and fallback counts. This is a numerical compatibility feature with no speed guarantee.

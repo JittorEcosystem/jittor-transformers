@@ -170,3 +170,4 @@ def frozen_norms(model, *, formulas=("offset",), train_scale=False):
                 changed = True
         if changed:
             raise RuntimeError("RMSNorm owner changed during the scope")
+from ._grid import fractional_grids
