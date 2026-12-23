@@ -55,3 +55,5 @@ docs/                 面向使用者与维护者的文档
 可显式使用 `with jittor_transformers_cuda.frozen_blocks(model) as stats:`。仅适用于独占模型、参数和缓冲区都已注册、前向逻辑不依赖梯度模式的 Transformer 块。每次调用检查输入、参数、缓冲区和钩子。遇到可训练项或未知输入结构时保留原路径。不要用于闭包捕获外部可训练张量的模块。
 
 默认仅启用权重偏移公式。另两种公式需显式传入 formulas，已有融合路径可能更快。不会覆盖已有包装。
+
+`linear_projections(model, expansions=True, readout=True)` 是可选的上下文管理器。两个开关独立控制成对扩展层和输出投影，仅支持无偏置、权重冻结的 CUDA FP32 线性层。扩展层还要求输入无梯度，输出投影仅支持一阶反向。匹配层结构不保证提速。

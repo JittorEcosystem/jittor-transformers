@@ -1,0 +1,56 @@
+from types import SimpleNamespace as NS
+import pytest
+from jittor_transformers_cuda._linear import _expansions,_wrap
+
+
+class T:
+    device=NS(type="cuda")
+    ndim=2
+    dtype="fp32"
+    requires_grad=False
+    def __init__(self,shape):
+        self.shape=shape
+        self.ndim=len(shape)
+    def is_contiguous(self):return True
+    def numel(self):
+        import math
+        return math.prod(self.shape)
+
+
+class Linear:
+    def __init__(self,n,d):
+        self.weight=T((n,d))
+        self.bias=None
+    def forward(self,*a,**k):return "original"
+
+
+torch=NS(nn=NS(Linear=Linear),float32="fp32")
+
+
+@pytest.mark.parametrize("n,d",[(137,41),(512,511),(11776,2048),(6144,1536)])
+def test_structure(n,d):
+    layers=[Linear(n,d),Linear(d,n),Linear(n,d)]
+    parent=NS(children=lambda:iter(layers))
+    assert _expansions(parent,torch)==(layers[0],layers[2])
+    layers[0].bias=object()
+    assert not _expansions(parent,torch)
+    layers[0].bias=None
+    layers[1].weight.requires_grad=True
+    assert not _expansions(parent,torch)
+
+
+@pytest.mark.parametrize("case",["grad","bias","precision","replace","shape","empty","new_input_grad","size"])
+def test_fallback(case):
+    layer=Linear(137,41)
+    x=T((3,31,41))
+    counts=dict(fallback=0,expansion=0)
+    fn=_wrap(layer,"expansion",torch,NS(Var=T),counts)
+    if case=="grad": layer.weight.requires_grad=True
+    if case=="bias": layer.bias=T((137,))
+    if case=="precision": x.dtype="fp16"
+    if case=="replace": layer.weight=T((137,41))
+    if case=="shape": x.shape=(1,2,17)
+    if case=="empty": x.shape=(1,0,41)
+    if case=="new_input_grad": x.requires_grad=True
+    if case=="size": x.shape=(1024,65536,41)
+    assert fn(x)=="original" and counts["fallback"]==1

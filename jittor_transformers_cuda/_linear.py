@@ -1,0 +1,94 @@
+"""Explicit transformer projection alternatives. No benchmark tables."""
+from contextlib import contextmanager
+from functools import wraps
+from ._readout import operation
+
+
+def _plain(layer,torch):
+    return (type(layer) is torch.nn.Linear and "forward" not in vars(layer)
+            and layer.bias is None and not layer.weight.requires_grad
+            and layer.weight.ndim==2 and layer.weight.dtype==torch.float32
+            and layer.weight.device.type=="cuda" and layer.weight.is_contiguous())
+
+
+def _expansions(parent,torch):
+    # Two parallel expansion candidates with a matching return projection.
+    # The transformation is a standalone linear map, independent of which
+    # activation or merge the caller uses. Never change execution order.
+    layers=[m for m in parent.children() if _plain(m,torch)]
+    if len(layers)!=3:
+        return ()
+    pair=[m for m in layers if m.weight.shape[0]>m.weight.shape[1]]
+    if len(pair)!=2 or tuple(pair[0].weight.shape)!=tuple(pair[1].weight.shape):
+        return ()
+    reverse=tuple(reversed(pair[0].weight.shape))
+    return tuple(pair) if any(tuple(m.weight.shape)==reverse for m in layers) else ()
+
+
+def _wrap(layer,mode,torch,jt,counts):
+    old=layer.forward
+    weight=layer.weight
+    project=operation(torch) if mode=="readout" else None
+    @wraps(old)
+    def forward(*args,**kw):
+        def fallback():
+            counts["fallback"]+=1
+            return old(*args,**kw)
+        if len(args)!=1 or kw:
+            return fallback()
+        x=args[0]
+        if (not isinstance(x,jt.Var) or x.ndim!=3 or min(x.shape)<=0 or x.dtype!=torch.float32
+                or layer.weight is not weight or layer.bias is not None or weight.requires_grad
+                or weight.ndim!=2 or weight.dtype!=x.dtype or x.device.type!="cuda"
+                or x.device!=weight.device or not weight.is_contiguous()
+                or x.shape[-1]!=weight.shape[-1] or max(x.numel(),weight.numel())>=2**31
+                or x.shape[0]*x.shape[1]*weight.shape[0]>=2**31
+                or (x.requires_grad and mode=="expansion")):
+            return fallback()
+        counts[mode]+=1
+        b,n,d=x.shape
+        x=x.contiguous()
+        if mode=="readout":
+            x.sync()
+            if x.requires_grad:
+                return project(x,weight)
+            return torch.nn.functional.linear(x.reshape(-1,d),weight).reshape(b,n,-1)
+        return jt.nn.bmm_transpose(x.reshape(1,b*n,d),weight.unsqueeze(0)).reshape(b,n,-1)
+    return forward
+
+
+@contextmanager
+def linear_projections(model, *, expansions=False, readout=False):
+    """Single-owner, first-order FP32 opt-in. Frozen weights only."""
+    import torch
+    import jittor as jt
+    from jittor.compat.torch.publication import namespace_owner
+    if namespace_owner(torch) is not jt:
+        raise RuntimeError("Requires the Jittor torch namespace")
+    counts=dict(expansion=0,readout=0,fallback=0)
+    plan={}
+    if expansions:
+        for parent in model.modules():
+            for m in _expansions(parent,torch):
+                plan[id(m)]=(m,"expansion")
+    if readout:
+        get_head=getattr(model,"get_output_embeddings",None)
+        head=get_head() if callable(get_head) else None
+        if _plain(head,torch):
+            plan[id(head)]=(head,"readout")
+    installed=[]
+    try:
+        for layer,mode in plan.values():
+            fn=_wrap(layer,mode,torch,jt,counts)
+            layer.forward=fn
+            installed.append((layer,fn))
+        yield counts
+    finally:
+        changed=False
+        for layer,fn in reversed(installed):
+            if vars(layer).get("forward") is fn:
+                delattr(layer,"forward")
+            else:
+                changed=True
+        if changed:
+            raise RuntimeError("Projection owner changed")

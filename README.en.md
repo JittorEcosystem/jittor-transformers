@@ -55,3 +55,5 @@ In the Jittor torch environment, wrap single-owner training or inference with `w
 Use `with jittor_transformers_cuda.frozen_blocks(model) as stats:` only for single-owner Transformer blocks with fully registered state and grad-mode-independent forward behavior. Each call checks inputs, parameters, buffers and hooks. Trainable state or unknown inputs retain the ordinary path. Do not use this with trainable tensors captured outside the module.
 
 Only offset weights are enabled by default. Opt into other formulas explicitly via formulas because existing fused implementations may be faster. Existing wrapped methods retain ownership.
+
+The optional context manager `linear_projections(model, expansions=True, readout=True)` independently selects paired expansion layers and output projections. It requires bias-free CUDA FP32 linear maps with frozen weights. Expansion inputs must also be frozen. The output projection supports first-order gradients only. Matching the structure does not imply a speedup.
