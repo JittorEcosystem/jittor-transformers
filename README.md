@@ -57,3 +57,5 @@ docs/                 面向使用者与维护者的文档
 默认仅启用权重偏移公式。另两种公式需显式传入 formulas，已有融合路径可能更快。不会覆盖已有包装。
 
 `linear_projections(model, expansions=True, readout=True)` 是可选的上下文管理器。两个开关独立控制成对扩展层和输出投影，仅支持无偏置、权重冻结的 CUDA FP32 线性层。扩展层还要求输入无梯度，输出投影仅支持一阶反向。匹配层结构不保证提速。
+
+仅普通缩放公式可显式使用 `frozen_norms(model, formulas=("scaled",), train_scale=True)` 允许训练缩放权重。先归一化，再由自动求导系统计算权重乘法。输入需要梯度时仍走原实现。

@@ -94,6 +94,21 @@ def test_scope_and_restore(monkeypatch):
             setattr(owner,key,before)
         assert calls["scaled"]==1 and calls["fallback"]==4
     assert "forward" not in vars(m)
+    with pytest.raises(ValueError, match="scaled"):
+        with cuda.frozen_norms(m, train_scale=True):
+            pass
+    unit=Tensor()
+    unit.detach=lambda:unit
+    monkeypatch.setattr(torch,"ones_like",lambda w:unit,raising=False)
+    monkeypatch.setattr(Tensor,"__mul__",lambda w,y:(w,y),raising=False)
+    monkeypatch.setattr(cuda,"frozen_rms",lambda x,w,*a:w)
+    with cuda.frozen_norms(m,formulas=("scaled",),train_scale=True) as stats:
+        m.weight.requires_grad=True
+        assert m.forward(x)==(m.weight,unit)
+        x.requires_grad=True
+        with pytest.raises(RuntimeError, match="original"):
+            m.forward(x)
+        assert stats["scale_gradient"]==stats["fallback"]==1
     with pytest.raises(RuntimeError,match="owner changed"):
         with cuda.frozen_norms(m,formulas=("scaled",)):
             m.forward=lambda x: "other"

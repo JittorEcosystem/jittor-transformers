@@ -91,7 +91,7 @@ def _formula(module, torch):
     return None
 
 
-def _wrap(module, kind, calls, torch, jt):
+def _wrap(module, kind, calls, torch, jt, train_scale):
     original = module.forward
     helper = getattr(module, "_norm", None)
     argname = original.__func__.__code__.co_varnames[1]
@@ -119,16 +119,24 @@ def _wrap(module, kind, calls, torch, jt):
         if kind=="power" and getattr(module, "with_scale", None) is not True:
             return fallback()
         w = getattr(module,"weight",None)
-        if (not isinstance(w,jt.Var) or w.requires_grad or w.device != x.device
+        if (not isinstance(w,jt.Var) or w.device != x.device
                 or w.dtype != x.dtype or tuple(w.shape) != (x.shape[-1],)):
             return fallback()
+        if w.requires_grad:
+            if not train_scale or kind != "scaled":
+                return fallback()
+            # Keep the actual trainable parameter outside the frozen CUDA kernel.
+            unit = torch.ones_like(w).detach()
+            value = frozen_rms(x, unit, eps, torch, jt)
+            calls["scale_gradient"] += 1
+            return w * value
         calls[kind] += 1
         return frozen_rms(x,w,eps,torch,jt,offset=kind=="offset",power=kind=="power")
     return run
 
 
 @contextmanager
-def frozen_norms(model, *, formulas=("offset",)):
+def frozen_norms(model, *, formulas=("offset",), train_scale=False):
     """Opt in on one model during a single-owner training or inference scope."""
     import torch
     import jittor as jt
@@ -139,12 +147,16 @@ def frozen_norms(model, *, formulas=("offset",)):
     formulas = frozenset(formulas)
     if not formulas <= {"scaled","offset","power"}:
         raise ValueError("Unknown normalization formula")
+    if train_scale:
+        if "scaled" not in formulas:
+            raise ValueError("train_scale requires the scaled formula")
+        calls["scale_gradient"] = 0
     installed = []
     try:
         for module in model.modules():
             kind = _formula(module,torch)
             if kind in formulas:
-                fn = _wrap(module,kind,calls,torch,jt)
+                fn = _wrap(module,kind,calls,torch,jt,train_scale)
                 setattr(module,"forward",fn)
                 installed.append((module,fn))
         yield calls
