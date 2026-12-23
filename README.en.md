@@ -67,3 +67,5 @@ Use `with jittor_transformers_cuda.grouped_decode(model) as stats:` for single-o
 The frozen-block guard checks plain dict and standard UserDict values recursively on every call. Unknown subclasses, extra state, cycles and trainable values keep the original path.
 
 Use `with jittor_transformers_cuda.fractional_grids(model) as calls` in a single-owner scope for CUDA FP32 vision embeddings matching fractional position bucketing. Integer-indexed edges preserve mask semantics and embedding gradients. Other formulas remain untouched. The scope reports grid and fallback counts. This is a numerical compatibility feature with no speed guarantee.
+
+Use `with jittor_transformers_cuda.paired_vision(encoder) as stats` only for frozen deterministic row-independent encoders with no state updates and only last_hidden_state as output. Identical FP32 image and mask halves are encoded once per call. Both halves reach the trainable projection in their original order. Requires exclusive ownership and no grad-mode dependence, external trainable captures or cross-example operations.

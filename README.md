@@ -67,3 +67,5 @@ docs/                 面向使用者与维护者的文档
 冻结层每次调用都会递归检查内置字典和标准库 UserDict 中的值。未知子类、额外状态、循环引用或可训练值均回退。
 
 可在单一调用方的上下文中用 `with jittor_transformers_cuda.fractional_grids(model) as calls` 为匹配分数坐标分桶公式的 CUDA FP32 视觉嵌入修正边界。按整数索引生成等距边界，保留补齐掩码和嵌入层梯度。其他公式保持原样，记录 grid 和 fallback 次数。该入口用于数值兼容，未承诺提速。
+
+对已确认逐行独立、无随机性及状态更新、仅返回 last_hidden_state 的冻结视觉编码器，可显式使用 `with jittor_transformers_cuda.paired_vision(encoder) as stats`。只在 FP32 图像和补齐掩码的前后两半逐项相等时省去后一半计算。输出仍按原顺序交给可训练投影层。不得用于依赖梯度模式、外部可训练状态或跨样本运算的编码器。仅在单次调用内复用，需独占该实例。
