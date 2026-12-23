@@ -73,3 +73,5 @@ Use `with jittor_transformers_cuda.paired_vision(encoder) as stats` only for fro
 With the power option in frozen_norms, source-verified normalization adapters can match their original formula. Unknown wrappers and changed helpers keep their existing path.
 
 Frozen power normalization with scaling explicitly disabled uses a single input and allocates no unit weight tensor.
+
+With readout enabled, row-packed slices with gaps between examples use a batched projection with shared weights. The batch_view counter records these calls. Contiguous inputs keep the flat path. The batched path can cost more while reducing numerical drift.

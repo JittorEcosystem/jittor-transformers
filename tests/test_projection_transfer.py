@@ -24,3 +24,34 @@ def test_projection_compare_rejects_mixed_inputs(tmp_path):
     file.write_text(file.read_text().replace("equal","other",1))
     with pytest.raises(AssertionError):
         compare(tmp_path)
+
+
+@pytest.mark.parametrize("shape,stride,expect",[
+    ((3,7,512),(5120,512,1),True),
+    ((5,31,256),(8704,256,1),True),
+    ((1,7,512),(5120,512,1),False),
+    ((3,7,512),(3584,512,1),False),
+    ((3,7,512),(8192,1024,1),False),
+    ((3,7,512),(4096,512,2),False),
+])
+def test_batch_view_layout(shape,stride,expect):
+    from types import SimpleNamespace as NS
+    from jittor_transformers_cuda._readout import batch_view
+    x=NS(shape=shape,stride=lambda:stride,is_contiguous=lambda:stride[0]==shape[1]*shape[2])
+    assert batch_view(x,NS(numel=lambda:513*shape[2])) is expect
+    assert not batch_view(x,NS(numel=lambda:2**31))
+
+
+def test_batch_view_projection():
+    from types import SimpleNamespace as NS
+    import numpy as np
+    from jittor_transformers_cuda._readout import project_batch
+    class W(np.ndarray):
+        def expand(self,*shape):
+            return np.broadcast_to(self,shape)
+    x=np.arange(3*7*8).reshape(3,7,8)
+    w=np.arange(13*8).reshape(13,8).view(W)
+    def product(x,y):
+        assert y.strides[1]==0 and np.shares_memory(y,w)
+        return x@y.swapaxes(-1,-2)
+    np.testing.assert_array_equal(project_batch(x,w,NS(nn=NS(bmm_transpose=product))),x@w.T)
