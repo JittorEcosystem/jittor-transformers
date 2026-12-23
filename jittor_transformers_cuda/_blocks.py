@@ -1,17 +1,24 @@
 """Explicit no-grad scopes for parameter-closed Transformer blocks."""
 from contextlib import contextmanager
 from functools import wraps
+from collections import UserDict
 
 
-def _constant(x, torch):
+def _constant(x, torch, depth=0):
+    if depth>32:
+        return False
     if x is None or type(x) in (bool, int, float, str):
         return True
     if isinstance(x, torch.Tensor):
         return not x.requires_grad
+    if type(x) is UserDict:
+        if type(x.data) is not dict or set(vars(x))!={"data"}:
+            return False
+        x=x.data
     if type(x) in (tuple,list):
-        return all(_constant(item,torch) for item in x)
+        return all(_constant(item,torch,depth+1) for item in x)
     if type(x) is dict:
-        return all(type(k) is str and _constant(v,torch) for k,v in x.items())
+        return all(type(k) is str and _constant(v,torch,depth+1) for k,v in x.items())
     return False
 
 
@@ -27,7 +34,8 @@ def _guard(block, torch, counters):
                 or any(p.requires_grad for p in block.parameters())
                 or any(p.requires_grad for p in block.buffers())
                 or any(getattr(m, "_forward_pre_hooks", None) or getattr(m, "_forward_hooks", None)
-                       or getattr(m, "_backward_hooks", None) for m in block.modules())):
+                       or getattr(m, "_backward_hooks", None) or getattr(m, "_input_backward_hooks", None)
+                       or getattr(m, "_output_backward_hooks", None) for m in block.modules())):
             counters["fallback"] += 1
             return fn(*args, **kwargs)
         counters["frozen"] += 1
