@@ -118,6 +118,9 @@ def _wrap(module, kind, calls, torch, jt, train_scale):
         eps = getattr(module,"variance_epsilon" if kind=="scaled" else "eps",None)
         if type(eps) not in (int,float) or not isfinite(eps) or not 0 < eps <= 1:
             return fallback()
+        if kind=="power" and getattr(module, "with_scale", None) is False:
+            calls["power"] += 1
+            return frozen_rms(x,None,eps,torch,jt,power=True)
         if kind=="power" and getattr(module, "with_scale", None) is not True:
             return fallback()
         w = getattr(module,"weight",None)

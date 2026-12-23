@@ -71,3 +71,5 @@ Use `with jittor_transformers_cuda.fractional_grids(model) as calls` in a single
 Use `with jittor_transformers_cuda.paired_vision(encoder) as stats` only for frozen deterministic row-independent encoders with no state updates and only last_hidden_state as output. Identical FP32 image and mask halves are encoded once per call. Both halves reach the trainable projection in their original order. Requires exclusive ownership and no grad-mode dependence, external trainable captures or cross-example operations.
 
 With the power option in frozen_norms, source-verified normalization adapters can match their original formula. Unknown wrappers and changed helpers keep their existing path.
+
+Frozen power normalization with scaling explicitly disabled uses a single input and allocates no unit weight tensor.

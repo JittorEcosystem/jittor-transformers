@@ -162,3 +162,31 @@ def test_verified_power_wrapper_identity(monkeypatch):
 
     Other.forward = copied
     assert cuda._formula(Other(), torch) is None
+
+
+def test_no_scale_power_requires_exact_false_and_frozen_input(monkeypatch):
+    class Input:
+        device = NS(type="cuda")
+        dtype = "fp32"
+        requires_grad = False
+        shape = (2, 31, 257)
+        ndim = 3
+        def numel(self): return 2*31*257
+        def float(self): raise RuntimeError("fallback")
+
+    mod = Power()
+    mod.with_scale = False
+    mod.eps = 1e-6
+    hits = dict(power=0, fallback=0)
+    call = cuda._wrap(mod, "power", hits, torch, NS(Var=Input), False)
+    monkeypatch.setattr(cuda, "frozen_rms", lambda x,w,*args,**kw: (w,kw))
+    x = Input()
+    assert call(x) == (None, {"power":True})
+    mod.with_scale = 0
+    with pytest.raises(RuntimeError, match="fallback"):
+        call(x)
+    mod.with_scale = False
+    x.requires_grad = True
+    with pytest.raises(RuntimeError, match="fallback"):
+        call(x)
+    assert hits == {"power":1, "fallback":2}
