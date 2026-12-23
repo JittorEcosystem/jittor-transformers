@@ -47,3 +47,7 @@ docs/                 面向使用者与维护者的文档
 每个下游项目独立维护一个仓库；通用计算能力修回 Jittor，Torch 公共语义修回 compat。本仓维护集成代码和该库专属测试。
 
 [许可证](LICENSE.txt) · [官方 Transformers](https://github.com/huggingface/transformers)
+
+### 实验性 CUDA 归一化
+
+在 Jittor 的 torch 兼容环境中，可用 `with jittor_transformers_cuda.frozen_norms(model) as calls:` 包围单进程、独占模型的训练或推理。仅识别与内置模板运算顺序相同的三种 RMSNorm 公式，允许不同类名和局部变量名。输入和权重必须为冻结的 CUDA FP32 张量，末维最多 16384。其他情况沿用原始实现。calls 记录各公式的调用和回退。该接口不保证整步提速。

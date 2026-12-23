@@ -1,0 +1,109 @@
+from types import SimpleNamespace as NS
+import sys
+import pytest
+import jittor_transformers_cuda as cuda
+
+torch = NS(float32="fp32")
+
+
+class Independent:
+    def forward(self, hidden):
+        old = hidden.dtype
+        hidden = hidden.to(torch.float32)
+        v = hidden.pow(2).mean(-1, keepdim=True)
+        hidden = hidden * torch.rsqrt(v + self.variance_epsilon)
+        return self.weight * hidden.to(old)
+
+
+class WrongDimension:
+    def forward(self, hidden):
+        old = hidden.dtype
+        hidden = hidden.to(torch.float32)
+        v = hidden.pow(2).mean(0, keepdim=True)
+        hidden = hidden * torch.rsqrt(v + self.variance_epsilon)
+        return self.weight * hidden.to(old)
+
+
+class Shifted:
+    def _norm(self, v):
+        return v * torch.rsqrt(v.pow(2).mean(-1, keepdim=True) + self.eps)
+
+    def forward(self, v):
+        output = self._norm(v.float())
+        output = output * (1.0 + self.weight.float())
+        return output.type_as(v)
+
+
+class DifferentScale(Shifted):
+    def forward(self, data):
+        result = self._norm(data.float())
+        result = result * (2.0 + self.weight.float())
+        return result.type_as(data)
+
+
+class Power:
+    def _norm(self, y):
+        v = y.pow(2).mean(-1,keepdim=True) + self.eps
+        return y * torch.pow(v, -0.5)
+
+    def forward(self, y):
+        q = self._norm(y.float())
+        if self.with_scale:
+            q = q * self.weight.float()
+        return q.type_as(y)
+
+
+@pytest.mark.parametrize("cls,expected",[(Independent,"scaled"),(WrongDimension,None),(Shifted,"offset"),
+                                         (DifferentScale,None),(Power,"power")])
+def test_formula(cls, expected):
+    m=cls()
+    assert cuda._formula(m,torch)==expected
+    m.forward = m.forward
+    assert cuda._formula(m,torch) is None
+
+
+def test_scope_and_restore(monkeypatch):
+    class Tensor:
+        device = NS(type="cuda")
+        dtype = "fp32"
+        requires_grad = False
+        shape = (177,)
+        ndim = 1
+        def numel(self): return 177
+        def to(self,*a): raise RuntimeError("original")
+    jt = NS(Var=Tensor)
+    monkeypatch.setitem(sys.modules,"torch",torch)
+    monkeypatch.setitem(sys.modules,"jittor",jt)
+    monkeypatch.setitem(sys.modules,"jittor.compat.torch.publication",NS(namespace_owner=lambda t:jt))
+    monkeypatch.setattr(cuda,"frozen_rms",lambda *a,**kw:"fast")
+    m=Independent()
+    m.variance_epsilon=1e-6
+    m.weight=Tensor()
+    m.modules=lambda:[m]
+    with cuda.frozen_norms(m) as calls:
+        x=Tensor()
+        assert m.forward(hidden=x)=="fast"
+        for owner,key,value in [(x,"requires_grad",True),(m.weight,"requires_grad",True),
+                                (x,"dtype","bf16"),(m,"variance_epsilon",float("nan"))]:
+            before=getattr(owner,key)
+            setattr(owner,key,value)
+            with pytest.raises(RuntimeError, match="original"):
+                m.forward(x)
+            setattr(owner,key,before)
+        assert calls["scaled"]==1 and calls["fallback"]==4
+    assert "forward" not in vars(m)
+    with pytest.raises(RuntimeError,match="owner changed"):
+        with cuda.frozen_norms(m):
+            m.forward=lambda x: "other"
+    assert m.forward(None)=="other"
+
+
+def test_module_import_call_spelling():
+    # An import and an assignment produce different Python 3.11 call bytecode.
+    import inspect
+    source = "import math as torch\n" + inspect.getsource(Independent)
+    ns = {}
+    exec(source,ns)
+    m = ns["Independent"]()
+    assert cuda._formula(m,ns["torch"]) == "scaled"
+    assert cuda._formula(m,torch) is None

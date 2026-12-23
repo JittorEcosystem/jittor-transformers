@@ -1,0 +1,154 @@
+"""Optional model-scoped frozen RMSNorm dispatch. Importing this module has no side effects."""
+from contextlib import contextmanager
+import dis
+from functools import wraps
+from math import isfinite
+from types import FunctionType, MethodType
+
+from ._kernel import frozen_rms
+
+
+# Reference functions are inspected, never executed. Match the running Python
+# interpreter's own compilation, independent of source paths and local names.
+def _scaled(self, x):
+    dtype = x.dtype
+    x = x.to(torch.float32)
+    variance = x.pow(2).mean(-1, keepdim=True)
+    x = x * torch.rsqrt(variance + self.variance_epsilon)
+    return self.weight * x.to(dtype)
+
+
+def _unit(self, x):
+    return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps)
+
+
+def _offset(self, x):
+    out = self._norm(x.float())
+    out = out * (1.0 + self.weight.float())
+    return out.type_as(x)
+
+
+def _pow(self, x):
+    mean = x.pow(2).mean(-1, keepdim=True) + self.eps
+    return x * torch.pow(mean, -0.5)
+
+
+def _optional(self, x):
+    out = self._norm(x.float())
+    if self.with_scale:
+        out = out * self.weight.float()
+    return out.type_as(x)
+
+
+def _ops(code):
+    # CPython can emit either LOAD_GLOBAL(NULL + torch), LOAD_ATTR
+    # or LOAD_GLOBAL(torch), LOAD_METHOD for the same module call.
+    instructions = list(dis.get_instructions(code))
+    i = 0
+    while i < len(instructions):
+        op = instructions[i]
+        if op.opname == "LOAD_GLOBAL" and op.argval == "torch" and i + 1 < len(instructions):
+            attr = instructions[i+1]
+            if (attr.argval in ("pow", "rsqrt") and
+                    ((attr.opname == "LOAD_ATTR" and op.argrepr.startswith("NULL + ")) or
+                     (attr.opname == "LOAD_METHOD" and op.argrepr == "torch"))):
+                yield ("torch function", attr.argval)
+                i += 2
+                continue
+        yield (op.opname, op.arg)
+        i += 1
+
+
+def _same(method, template, torch):
+    if type(method) is not MethodType or type(method.__func__) is not FunctionType:
+        return False
+    fn = method.__func__
+    a, b = fn.__code__, template.__code__
+    return (not fn.__closure__ and not fn.__defaults__ and not fn.__kwdefaults__
+            and not hasattr(fn, "__wrapped__") and a.co_argcount == b.co_argcount
+            and a.co_kwonlyargcount == a.co_posonlyargcount == 0
+            and a.co_flags & 0x0c == 0
+            and a.co_names == b.co_names and repr(a.co_consts[1:]) == repr(b.co_consts[1:])
+            and getattr(a, "co_exceptiontable", b"") == getattr(b, "co_exceptiontable", b"")
+            and ("torch" not in a.co_names or fn.__globals__.get("torch") is torch)
+            and (a.co_code == b.co_code or tuple(_ops(a)) == tuple(_ops(b))))
+
+
+def _formula(module, torch):
+    if "forward" in vars(module) or getattr(module, "use_kernels", False):
+        return None
+    if _same(module.forward, _scaled, torch):
+        return "scaled"
+    if "_norm" in vars(module):
+        return None
+    inner = getattr(module, "_norm", None)
+    if _same(module.forward, _offset, torch) and _same(inner, _unit, torch):
+        return "offset"
+    if _same(module.forward, _optional, torch) and _same(inner, _pow, torch):
+        return "power"
+    return None
+
+
+def _wrap(module, kind, calls, torch, jt):
+    original = module.forward
+    helper = getattr(module, "_norm", None)
+    argname = original.__func__.__code__.co_varnames[1]
+
+    @wraps(original)
+    def run(*args, **kwargs):
+        def fallback():
+            calls["fallback"] += 1
+            return original(*args, **kwargs)
+        if len(args) == 1 and not kwargs:
+            x = args[0]
+        elif not args and len(kwargs) == 1 and argname in kwargs:
+            x = kwargs[argname]
+        else:
+            return fallback()
+        if (getattr(module, "use_kernels", False) or not isinstance(x, jt.Var)
+                or x.requires_grad or x.dtype != torch.float32 or x.device.type != "cuda"
+                or x.ndim < 1 or not 0 < x.shape[-1] <= 16384 or not 0 < x.numel() < 2**31):
+            return fallback()
+        if kind != "scaled" and getattr(module, "_norm", None) != helper:
+            return fallback()
+        eps = getattr(module,"variance_epsilon" if kind=="scaled" else "eps",None)
+        if type(eps) not in (int,float) or not isfinite(eps) or not 0 < eps <= 1:
+            return fallback()
+        if kind=="power" and getattr(module, "with_scale", None) is not True:
+            return fallback()
+        w = getattr(module,"weight",None)
+        if (not isinstance(w,jt.Var) or w.requires_grad or w.device != x.device
+                or w.dtype != x.dtype or tuple(w.shape) != (x.shape[-1],)):
+            return fallback()
+        calls[kind] += 1
+        return frozen_rms(x,w,eps,torch,jt,offset=kind=="offset",power=kind=="power")
+    return run
+
+
+@contextmanager
+def frozen_norms(model):
+    """Opt in on one model during a single-owner training or inference scope."""
+    import torch
+    import jittor as jt
+    from jittor.compat.torch.publication import namespace_owner
+    if namespace_owner(torch) is not jt:
+        raise RuntimeError("Requires the Jittor torch namespace")
+    calls = dict(scaled=0,offset=0,power=0,fallback=0)
+    installed = []
+    try:
+        for module in model.modules():
+            kind = _formula(module,torch)
+            if kind:
+                fn = _wrap(module,kind,calls,torch,jt)
+                setattr(module,"forward",fn)
+                installed.append((module,fn))
+        yield calls
+    finally:
+        changed = False
+        for module,fn in reversed(installed):
+            if vars(module).get("forward") is fn:
+                delattr(module,"forward")
+            else:
+                changed = True
+        if changed:
+            raise RuntimeError("RMSNorm owner changed during the scope")

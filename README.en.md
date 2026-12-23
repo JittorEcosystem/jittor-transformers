@@ -47,3 +47,7 @@ docs/                 User and maintainer documentation
 Maintain one repository per downstream project. General computation belongs in Jittor; public Torch semantics belong in compat. Integration code and library-specific tests are maintained in this repository.
 
 [License](LICENSE.txt) · [Official Transformers](https://github.com/huggingface/transformers)
+
+### Experimental CUDA normalization
+
+In the Jittor torch environment, wrap single-owner training or inference with `with jittor_transformers_cuda.frozen_norms(model) as calls:`. Three RMSNorm formulas match the operation order of the built-in templates independently of class and local variable names. Both inputs and weights must be frozen CUDA FP32 tensors with a last dimension of at most 16384. Other cases use the original implementation. The calls dictionary records formula hits and fallbacks. This does not guarantee faster training steps.
