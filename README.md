@@ -58,7 +58,7 @@ docs/                 面向使用者与维护者的文档
 
 `linear_projections(model, expansions=True, readout=True)` 是可选的上下文管理器。两个开关独立控制成对扩展层和输出投影，仅支持无偏置、权重冻结的 CUDA FP32 线性层。扩展层还要求输入无梯度，输出投影仅支持一阶反向。匹配层结构不保证提速。
 
-仅普通缩放公式可显式使用 `frozen_norms(model, formulas=("scaled",), train_scale=True)` 允许训练缩放权重。先归一化，再由自动求导系统计算权重乘法。输入需要梯度时仍走原实现。
+普通缩放和 power 公式可显式使用 `frozen_norms(model, formulas=("scaled","power"), train_scale=True)` 允许训练缩放权重。先归一化，再由自动求导系统计算权重乘法。输入需要梯度时仍走原实现。
 
 在单一调用方的推理作用域中可使用 `with jittor_transformers_cuda.grouped_decode(model) as stats:`。仅匹配普通分组注意力公式，单词元、无梯度、FP32 CUDA、无概率丢弃、无分数截断，支持可广播的加法掩码。作用域临时包装模型所在模块的 eager_attention_forward，仅对该模型内的对象生效。退出时恢复。未识别公式保留原实现。
 

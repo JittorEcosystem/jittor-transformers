@@ -128,9 +128,13 @@ def _wrap(module, kind, calls, torch, jt, train_scale):
                 or w.dtype != x.dtype or tuple(w.shape) != (x.shape[-1],)):
             return fallback()
         if w.requires_grad:
-            if not train_scale or kind != "scaled":
+            if not train_scale or kind not in ("scaled", "power"):
                 return fallback()
             # Keep the actual trainable parameter outside the frozen CUDA kernel.
+            if kind == "power":
+                value = frozen_rms(x, None, eps, torch, jt, power=True)
+                calls["scale_gradient"] += 1
+                return value * w
             unit = torch.ones_like(w).detach()
             value = frozen_rms(x, unit, eps, torch, jt)
             calls["scale_gradient"] += 1
@@ -153,8 +157,8 @@ def frozen_norms(model, *, formulas=("offset",), train_scale=False):
     if not formulas <= {"scaled","offset","power"}:
         raise ValueError("Unknown normalization formula")
     if train_scale:
-        if "scaled" not in formulas:
-            raise ValueError("train_scale requires the scaled formula")
+        if not formulas.intersection(("scaled", "power")):
+            raise ValueError("train_scale requires the scaled or power formula")
         calls["scale_gradient"] = 0
     installed = []
     try:

@@ -190,3 +190,33 @@ def test_no_scale_power_requires_exact_false_and_frozen_input(monkeypatch):
     with pytest.raises(RuntimeError, match="fallback"):
         call(x)
     assert hits == {"power":1, "fallback":2}
+
+
+def test_power_trainable_scale_keeps_weight_outside_kernel(monkeypatch):
+    class Input:
+        device = NS(type="cuda")
+        dtype = "fp32"
+        requires_grad = False
+        shape = (2, 31, 257)
+        ndim = 3
+        def numel(self): return 2*31*257
+        def float(self): raise RuntimeError("fallback")
+        def __rmul__(self, unit): return unit, self
+
+    mod = Power()
+    mod.with_scale = True
+    mod.eps = 1e-6
+    mod.weight = Input()
+    mod.weight.shape = (257,)
+    mod.weight.requires_grad = True
+    hits = dict(power=0, fallback=0, scale_gradient=0)
+    monkeypatch.setattr(cuda, "frozen_rms", lambda x,w,*a,**kw: (w,kw))
+    x = Input()
+    with pytest.raises(RuntimeError, match="fallback"):
+        cuda._wrap(mod, "power", hits, torch, NS(Var=Input), False)(x)
+    call = cuda._wrap(mod, "power", hits, torch, NS(Var=Input), True)
+    assert call(x) == ((None, {"power":True}), mod.weight)
+    x.requires_grad = True
+    with pytest.raises(RuntimeError, match="fallback"):
+        call(x)
+    assert hits == dict(power=0, fallback=2, scale_gradient=1)
