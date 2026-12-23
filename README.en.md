@@ -51,3 +51,5 @@ Maintain one repository per downstream project. General computation belongs in J
 ### Experimental CUDA normalization
 
 In the Jittor torch environment, wrap single-owner training or inference with `with jittor_transformers_cuda.frozen_norms(model) as calls:`. Three RMSNorm formulas match the operation order of the built-in templates independently of class and local variable names. Both inputs and weights must be frozen CUDA FP32 tensors with a last dimension of at most 16384. Other cases use the original implementation. The calls dictionary records formula hits and fallbacks. This does not guarantee faster training steps.
+
+Use `with jittor_transformers_cuda.frozen_blocks(model) as stats:` only for single-owner Transformer blocks with fully registered state and grad-mode-independent forward behavior. Each call checks inputs, parameters, buffers and hooks. Trainable state or unknown inputs retain the ordinary path. Do not use this with trainable tensors captured outside the module.

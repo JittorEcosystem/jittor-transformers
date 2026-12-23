@@ -5,6 +5,7 @@ from functools import wraps
 from math import isfinite
 from types import FunctionType, MethodType
 
+from ._blocks import frozen_blocks
 from ._kernel import frozen_rms
 
 
