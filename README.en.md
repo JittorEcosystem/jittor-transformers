@@ -61,3 +61,5 @@ The optional context manager `linear_projections(model, expansions=True, readout
 For scaled RMSNorm only, the explicit option `frozen_norms(model, formulas=("scaled",), train_scale=True)` also permits trainable weights on frozen inputs. It computes the unweighted normalization first and leaves multiplication to autograd. Inputs requiring gradients keep the original path.
 
 Use `with jittor_transformers_cuda.grouped_decode(model) as stats:` for single-owner inference. This temporarily wraps eager_attention_forward in matching model modules, routes only owned objects and restores on exit. Requires the standard grouped attention equation, one query token, frozen CUDA FP32 inputs, no dropout or softcap and a broadcastable additive mask or no mask. Unrecognized formulas keep the original implementation.
+
+`short_attention(model)` is a separate opt-in scope for frozen CUDA FP32 self-attention with equal query/key lengths of 1 to 64, head widths up to 512 divisible by four, no dropout and no softcap. Unmatched calls retain their original path. Do not nest with grouped decoding.

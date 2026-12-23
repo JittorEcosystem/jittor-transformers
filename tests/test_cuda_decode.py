@@ -88,3 +88,30 @@ def test_grouped_without_expansion(b,h,g,n,w):
     ref=softmax((q@k.repeat(g,axis=1).swapaxes(-1,-2))*.125+mask,-1,None)
     np.testing.assert_allclose(prob,ref,atol=1e-5,rtol=1e-4)
     np.testing.assert_allclose(output,(ref@v.repeat(g,axis=1)).swapaxes(1,2),atol=1e-5,rtol=1e-4)
+
+
+@pytest.mark.parametrize("b,h,g,n,width,ok",[(1,8,4,31,64,True),(3,12,3,63,96,True),
+    (5,6,1,64,512,True),(1,8,2,65,32,False),(3,12,3,17,65,False),(1,3,2,17,64,False)])
+def test_short_guards(b,h,g,n,width,ok):
+    q,k=Tensor(b,h,n,width),Tensor(b,h//g,n,width)
+    assert d._short.eligible(q,k,k,g,.1,Tensor(b,1,1,n),torch)==ok
+    assert not d._short.eligible(q,k,k,g,.1,Tensor(b,1,n+1,n),torch)
+    q.requires_grad=True
+    assert not d._short.eligible(q,k,k,g,.1,None,torch)
+
+
+def test_short_no_dropout_even_during_training(monkeypatch):
+    class Alternative:
+        num_key_value_groups=2
+        training=True
+    m=Alternative()
+    m.modules=lambda:[m]
+    ns=sys.modules[__name__]
+    monkeypatch.setattr(ns,"eager_attention_forward",function(d._standard),raising=False)
+    monkeypatch.setattr(d._short,"short_attention",lambda *args:"short")
+    q,k=Tensor(3,4,31,32),Tensor(3,2,31,32)
+    with d._scope(m,torch,NS(Var=Tensor),short=True) as stats:
+        assert ns.eager_attention_forward(m,q,k,k,None,scaling=.1,dropout=0.)=="short"
+        with pytest.raises((TypeError,AttributeError)):
+            ns.eager_attention_forward(m,q,k,k,None,scaling=.1,dropout=.2)
+        assert stats["short"]==stats["fallback"]==1

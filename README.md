@@ -61,3 +61,5 @@ docs/                 面向使用者与维护者的文档
 仅普通缩放公式可显式使用 `frozen_norms(model, formulas=("scaled",), train_scale=True)` 允许训练缩放权重。先归一化，再由自动求导系统计算权重乘法。输入需要梯度时仍走原实现。
 
 在单一调用方的推理作用域中可使用 `with jittor_transformers_cuda.grouped_decode(model) as stats:`。仅匹配普通分组注意力公式，单词元、无梯度、FP32 CUDA、无概率丢弃、无分数截断，支持可广播的加法掩码。作用域临时包装模型所在模块的 eager_attention_forward，仅对该模型内的对象生效。退出时恢复。未识别公式保留原实现。
+
+`short_attention(model)` 是独立的短序列自注意力上下文，支持冻结 FP32 CUDA 输入、相同查询与键长度（1 至 64）、头维度不超过 512 且能被 4 整除、无丢弃、无分数截断。无法匹配时走原实现。不要和分组解码作用域叠用。

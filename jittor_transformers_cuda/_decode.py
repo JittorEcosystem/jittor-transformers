@@ -3,6 +3,7 @@ import math
 import sys
 from contextlib import ExitStack, contextmanager
 from functools import wraps
+from . import _short
 from types import FunctionType
 from typing import TYPE_CHECKING
 
@@ -109,7 +110,7 @@ def grouped(q, k, v, mask, scale, torch, *, jt=None):
     return out.reshape(b, 1, h, d).contiguous(), probs
 
 
-def _wrap(original, owners, torch, stats, jt):
+def _wrap(original, owners, torch, stats, jt, short):
     repeat = original.__globals__["repeat_kv"]
     env = original.__globals__
 
@@ -119,24 +120,32 @@ def _wrap(original, owners, torch, stats, jt):
             return original(*args, **kwargs)
         module, q, k, v, mask = args
         scale = kwargs.get("scaling")
-        if (not module.training and kwargs.get("dropout", 0) == 0
+        if ((short or not module.training) and type(kwargs.get("dropout",0)) in (float,int)
+                and kwargs.get("dropout", 0) == 0
                 and kwargs.get("softcap") is None and env.get("repeat_kv") is repeat
                 and env.get("torch") is torch and env.get("nn") is torch.nn
                 and all(isinstance(x, jt.Var) for x in (q, k, v))
-                and (mask is None or isinstance(mask, jt.Var))
-                and eligible(q, k, v, mask, scale, getattr(module,"num_key_value_groups",None), torch)):
-            stats["grouped"] += 1
-            return grouped(q, k, v, mask, scale, torch, jt=jt)
+                and (mask is None or isinstance(mask, jt.Var))):
+            groups=getattr(module,"num_key_value_groups",None)
+            if short:
+                if (type(scale) in (int,float) and _short.eligible(q,k,v,groups,scale,mask,torch)):
+                    stats["short"] += 1
+                    return _short.short_attention(q,k,v,groups,scale,mask,torch,jt)
+            elif eligible(q,k,v,mask,scale,groups,torch):
+                stats["grouped"] += 1
+                return grouped(q,k,v,mask,scale,torch,jt=jt)
         stats["fallback"] += 1
         return original(*args, **kwargs)
     return apply
 
 
 @contextmanager
-def _scope(model, torch, jt):
+def _scope(model, torch, jt, short=False):
     modules = tuple(model.modules())
     owners = {id(m) for m in modules}
     stats = dict(grouped=0, fallback=0, formulas=0)
+    if short:
+        stats["short"]=0
     def restore(namespace, original, replacement):
         if namespace.eager_attention_forward is not replacement:
             raise RuntimeError("Attention implementation changed inside scope")
@@ -149,7 +158,7 @@ def _scope(model, torch, jt):
             original = vars(namespace).get("eager_attention_forward")
             if not _supported(original, torch):
                 continue
-            replacement = _wrap(original, owners, torch, stats, jt)
+            replacement = _wrap(original, owners, torch, stats, jt, short)
             stack.callback(restore, namespace, original, replacement)
             namespace.eager_attention_forward = replacement
             stats["formulas"] += 1
@@ -165,4 +174,16 @@ def grouped_decode(model):
     if namespace_owner(torch) is not jt:
         raise RuntimeError("Requires the Jittor torch namespace")
     with _scope(model, torch, jt) as stats:
+        yield stats
+
+
+@contextmanager
+def short_attention(model):
+    """Opt-in frozen short self-attention. No dropout, no KV extension."""
+    import torch
+    import jittor as jt
+    from jittor.compat.torch.publication import namespace_owner
+    if namespace_owner(torch) is not jt:
+        raise RuntimeError("Requires the Jittor torch namespace")
+    with _scope(model,torch,jt,short=True) as stats:
         yield stats
