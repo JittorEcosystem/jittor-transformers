@@ -53,3 +53,5 @@ docs/                 面向使用者与维护者的文档
 在 Jittor 的 torch 兼容环境中，可用 `with jittor_transformers_cuda.frozen_norms(model) as calls:` 包围单进程、独占模型的训练或推理。仅识别与内置模板运算顺序相同的三种 RMSNorm 公式，允许不同类名和局部变量名。输入和权重必须为冻结的 CUDA FP32 张量，末维最多 16384。其他情况沿用原始实现。calls 记录各公式的调用和回退。该接口不保证整步提速。
 
 可显式使用 `with jittor_transformers_cuda.frozen_blocks(model) as stats:`。仅适用于独占模型、参数和缓冲区都已注册、前向逻辑不依赖梯度模式的 Transformer 块。每次调用检查输入、参数、缓冲区和钩子。遇到可训练项或未知输入结构时保留原路径。不要用于闭包捕获外部可训练张量的模块。
+
+默认仅启用权重偏移公式。另两种公式需显式传入 formulas，已有融合路径可能更快。不会覆盖已有包装。

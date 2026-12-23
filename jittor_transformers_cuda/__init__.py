@@ -127,7 +127,7 @@ def _wrap(module, kind, calls, torch, jt):
 
 
 @contextmanager
-def frozen_norms(model):
+def frozen_norms(model, *, formulas=("offset",)):
     """Opt in on one model during a single-owner training or inference scope."""
     import torch
     import jittor as jt
@@ -135,11 +135,14 @@ def frozen_norms(model):
     if namespace_owner(torch) is not jt:
         raise RuntimeError("Requires the Jittor torch namespace")
     calls = dict(scaled=0,offset=0,power=0,fallback=0)
+    formulas = frozenset(formulas)
+    if not formulas <= {"scaled","offset","power"}:
+        raise ValueError("Unknown normalization formula")
     installed = []
     try:
         for module in model.modules():
             kind = _formula(module,torch)
-            if kind:
+            if kind in formulas:
                 fn = _wrap(module,kind,calls,torch,jt)
                 setattr(module,"forward",fn)
                 installed.append((module,fn))

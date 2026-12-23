@@ -80,7 +80,9 @@ def test_scope_and_restore(monkeypatch):
     m.variance_epsilon=1e-6
     m.weight=Tensor()
     m.modules=lambda:[m]
-    with cuda.frozen_norms(m) as calls:
+    with cuda.frozen_norms(m):
+        assert "forward" not in vars(m)
+    with cuda.frozen_norms(m,formulas=("scaled",)) as calls:
         x=Tensor()
         assert m.forward(hidden=x)=="fast"
         for owner,key,value in [(x,"requires_grad",True),(m.weight,"requires_grad",True),
@@ -93,7 +95,7 @@ def test_scope_and_restore(monkeypatch):
         assert calls["scaled"]==1 and calls["fallback"]==4
     assert "forward" not in vars(m)
     with pytest.raises(RuntimeError,match="owner changed"):
-        with cuda.frozen_norms(m):
+        with cuda.frozen_norms(m,formulas=("scaled",)):
             m.forward=lambda x: "other"
     assert m.forward(None)=="other"
 
