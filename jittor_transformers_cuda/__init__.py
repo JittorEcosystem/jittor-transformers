@@ -180,3 +180,5 @@ def frozen_norms(model, *, formulas=("offset",), train_scale=False):
             raise RuntimeError("RMSNorm owner changed during the scope")
 from ._grid import fractional_grids
 from ._vision import paired_vision
+
+from ._gate import frozen_gates

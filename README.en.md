@@ -75,3 +75,5 @@ With the power option in frozen_norms, source-verified normalization adapters ca
 Frozen power normalization with scaling explicitly disabled uses a single input and allocates no unit weight tensor.
 
 With readout enabled, row-packed slices with gaps between examples use a batched projection with shared weights. The batch_view counter records these calls. Contiguous inputs keep the flat path. The batched path can cost more while reducing numerical drift.
+
+frozen_gates(model) optionally fuses SiLU or tanh GELU with pointwise multiplication on frozen CUDA FP32 feed-forward layers. Requires an immutable tree, no global hooks or autocast, and the standard gate_proj, up_proj, down_proj and act_fn formula. Live inputs or weights keep the original path.
