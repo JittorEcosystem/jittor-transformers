@@ -68,3 +68,38 @@ def test_packed_readout_preserves_rows(b,n,d,v):
         assert a.shape == (1,b*n,d) and weight.shape == (1,v,d)
         return a @ weight.swapaxes(-1,-2)
     np.testing.assert_array_equal(project_rows(x,w,NS(nn=NS(bmm_transpose=product))), x @ w.T)
+
+
+@pytest.mark.parametrize("b,n,d,v", [(1,31,13,513),(3,63,37,129),(5,257,9,17)])
+@pytest.mark.parametrize("grouped",[False,True])
+def test_readout_backward_layout(b,n,d,v,grouped):
+    from types import SimpleNamespace as NS
+    import numpy as np
+    from jittor_transformers_cuda._readout import readout_gradient
+
+    class Tensor(np.ndarray):
+        def sync(self):
+            pass
+
+        def contiguous(self):
+            return np.ascontiguousarray(self).view(Tensor)
+
+        def unsqueeze(self,axis):
+            return np.expand_dims(self,axis)
+
+        def expand(self,*shape):
+            return np.broadcast_to(self,shape)
+
+    def product(left,right):
+        assert left.shape == ((b,n,v) if grouped else (1,b*n,v))
+        assert right.shape == ((b,v,d) if grouped else (1,v,d))
+        assert np.shares_memory(right,weight)
+        if grouped:
+            assert right.strides[0]==0
+        return left@right
+
+    rng=np.random.default_rng(4)
+    g=rng.integers(-3,4,(b,n,2*v)).astype("f")[:,:,::2].view(Tensor)
+    weight=rng.integers(-3,4,(v,d)).astype("f").view(Tensor)
+    out=readout_gradient(g,weight,NS(bmm=product),grouped=grouped)
+    np.testing.assert_array_equal(out,g@weight)
