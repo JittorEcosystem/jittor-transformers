@@ -56,7 +56,7 @@ Use `with jittor_transformers_cuda.frozen_blocks(model) as stats:` only for sing
 
 Only offset weights are enabled by default. Opt into other formulas explicitly via formulas because existing fused implementations may be faster. Existing wrapped methods retain ownership.
 
-The optional context manager `linear_projections(model, expansions=True, readout=True)` independently selects expansion layers (paired or the only linear child, excluding the declared output head) and output projections. It requires bias-free CUDA FP32 linear maps with frozen weights. Expansion inputs must also be frozen. The output projection supports first-order gradients only. Matching the structure does not imply a speedup.
+The optional context manager `linear_projections(model, expansions=True, readout=True)` independently selects expansion layers (output wider than input, excluding the declared output head, independent of sibling structure) and output projections. It requires bias-free CUDA FP32 linear maps with frozen weights. Expansion inputs must also be frozen. The output projection supports first-order gradients only. Matching the structure does not imply a speedup.
 
 For scaled and power RMSNorm, the explicit option `frozen_norms(model, formulas=("scaled","power"), train_scale=True)` also permits trainable weights on frozen inputs. It computes the unweighted normalization first and leaves multiplication to autograd. Inputs requiring gradients keep the original path.
 

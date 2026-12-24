@@ -78,3 +78,26 @@ def test_standalone(n,d):
     x.requires_grad=True
     fn=_wrap(layer,"single",torch,NS(Var=T),dict(single=0,fallback=0))
     assert fn(x)=="original"
+
+
+@pytest.mark.parametrize("n,d",[(37,19),(377,376),(901,79)])
+def test_wide_map_contract(n,d):
+    from jittor_transformers_cuda._linear import _wide
+    class Alternate(Linear):
+        pass
+    layer=Linear(n,d)
+    assert _wide(layer,torch,None)
+    assert not _wide(layer,torch,layer)
+    assert not _wide(Alternate(n,d),torch,None)
+    assert not _wide(Linear(d,n),torch,None)
+    assert not _wide(Linear(d,d),torch,None)
+    layer.bias=T((n,))
+    assert not _wide(layer,torch,None)
+    layer.bias=None
+    layer.weight.requires_grad=True
+    assert not _wide(layer,torch,None)
+    layer.weight.requires_grad=False
+    x=T((3,33,d))
+    x.requires_grad=True
+    fn=_wrap(layer,"wide",torch,NS(Var=T),dict(wide=0,fallback=0))
+    assert fn(x)=="original"

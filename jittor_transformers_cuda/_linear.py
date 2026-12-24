@@ -26,12 +26,17 @@ def _expansions(parent,torch):
 
 
 def _single(parent,torch,head):
-    # Only standalone maps. Leave attention and other multi-map blocks alone.
+    # Standalone maps have their own telemetry.
     maps=[m for m in parent.children() if isinstance(m,torch.nn.Linear)]
     if len(maps)!=1 or maps[0] is head or not _plain(maps[0],torch):
         return ()
     out_dim,in_dim=maps[0].weight.shape
     return tuple(maps) if out_dim>in_dim else ()
+
+
+def _wide(layer,torch,head):
+    return (layer is not head and _plain(layer,torch)
+            and layer.weight.shape[0]>layer.weight.shape[1])
 
 
 def _wrap(layer,mode,torch,jt,counts):
@@ -83,7 +88,7 @@ def linear_projections(model, *, expansions=False, readout=False):
     from jittor.compat.torch.publication import namespace_owner
     if namespace_owner(torch) is not jt:
         raise RuntimeError("Requires the Jittor torch namespace")
-    counts=dict(single=0,expansion=0,readout=0,fallback=0)
+    counts=dict(wide=0,single=0,expansion=0,readout=0,fallback=0)
     plan={}
     if expansions or readout:
         get_head=getattr(model,"get_output_embeddings",None)
@@ -95,6 +100,11 @@ def linear_projections(model, *, expansions=False, readout=False):
                     plan[id(m)]=(m,"expansion")
             for m in _single(parent,torch,head):
                 plan[id(m)]=(m,"single")
+        # The same linear map is valid regardless of sibling structure.
+        # Use structural groups above only to attribute calls.
+        for m in model.modules():
+            if id(m) not in plan and _wide(m,torch,head):
+                plan[id(m)]=(m,"wide")
     if readout:
         if _plain(head,torch):
             plan[id(head)]=(head,"readout")
