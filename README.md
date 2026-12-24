@@ -91,3 +91,5 @@ packed=True 的权重视图仅在当前上下文中使用。权重对象替换�
 只有编码器保证尾部 (-1,-1) 补齐不影响有效输出、按 config.pooling_kernel_size 做正方形池化时，才可在 packed_positions 模式显式启用 trim_padding=True。逐行检查坐标顺序与完整池化块，仅删除所有样本共同的尾部补齐。检查不通过则保留原长度。坐标校验包含一次主机读取。
 
 冻结权重的归一化调用每次检查当前输入、权重和形状，检查通过后直接启动内核，不跨调用缓存张量。
+
+显式选用 `frozen_norms(model, formulas=("gated",))` 时，仅对公式匹配且输入、门控和权重均冻结的 CUDA FP32 门控 RMSNorm 关闭梯度记录。仍调用原始实现，保留运算顺序。其他情况回退，计数见 gated 与 fallback。

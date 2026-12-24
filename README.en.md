@@ -91,3 +91,5 @@ Use `paired_vision(encoder, packed_positions=True)` only for independent frozen 
 Opt into trim_padding=True in packed_positions mode only for encoders invariant to trailing (-1,-1) padding with square pooling given by config.pooling_kernel_size. A host read checks row-major coordinates and complete pooling blocks, removing only padding shared across all rows. Invalid grids retain the original length.
 
 Frozen-weight normalization checks live inputs, weights and shape once per call before launching the kernel. It does not cache tensors across calls.
+
+Use `frozen_norms(model, formulas=("gated",))` to run matching CUDA FP32 gated RMSNorm under no_grad when input, gate and weight are frozen. It keeps the original arithmetic. See gated and fallback counters.

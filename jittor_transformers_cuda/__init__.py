@@ -21,6 +21,16 @@ def _scaled(self, x):
     return self.weight * x.to(dtype)
 
 
+def _gated(self, x, gate=None):
+    dtype = x.dtype
+    x = x.to(torch.float32)
+    variance = x.pow(2).mean(-1, keepdim=True)
+    x = x * torch.rsqrt(variance + self.variance_epsilon)
+    x = self.weight * x.to(dtype)
+    x = x * F.silu(gate.to(torch.float32))
+    return x.to(dtype)
+
+
 def _unit(self, x):
     return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps)
 
@@ -50,12 +60,13 @@ def _ops(code):
     i = 0
     while i < len(instructions):
         op = instructions[i]
-        if op.opname == "LOAD_GLOBAL" and op.argval == "torch" and i + 1 < len(instructions):
+        if op.opname == "LOAD_GLOBAL" and op.argval in ("torch", "F") and i + 1 < len(instructions):
             attr = instructions[i+1]
-            if (attr.argval in ("pow", "rsqrt", "arange", "full", "clamp", "bucketize") and
+            allowed = ("silu",) if op.argval == "F" else ("pow", "rsqrt", "arange", "full", "clamp", "bucketize")
+            if (attr.argval in allowed and
                     ((attr.opname == "LOAD_ATTR" and op.argrepr.startswith("NULL + ")) or
-                     (attr.opname == "LOAD_METHOD" and op.argrepr == "torch"))):
-                yield ("torch function", attr.argval)
+                     (attr.opname == "LOAD_METHOD" and op.argrepr == op.argval))):
+                yield (op.argval, attr.argval)
                 i += 2
                 continue
         yield (op.opname, op.arg)
@@ -67,7 +78,12 @@ def _same(method, template, torch):
         return False
     fn = method.__func__
     a, b = fn.__code__, template.__code__
-    return (not fn.__closure__ and not fn.__defaults__ and not fn.__kwdefaults__
+    if template is _gated:
+        if not fn.__defaults__ or len(fn.__defaults__) != 1 or fn.__defaults__[0] is not None:
+            return False
+    elif fn.__defaults__:
+        return False
+    return (not fn.__closure__ and not fn.__kwdefaults__
             and not hasattr(fn, "__wrapped__") and a.co_argcount == b.co_argcount
             and a.co_kwonlyargcount == a.co_posonlyargcount == 0
             and a.co_flags & 0x0c == 0
@@ -80,6 +96,9 @@ def _same(method, template, torch):
 def _formula(module, torch):
     if "forward" in vars(module) or getattr(module, "use_kernels", False):
         return None
+    if (_same(module.forward, _gated, torch)
+            and module.forward.__func__.__globals__.get("F") is torch.nn.functional):
+        return "gated"
     if _same(module.forward, _scaled, torch):
         return "scaled"
     if "_norm" in vars(module):
@@ -103,6 +122,32 @@ def _wrap(module, kind, calls, torch, jt, train_scale):
         def fallback():
             calls["fallback"] += 1
             return original(*args, **kwargs)
+        if kind == "gated":
+            if len(args) == 2 and not kwargs:
+                x, gate = args
+            elif len(args) == 1 and tuple(kwargs) == ("gate",):
+                x, gate = args[0], kwargs["gate"]
+            else:
+                return fallback()
+            weight = getattr(module, "weight", None)
+            eps = getattr(module, "variance_epsilon", None)
+            if (getattr(module, "use_kernels", False)
+                    or type(eps) not in (int, float) or not isfinite(eps) or eps <= 0
+                    or any(not isinstance(t, jt.Var) or t.requires_grad
+                           or t.dtype != torch.float32 or t.device.type != "cuda"
+                           for t in (x, gate, weight))
+                    or x.device != gate.device or x.device != weight.device
+                    or x.ndim < 1 or x.numel() == 0 or tuple(x.shape) != tuple(gate.shape)
+                    or tuple(weight.shape) != (x.shape[-1],)
+                    or original.__func__.__globals__.get("F") is not torch.nn.functional
+                    or original.__func__.__globals__.get("torch") is not torch):
+                return fallback()
+            # Keep the original arithmetic and gate, including their rounding.
+            # Only these three tensors participate in the verified formula.
+            with torch.no_grad():
+                result = original(*args, **kwargs)
+            calls[kind] += 1
+            return result
         if len(args) == 1 and not kwargs:
             x = args[0]
         elif not args and len(kwargs) == 1 and argname in kwargs:
@@ -159,7 +204,9 @@ def frozen_norms(model, *, formulas=("offset",), train_scale=False):
         raise RuntimeError("Requires the Jittor torch namespace")
     calls = dict(scaled=0,offset=0,power=0,fallback=0)
     formulas = frozenset(formulas)
-    if not formulas <= {"scaled","offset","power"}:
+    if "gated" in formulas:
+        calls["gated"] = 0
+    if not formulas <= {"scaled","offset","power","gated"}:
         raise ValueError("Unknown normalization formula")
     if train_scale:
         if not formulas.intersection(("scaled", "power")):
