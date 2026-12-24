@@ -25,6 +25,15 @@ def _expansions(parent,torch):
     return tuple(pair) if any(tuple(m.weight.shape)==reverse for m in layers) else ()
 
 
+def _single(parent,torch,head):
+    # Only standalone maps. Leave attention and other multi-map blocks alone.
+    maps=[m for m in parent.children() if isinstance(m,torch.nn.Linear)]
+    if len(maps)!=1 or maps[0] is head or not _plain(maps[0],torch):
+        return ()
+    out_dim,in_dim=maps[0].weight.shape
+    return tuple(maps) if out_dim>in_dim else ()
+
+
 def _wrap(layer,mode,torch,jt,counts):
     old=layer.forward
     weight=layer.weight
@@ -44,7 +53,7 @@ def _wrap(layer,mode,torch,jt,counts):
                 or x.device!=weight.device or not weight.is_contiguous()
                 or x.shape[-1]!=weight.shape[-1] or max(x.numel(),weight.numel())>=2**31
                 or x.shape[0]*x.shape[1]*weight.shape[0]>=2**31
-                or (x.requires_grad and mode=="expansion")):
+                or (x.requires_grad and mode!="readout")):
             return fallback()
         counts[mode]+=1
         b,n,d=x.shape
@@ -74,15 +83,19 @@ def linear_projections(model, *, expansions=False, readout=False):
     from jittor.compat.torch.publication import namespace_owner
     if namespace_owner(torch) is not jt:
         raise RuntimeError("Requires the Jittor torch namespace")
-    counts=dict(expansion=0,readout=0,fallback=0)
+    counts=dict(single=0,expansion=0,readout=0,fallback=0)
     plan={}
+    if expansions or readout:
+        get_head=getattr(model,"get_output_embeddings",None)
+        head=get_head() if callable(get_head) else None
     if expansions:
         for parent in model.modules():
             for m in _expansions(parent,torch):
-                plan[id(m)]=(m,"expansion")
+                if m is not head:
+                    plan[id(m)]=(m,"expansion")
+            for m in _single(parent,torch,head):
+                plan[id(m)]=(m,"single")
     if readout:
-        get_head=getattr(model,"get_output_embeddings",None)
-        head=get_head() if callable(get_head) else None
         if _plain(head,torch):
             plan[id(head)]=(head,"readout")
     installed=[]

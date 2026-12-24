@@ -54,3 +54,27 @@ def test_fallback(case):
     if case=="new_input_grad": x.requires_grad=True
     if case=="size": x.shape=(1024,65536,41)
     assert fn(x)=="original" and counts["fallback"]==1
+
+
+@pytest.mark.parametrize("n,d",[(139,37),(1025,1024)])
+def test_standalone(n,d):
+    from jittor_transformers_cuda._linear import _single
+    layer=Linear(n,d)
+    children=[layer,object()]
+    parent=NS(children=lambda:iter(children))
+    assert _single(parent,torch,None)==(layer,)
+    assert not _single(parent,torch,layer)
+    children.append(Linear(n,d))
+    assert not _single(parent,torch,None)
+    children.pop()
+    for shape in [(d,n),(n,n)]:
+        layer.weight=T(shape)
+        assert not _single(parent,torch,None)
+    layer.weight=T((n,d))
+    layer.weight.requires_grad=True
+    assert not _single(parent,torch,None)
+    layer.weight.requires_grad=False
+    x=T((2,17,d))
+    x.requires_grad=True
+    fn=_wrap(layer,"single",torch,NS(Var=T),dict(single=0,fallback=0))
+    assert fn(x)=="original"
