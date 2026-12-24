@@ -101,3 +101,31 @@ def test_wide_map_contract(n,d):
     x.requires_grad=True
     fn=_wrap(layer,"wide",torch,NS(Var=T),dict(wide=0,fallback=0))
     assert fn(x)=="original"
+
+
+def test_view_refresh_without_caching_inputs():
+    layer=Linear(63,29)
+    w=layer.weight
+    w._version=0
+    w.unsqueeze=lambda i:T((1,63,29))
+    x=T((1,31,29))
+    x.contiguous=lambda:x
+    seen=[]
+    def bmm(z,v):
+        seen.append((z,v))
+        return T((1,31,63))
+    stats=dict(wide=0,fallback=0)
+    fn=_wrap(layer,"wide",torch,NS(Var=T,nn=NS(bmm_transpose=bmm)),stats)
+    fn(x)
+    y=T((1,37,29))
+    y.contiguous=lambda:y
+    fn(y)
+    assert seen[1][0] is y and seen[0][1] is seen[1][1]
+    w._version+=1
+    fn(x)
+    assert seen[1][1] is not seen[2][1]
+    del w._version
+    fn(x)
+    fn(x)
+    assert seen[3][1] is not seen[4][1]
+    assert stats["view_reuse"]==1 and stats["view_builds"]==2

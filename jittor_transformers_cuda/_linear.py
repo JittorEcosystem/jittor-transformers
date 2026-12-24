@@ -40,12 +40,14 @@ def _wide(layer,torch,head):
 
 
 def _wrap(layer,mode,torch,jt,counts):
+    cached=None
     old=layer.forward
     weight=layer.weight
     project=operation(torch,lambda x,w:project_rows(x,w,jt)) if mode=="readout" else None
     grouped=operation(torch,lambda x,w:project_batch(x,w,jt)) if mode=="readout" else None
     @wraps(old)
     def forward(*args,**kw):
+        nonlocal cached
         def fallback():
             counts["fallback"]+=1
             return old(*args,**kw)
@@ -76,7 +78,21 @@ def _wrap(layer,mode,torch,jt,counts):
             if x.requires_grad:
                 return project(x,weight)
             return project_rows(x,weight,jt)
-        return jt.nn.bmm_transpose(x.reshape(1,b*n,d),weight.unsqueeze(0)).reshape(b,n,-1)
+        version=getattr(weight,"_version",None)
+        if type(version) is int:
+            key=(version,tuple(weight.shape),weight.device)
+            if cached is None or cached[0]!=key:
+                cached=(key,weight.unsqueeze(0))
+                counts["view_builds"]=counts.get("view_builds",0)+1
+            else:
+                counts["view_reuse"]=counts.get("view_reuse",0)+1
+            matrix=cached[1]
+        else:
+            cached=None
+            matrix=weight.unsqueeze(0)
+        rows=x if b==1 else x.reshape(1,b*n,d)
+        out=jt.nn.bmm_transpose(rows,matrix)
+        return out if b==1 else out.reshape(b,n,-1)
     return forward
 
 
