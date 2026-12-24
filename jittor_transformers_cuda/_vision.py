@@ -4,7 +4,10 @@ from functools import wraps
 
 
 def _eligible(encoder,x,mask,options,torch,packed_positions=False):
-    if (options.get("return_dict") is not True or
+    config=getattr(encoder,"config",None)
+    if (options.get("return_dict",getattr(config,"return_dict",None)) is not True or
+            any(options.get(k,getattr(config,k,False)) is not False
+                for k in ("output_hidden_states","output_attentions")) or
             any(k!="return_dict" and (k not in ("output_hidden_states","output_attentions")
                 or v is not False) for k,v in options.items())
             or not isinstance(x,torch.Tensor) or not isinstance(mask,torch.Tensor)

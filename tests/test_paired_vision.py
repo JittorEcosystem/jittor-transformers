@@ -78,3 +78,24 @@ def test_packed_coordinate_reuse(pairs,change):
     assert stats["images_saved"]==(pairs if change=="none" else 0)
     np.testing.assert_array_equal(y.last_hidden_state,x[xy[:,:,0]>=0])
     assert y["last_hidden_state"] is y.last_hidden_state
+
+
+@pytest.mark.parametrize("config,options,hit",[
+    (NS(return_dict=True),{},True),
+    (NS(return_dict=False),{},False),
+    (NS(return_dict=True),dict(return_dict=False),False),
+    (NS(return_dict=True),dict(return_dict=None),False),
+    (NS(return_dict=False),dict(return_dict=True),True),
+    (NS(),{},False),
+    (NS(return_dict=True,output_attentions=True),{},False),
+    (NS(return_dict=True,output_hidden_states=True),{},False),
+])
+def test_coordinate_default_result_type(config,options,hit):
+    from jittor_transformers_cuda._vision import _eligible
+    t=NS(Tensor=X,float32=np.float32,int64=np.int64)
+    e=Encoder()
+    e.config=config
+    e.param=NS(requires_grad=False)
+    x=np.ones((2,3,7),np.float32).view(X)
+    xy=np.zeros((2,3,2),np.int64).view(X)
+    assert _eligible(e,x,xy,options,t,packed_positions=True) is hit
