@@ -130,7 +130,7 @@ def _wrap(original, owners, torch, stats, jt, short):
             if short:
                 if (type(scale) in (int,float) and _short.eligible(q,k,v,groups,scale,mask,torch)):
                     stats["short"] += 1
-                    return _short.short_attention(q,k,v,groups,scale,mask,torch,jt)
+                    return _short.short_attention(q,k,v,groups,scale,mask,torch,jt,repeat)
             elif eligible(q,k,v,mask,scale,groups,torch):
                 stats["grouped"] += 1
                 return grouped(q,k,v,mask,scale,torch,jt=jt)

@@ -21,7 +21,7 @@ def eligible(q, k, v, groups, scale, mask, torch):
             and all(a in (1, target) for a, target in zip(reversed(mask.shape), (n, n, h, b))))
 
 
-def short_attention(q, k, v, groups, scale, mask, torch, jt):
+def short_attention(q, k, v, groups, scale, mask, torch, jt, repeat_kv):
     """Caller validates frozen FP32 inputs and additive mask with eligible()."""
     b, h, n, d = q.shape
     scores = jt.code((b, h, n, n), "float32", [q.contiguous(), k.contiguous()],
@@ -49,9 +49,11 @@ CHECK(cudaGetLastError()==0);
     if mask is not None:
         scores = scores + mask
     weights = torch.nn.functional.softmax(scores, dim=-1, dtype=torch.float32)
-    # Heads sharing the same values form adjacent rows of the same product.
-    if groups == 1:
-        result = weights @ v
-    else:
-        result = (weights.reshape(b, h // groups, groups*n, n) @ v).reshape(b, h, n, d)
+    return _apply_values(weights, v, groups, repeat_kv)
+
+
+def _apply_values(weights, v, groups, repeat_kv):
+    # Keep each head as an independent product, as in eager attention.
+    # Merging the head and token axes can change FP32 accumulation order.
+    result = weights @ (v if groups == 1 else repeat_kv(v, groups))
     return result.transpose(1, 2).contiguous(), weights

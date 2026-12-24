@@ -115,3 +115,29 @@ def test_short_no_dropout_even_during_training(monkeypatch):
         with pytest.raises((TypeError,AttributeError)):
             ns.eager_attention_forward(m,q,k,k,None,scaling=.1,dropout=.2)
         assert stats["short"]==stats["fallback"]==1
+
+
+@pytest.mark.parametrize("batch,kv,groups,tokens,width", [(1,3,1,5,16),(3,2,3,7,20),(2,1,8,9,256)])
+def test_value_product_preserves_head_axis(batch,kv,groups,tokens,width):
+    rng=np.random.default_rng(17)
+    weights=rng.normal(size=(batch,kv*groups,tokens,tokens)).astype('f')
+    v=rng.normal(size=(batch,kv,tokens,width)).astype('f')
+    calls=[]
+    def repeat(x,n):
+        calls.append(n)
+        return np.repeat(x,n,axis=1)
+    class Result(np.ndarray):
+        def transpose(self,i,j):
+            return self.swapaxes(i,j)
+        def contiguous(self):
+            return np.ascontiguousarray(self)
+    class Weights:
+        def __matmul__(self,values):
+            assert values.shape==(batch,kv*groups,tokens,width)
+            return (weights@values).view(Result)
+    obj=Weights()
+    actual,unchanged=d._short._apply_values(obj,v,groups,repeat)
+    assert unchanged is obj
+    assert calls==([] if groups==1 else [groups])
+    assert actual.flags.c_contiguous
+    np.testing.assert_array_equal(actual,(weights@np.repeat(v,groups,axis=1)).swapaxes(1,2))
