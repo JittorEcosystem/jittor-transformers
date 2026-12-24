@@ -57,7 +57,7 @@ _SOURCES = {
 }
 
 
-def _install(m, torch, jt, stats):
+def _install(m, torch, jt, stats, *, packed=False):
     from . import _same
     from ._linear import _plain
     if ("forward" in vars(m) or not any(_same(m.forward, f, torch) for f in (_formula, _inline))):
@@ -71,6 +71,18 @@ def _install(m, torch, jt, stats):
     gate, up, down = (getattr(m,k,None) for k in ("gate_proj","up_proj","down_proj"))
     if not all(_plain(layer, torch) for layer in (gate,up,down)):
         return None
+    if packed:
+        if (gate.weight.shape != up.weight.shape
+                or tuple(reversed(gate.weight.shape)) != tuple(down.weight.shape)
+                or max(gate.weight.numel(), up.weight.numel()) >= 2**31
+                or gate.weight.device != up.weight.device
+                or gate.weight.device != down.weight.device):
+            return None
+        weights = (gate.weight, up.weight)
+        versions = tuple(getattr(w, "_version", None) for w in weights)
+        if any(type(v) is not int for v in versions):
+            return None
+        views = tuple(w.unsqueeze(0) for w in weights)
     old = m.forward
     fn = act.forward.__func__
     initial = getattr(act,"act",None)
@@ -93,21 +105,40 @@ def _install(m, torch, jt, stats):
                 or _observed(act) or _observed(gate) or _observed(up)
                 or gate.weight.requires_grad or up.weight.requires_grad or down.weight.requires_grad):
             return fallback()
-        a=gate(x)
-        b=up(x)
+        if packed:
+            batch, length, width = x.shape
+            if (gate.weight is not weights[0] or up.weight is not weights[1]
+                    or weights[0]._version != versions[0] or weights[1]._version != versions[1]
+                    or not _plain(gate,torch) or not _plain(up,torch)
+                    or gate.weight.device != x.device or up.weight.device != x.device
+                    or gate.weight.shape != up.weight.shape or width != gate.weight.shape[1]
+                    or x.numel() >= 2**31
+                    or not 0 < batch*length*gate.weight.shape[0] < 2**31-256):
+                return fallback()
+            rows=x.contiguous().reshape(1,batch*length,width)
+            a=jt.nn.bmm_transpose(rows,views[0])
+            b=jt.nn.bmm_transpose(rows,views[1])
+            stats["packed_pairs"]+=1
+        else:
+            a=gate(x)
+            b=up(x)
         if (a.requires_grad or b.requires_grad or a.dtype!=torch.float32 or b.dtype!=a.dtype
                 or a.device!=x.device or b.device!=x.device or tuple(a.shape)!=tuple(b.shape)
                 or not 0<a.numel()<2**31-256):
             stats["fallback"]+=1
+            if packed:
+                return old(*args, **kw)
             return down(act(a)*b)
         stats[kind]+=1
-        return down(jt.code(a.shape,"float32",[a.contiguous(),b.contiguous()],
-                            backend="cuda",cuda_src=_SOURCES[kind]).detach())
+        shape=(batch,length,a.shape[-1]) if packed else a.shape
+        product=jt.code(shape,"float32",[a.contiguous(),b.contiguous()],
+                            backend="cuda",cuda_src=_SOURCES[kind]).detach()
+        return down(product)
     return run
 
 
 @contextmanager
-def frozen_gates(model):
+def frozen_gates(model, *, packed=False):
     """For immutable, uninstrumented module trees, without autocast or global hooks."""
     import torch
     import jittor as jt
@@ -115,10 +146,11 @@ def frozen_gates(model):
     if namespace_owner(torch) is not jt:
         raise RuntimeError("Requires Jittor torch")
     stats=dict(silu=0,gelu=0,fallback=0,installed=0)
+    if packed:stats["packed_pairs"]=0
     installed=[]
     try:
         for m in model.modules():
-            fn=_install(m,torch,jt,stats)
+            fn=_install(m,torch,jt,stats,packed=packed)
             if fn is not None:
                 m.forward=fn
                 installed.append((m,fn))

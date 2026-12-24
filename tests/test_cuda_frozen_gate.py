@@ -79,3 +79,44 @@ def test_gate_semantics_and_fallback():
     m.act_fn._forward_hooks={}
     m.act_fn.forward=lambda x:x+1
     assert run(x)==12 and stats["fallback"]==3
+
+
+def test_packed_pair_reuses_rows_and_preserves_observers():
+    import numpy as np
+    class X(np.ndarray):
+        _version=0
+        requires_grad=False
+        device=NS(type="cuda")
+        def contiguous(self):return self
+        def numel(self):return self.size
+        def unsqueeze(self,i):return np.expand_dims(self,i)
+        def is_contiguous(self):return self.flags.c_contiguous
+        def detach(self):return self
+    def data(shape):
+        return np.arange(np.prod(shape),dtype='float32').reshape(shape).view(X)
+    m=Block()
+    for layer in (m.gate_proj,m.up_proj):layer.weight=data((7,3))
+    m.down_proj.weight=data((3,7))
+    t=NS(nn=nn,float32=np.dtype("float32"))
+    seen=[]
+    def mul(x,w):
+        seen.append(x)
+        return x@w.swapaxes(-1,-2)
+    jt=NS(Var=X,nn=NS(bmm_transpose=mul),code=lambda shape,dtype,args,**kw:(args[0]*args[1]).reshape(shape))
+    stats=dict(silu=0,fallback=0,packed_pairs=0)
+    run=_install(m,t,jt,stats,packed=True)
+    x=data((2,5,3))
+    np.testing.assert_array_equal(run(x),(x@m.gate_proj.weight.T)**2)
+    assert len(seen)==2 and seen[0] is seen[1]
+    m.up_proj._forward_hooks={0:True}
+    np.testing.assert_array_equal(run(x),x*x)
+    m.up_proj._forward_hooks={}
+    x.requires_grad=True
+    np.testing.assert_array_equal(run(x),x*x)
+    x.requires_grad=False
+    m.gate_proj.weight._version+=1
+    np.testing.assert_array_equal(run(x),x*x)
+    m.gate_proj.weight=data((7,3))
+    np.testing.assert_array_equal(run(x),x*x)
+    assert stats==dict(silu=1,fallback=4,packed_pairs=1)
+    assert len(seen)==2
