@@ -48,3 +48,43 @@ def test_guard_rechecks_state_on_each_forward(change):
     with block.no_grad():
         assert not f(T(),meta=data)
     assert counts==dict(frozen=1,fallback=1,already_disabled=1)
+
+
+@pytest.mark.parametrize("case", ["frozen", "weight", "buffer", "plain", "hook", "pre", "override", "custom"])
+def test_closed_state_scan(case):
+    from jittor_transformers_cuda._blocks import _closed
+
+    class Standard:
+        def __init__(self):
+            self.nodes = [self]
+            self.extra = T()
+            self.role = "parameter"
+
+        def modules(self):
+            return self.nodes
+
+        def parameters(self):
+            return [self.extra]
+
+        def buffers(self):
+            return []
+
+        def _var_roles(self):
+            return [("extra", self.extra, self.role)]
+
+    block, child = Standard(), Standard()
+    assert _closed(block, Standard)
+    block.nodes.append(child)
+    if case in ("weight", "buffer", "plain"):
+        child.role = "parameter" if case == "weight" else case
+        child.extra.requires_grad = True
+    if case == "hook":
+        child._full_backward_hooks = {1: object()}
+    if case == "pre":
+        child._backward_pre_hooks = {1: object()}
+    if case == "override":
+        block.buffers = lambda: [T(True)]
+    if case == "custom":
+        child._var_roles = lambda: []
+        block.extra.requires_grad = True
+    assert _closed(block, Standard) is (case == "frozen")

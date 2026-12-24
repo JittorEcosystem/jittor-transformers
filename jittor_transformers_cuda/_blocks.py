@@ -71,6 +71,35 @@ def _passive(hooks):
     return True
 
 
+def _closed(block, base):
+    """Inspect registered tensors and observers in one live traversal.
+
+    Only the standard Jittor registries use the combined scan. Include plain
+    variables conservatively. Never retain tensors or assume a fixed tree.
+    """
+    roles = getattr(base, "_var_roles", None)
+    combined = (roles is not None and all(
+        getattr(getattr(block, name), "__func__", None) is getattr(base, name, None)
+        for name in ("modules", "parameters", "buffers")))
+    for module in block.modules():
+        if (getattr(module, "_forward_pre_hooks", None)
+                or not _passive(getattr(module, "_forward_hooks", None))
+                or getattr(module, "_backward_hooks", None)
+                or getattr(module, "_backward_pre_hooks", None)
+                or getattr(module, "_input_backward_hooks", None)
+                or getattr(module, "_output_backward_hooks", None)
+                or getattr(module, "_full_backward_hooks", None)):
+            return False
+        if combined:
+            reader = getattr(module, "_var_roles", None)
+            if getattr(reader, "__func__", None) is not roles:
+                combined = False
+            elif any(t.requires_grad for _, t, _ in reader()):
+                return False
+    return combined or not (any(t.requires_grad for t in block.parameters())
+                            or any(t.requires_grad for t in block.buffers()))
+
+
 def _guard(block, torch, counters):
     fn = block.forward
 
@@ -80,11 +109,7 @@ def _guard(block, torch, counters):
             counters["already_disabled"] += 1
             return fn(*args, **kwargs)
         if (not _constant(args,torch) or not _constant(kwargs,torch)
-                or any(p.requires_grad for p in block.parameters())
-                or any(p.requires_grad for p in block.buffers())
-                or any(getattr(m, "_forward_pre_hooks", None) or not _passive(getattr(m, "_forward_hooks", None))
-                       or getattr(m, "_backward_hooks", None) or getattr(m, "_input_backward_hooks", None)
-                       or getattr(m, "_output_backward_hooks", None) for m in block.modules())):
+                or not _closed(block, getattr(getattr(torch, "nn", None), "Module", None))):
             counters["fallback"] += 1
             return fn(*args, **kwargs)
         counters["frozen"] += 1
