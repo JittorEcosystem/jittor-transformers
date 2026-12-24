@@ -89,3 +89,5 @@ Packed weight views live only inside the current context. Replacing a weight or 
 Use `paired_vision(encoder, packed_positions=True)` only for independent frozen encoders taking FP32 patches and int64 coordinate pairs and concatenating valid tokens in image order along axis zero. Both pixels and coordinates, including padding, must match across halves. The only output must be a two-dimensional last_hidden_state. There is no cross-batch cache.
 
 Opt into trim_padding=True in packed_positions mode only for encoders invariant to trailing (-1,-1) padding with square pooling given by config.pooling_kernel_size. A host read checks row-major coordinates and complete pooling blocks, removing only padding shared across all rows. Invalid grids retain the original length.
+
+Frozen-weight normalization checks live inputs, weights and shape once per call before launching the kernel. It does not cache tensors across calls.

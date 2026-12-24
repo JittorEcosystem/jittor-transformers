@@ -75,7 +75,7 @@ def test_scope_and_restore(monkeypatch):
     monkeypatch.setitem(sys.modules,"torch",torch)
     monkeypatch.setitem(sys.modules,"jittor",jt)
     monkeypatch.setitem(sys.modules,"jittor.compat.torch.publication",NS(namespace_owner=lambda t:jt))
-    monkeypatch.setattr(cuda,"frozen_rms",lambda *a,**kw:"fast")
+    monkeypatch.setattr(cuda,"_launch_rms",lambda *a,**kw:"fast")
     m=Independent()
     m.variance_epsilon=1e-6
     m.weight=Tensor()
@@ -240,3 +240,48 @@ def test_power_trainable_scale_keeps_weight_outside_kernel(monkeypatch):
     with pytest.raises(RuntimeError, match="fallback"):
         call(x)
     assert hits == dict(power=0, fallback=2, scale_gradient=1)
+
+
+def test_scoped_rms_checks_current_size_once_and_never_reuses_inputs():
+    class Tensor:
+        device = NS(type="cuda")
+        dtype = "fp32"
+        requires_grad = False
+        ndim = 2
+        reads = 0
+
+        def __init__(self, *shape):
+            self.shape = shape
+
+        def numel(self):
+            self.reads += 1
+            return self.size
+
+        def contiguous(self):
+            return self
+
+        def to(self, *_):
+            raise RuntimeError("original")
+
+    def code(shape, dtype, inputs, **kw):
+        assert shape == inputs[0].shape
+        assert dtype == "float32" and kw["backend"] == "cuda"
+        return NS(detach=lambda: inputs)
+
+    m = Independent()
+    m.variance_epsilon = 1e-6
+    hits = dict(scaled=0, fallback=0)
+    jt = NS(Var=Tensor, code=code)
+    call = cuda._wrap(m, "scaled", hits, torch, jt, False)
+    for n, d in [(3, 17), (1, 256), (5, 4096)]:
+        x = Tensor(n, d)
+        x.size = n*d
+        m.weight = Tensor(d)
+        assert call(x) == [x, m.weight]
+        assert x.reads == 1
+        x.size -= 1
+        with pytest.raises(RuntimeError, match="original"):
+            call(x)
+        with pytest.raises(ValueError, match="compatible"):
+            cuda.frozen_rms(x, m.weight, 1e-6, torch, jt)
+    assert hits == dict(scaled=3, fallback=3)

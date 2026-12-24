@@ -15,10 +15,17 @@ def frozen_rms(x, w, eps, torch, jt, *, offset=False, power=False):
             or (not unit and (tuple(w.shape) != (d,) or w.device != x.device
                               or w.dtype != torch.float32 or w.requires_grad))):
         raise ValueError("Expected compatible, frozen CUDA FP32 tensors")
+    return _launch_rms(x, w, eps, jt, x.shape, offset)
+
+
+def _launch_rms(x, w, eps, jt, shape, offset):
+    """Internal launch after direct or model-scoped validation in this call."""
+    unit = w is None
+    d = shape[-1]
     operands = [x.contiguous()]
     if not unit:
         operands.append(w.contiguous())
-    return jt.code(x.shape, 'float32', operands, backend='cuda', cuda_src=_source(
+    return jt.code(shape, 'float32', operands, backend='cuda', cuda_src=_source(
         int(d), eps, bool(unit), bool(offset), math.copysign(1., eps)
     )).detach()
 

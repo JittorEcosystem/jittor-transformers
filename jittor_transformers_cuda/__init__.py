@@ -8,7 +8,7 @@ from types import FunctionType, MethodType
 from ._decode import grouped_decode, short_attention
 from ._linear import linear_projections
 from ._blocks import frozen_blocks
-from ._kernel import frozen_rms
+from ._kernel import frozen_rms, _launch_rms
 
 
 # Reference functions are inspected, never executed. Match the running Python
@@ -111,7 +111,12 @@ def _wrap(module, kind, calls, torch, jt, train_scale):
             return fallback()
         if (getattr(module, "use_kernels", False) or not isinstance(x, jt.Var)
                 or x.requires_grad or x.dtype != torch.float32 or x.device.type != "cuda"
-                or x.ndim < 1 or not 0 < x.shape[-1] <= 16384 or not 0 < x.numel() < 2**31):
+                or x.ndim < 1):
+            return fallback()
+        shape = x.shape
+        width = shape[-1]
+        size = x.numel()
+        if not 0 < width <= 16384 or not 0 < size < 2**31 or size % width:
             return fallback()
         if kind != "scaled" and getattr(module, "_norm", None) != helper:
             return fallback()
@@ -125,7 +130,7 @@ def _wrap(module, kind, calls, torch, jt, train_scale):
             return fallback()
         w = getattr(module,"weight",None)
         if (not isinstance(w,jt.Var) or w.device != x.device
-                or w.dtype != x.dtype or tuple(w.shape) != (x.shape[-1],)):
+                or w.dtype != x.dtype or tuple(w.shape) != (width,)):
             return fallback()
         if w.requires_grad:
             if not train_scale or kind not in ("scaled", "power"):
@@ -140,7 +145,7 @@ def _wrap(module, kind, calls, torch, jt, train_scale):
             calls["scale_gradient"] += 1
             return w * value
         calls[kind] += 1
-        return frozen_rms(x,w,eps,torch,jt,offset=kind=="offset",power=kind=="power")
+        return _launch_rms(x, w, float(eps), jt, shape, kind == "offset")
     return run
 
 
