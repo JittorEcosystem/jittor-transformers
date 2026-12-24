@@ -21,7 +21,7 @@ def eligible(q, k, v, groups, scale, mask, torch):
             and all(a in (1, target) for a, target in zip(reversed(mask.shape), (n, n, h, b))))
 
 
-def short_attention(q, k, v, groups, scale, mask, torch, jt, repeat_kv):
+def short_attention(q, k, v, groups, scale, mask, torch, jt):
     """Caller validates frozen FP32 inputs and additive mask with eligible()."""
     b, h, n, d = q.shape
     scores = jt.code((b, h, n, n), "float32", [q.contiguous(), k.contiguous()],
@@ -49,11 +49,31 @@ CHECK(cudaGetLastError()==0);
     if mask is not None:
         scores = scores + mask
     weights = torch.nn.functional.softmax(scores, dim=-1, dtype=torch.float32)
-    return _apply_values(weights, v, groups, repeat_kv)
+    return _grouped_values(weights, v, jt), weights
 
 
-def _apply_values(weights, v, groups, repeat_kv):
-    # Keep each head as an independent product, as in eager attention.
-    # Merging the head and token axes can change FP32 accumulation order.
-    result = weights @ (v if groups == 1 else repeat_kv(v, groups))
-    return result.transpose(1, 2).contiguous(), weights
+def _grouped_values(weights, v, jt):
+    """Read each shared value head in place and write contiguous B,N,H,D."""
+    b, h, n, _ = weights.shape
+    d = v.shape[-1]
+    return jt.code((b, n, h, d), "float32", [weights.contiguous(), v.contiguous()],
+                   backend="cuda", cuda_src=r"""
+__global__ void values_by_head(const float *p,const float *v,float *out,int total,int h,int n,int d,int groups){
+ int i=blockIdx.x*blockDim.x+threadIdx.x;
+ if(i>=total)return;
+ int c=i%d, head=(i/d)%h, row=(i/d/h)%n, batch=i/d/h/n;
+ int a=((batch*h+head)*n+row)*n, z=((batch*h+head)/groups)*n*d+c;
+ float acc=0.f;
+ int span=n<=16 ? (n+3)/4 : n;
+ for(int start=0;start<n;start+=span){
+  float partial=0.f;
+  for(int k=start;k<n && k<start+span;++k)
+   partial=__fmaf_rn(p[a+k],v[z+k*d],partial);
+  acc=__fadd_rn(acc,partial);
+ }
+ out[i]=acc;
+}
+int h=in0->shape[1],n=in0->shape[2],d=in1->shape[3],total=out0->num;
+values_by_head<<<(total+127)/128,128>>>(in0_p,in1_p,out0_p,total,h,n,d,h/in1->shape[1]);
+CHECK(cudaGetLastError()==0);
+""").detach()

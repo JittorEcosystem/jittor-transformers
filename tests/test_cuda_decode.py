@@ -122,22 +122,69 @@ def test_value_product_preserves_head_axis(batch,kv,groups,tokens,width):
     rng=np.random.default_rng(17)
     weights=rng.normal(size=(batch,kv*groups,tokens,tokens)).astype('f')
     v=rng.normal(size=(batch,kv,tokens,width)).astype('f')
-    calls=[]
-    def repeat(x,n):
-        calls.append(n)
-        return np.repeat(x,n,axis=1)
-    class Result(np.ndarray):
-        def transpose(self,i,j):
-            return self.swapaxes(i,j)
+    class Input:
+        def __init__(self, data):
+            self.data, self.shape = data, data.shape
+
         def contiguous(self):
-            return np.ascontiguousarray(self)
-    class Weights:
-        def __matmul__(self,values):
-            assert values.shape==(batch,kv*groups,tokens,width)
-            return (weights@values).view(Result)
-    obj=Weights()
-    actual,unchanged=d._short._apply_values(obj,v,groups,repeat)
-    assert unchanged is obj
-    assert calls==([] if groups==1 else [groups])
-    assert actual.flags.c_contiguous
-    np.testing.assert_array_equal(actual,(weights@np.repeat(v,groups,axis=1)).swapaxes(1,2))
+            return self.data
+
+    class Stub:
+        @staticmethod
+        def code(shape, dtype, inputs, backend, cuda_src):
+            assert shape == (batch, tokens, kv * groups, width)
+            assert backend == "cuda" and dtype == "float32"
+            assert inputs[0] is weights and inputs[1] is v
+            assert "values_by_head" in cuda_src
+            return NS(detach=lambda: shape)
+
+    assert d._short._grouped_values(Input(weights), Input(v), Stub) == (
+        batch, tokens, kv * groups, width
+    )
+
+
+def test_value_indexing_host_replay(tmp_path):
+    """Compile the actual scalar indexing body on CPU, without a CUDA runtime."""
+    import ctypes
+    import inspect
+    import shutil
+    import subprocess
+
+    compiler = shutil.which("g++")
+    if not compiler:
+        pytest.skip("host replay requires g++")
+    source = inspect.getsource(d._short._grouped_values)
+    kernel = source.split("__global__ void ")[1].split("int h=in0")[0]
+    code = """
+#include <cmath>
+#define __fmaf_rn std::fma
+#define __fadd_rn(a,b) ((a)+(b))
+struct Index { int x; };
+static Index blockIdx{0}, blockDim{128}, threadIdx{0};
+extern "C" void """ + kernel + """
+extern "C" void replay(float *p,float *v,float *out,int total,int h,int n,int d,int groups){
+ for(int i=0;i<total+127;++i){
+  blockIdx.x=i/128;
+  threadIdx.x=i%128;
+  values_by_head(p,v,out,total,h,n,d,groups);
+ }
+}
+"""
+    lib = tmp_path / "values.so"
+    subprocess.run([compiler, "-std=c++11", "-x", "c++", "-", "-shared", "-fPIC",
+                    "-o", str(lib)], input=code, text=True, check=True)
+    replay = ctypes.CDLL(str(lib)).replay
+    replay.argtypes = [np.ctypeslib.ndpointer(dtype=np.float32, flags="C_CONTIGUOUS")]*3 + [ctypes.c_int]*5
+    replay.restype = None
+    rng = np.random.default_rng(43)
+    for b, kv, g, n, width in [(1,3,1,1,4),(3,2,3,7,20),(2,1,8,9,256),
+                                (2,2,2,16,60),(1,2,3,17,64),(1,1,2,64,512)]:
+        w = rng.random((b,kv*g,n,n)).astype("f")
+        w /= w.sum(-1,keepdims=True)
+        v = rng.normal(size=(b,kv,n,width)).astype("f")
+        expected = (w.astype("d") @ np.repeat(v.astype("d"),g,axis=1)).swapaxes(1,2)
+        buf = np.full(expected.size+127,np.nan,dtype="f")
+        replay(w,v,buf,expected.size,kv*g,n,width,g)
+        assert np.isnan(buf[expected.size:]).all()
+        np.testing.assert_allclose(buf[:expected.size].reshape(expected.shape),expected,
+                                   atol=1e-5,rtol=1e-4)
