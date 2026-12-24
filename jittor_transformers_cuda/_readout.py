@@ -1,19 +1,21 @@
 """First-order training with a frozen CUDA readout and dynamic input dimensions."""
 
 
-def readout_gradient(gradient, weight, torch, *, grouped=False):
+def readout_gradient(gradient, weight, torch, *, grouped_bmm=None):
     batch, length, vocab = gradient.shape
     # A strided, per-example forward uses a shared weight across the batch.
     # Preserve the same row grouping in its input gradient. Expanding the
     # weight creates a zero-stride view, not a copy for each example.
-    if grouped:
-        matrix = gradient.contiguous()
-        right = weight.unsqueeze(0).expand(batch, vocab, weight.shape[-1])
+    if grouped_bmm is not None:
+        # The CUDA batched operator can consume a zero batch stride on 4-D
+        # matrices, whereas the 3-D wrapper materializes expanded weights.
+        matrix = gradient.contiguous().reshape(1, batch, length, vocab)
+        right = weight.reshape(1, 1, vocab, -1).expand(1, batch, vocab, weight.shape[-1])
     else:
         matrix = gradient.reshape(1, batch * length, vocab).contiguous()
         right = weight.unsqueeze(0)
     matrix.sync()
-    result = torch.bmm(matrix, right)
+    result = (torch.bmm if grouped_bmm is None else grouped_bmm)(matrix, right)
     result.sync()
     return result.reshape(batch, length, weight.shape[-1])
 
@@ -42,7 +44,7 @@ def project_batch(x,weight,jt):
     return jt.nn.bmm_transpose(x.reshape(1,b,n,d),matrices).reshape(b,n,v)
 
 
-def operation(torch, batched=None, *, grouped_counts=None):
+def operation(torch, batched=None, *, grouped_counts=None, grouped_bmm=None):
     class Frozen(torch.autograd.Function):
         @staticmethod
         def forward(ctx, x, weight):
@@ -54,7 +56,7 @@ def operation(torch, batched=None, *, grouped_counts=None):
         @staticmethod
         def backward(ctx, gradient):
             weight, = ctx.saved_tensors
-            result = readout_gradient(gradient, weight, torch, grouped=grouped_counts is not None)
+            result = readout_gradient(gradient, weight, torch, grouped_bmm=grouped_bmm)
             if grouped_counts is not None:
                 grouped_counts["batch_backward"] = grouped_counts.get("batch_backward", 0) + 1
             return result, None

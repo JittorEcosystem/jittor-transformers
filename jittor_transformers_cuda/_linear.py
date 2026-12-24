@@ -44,7 +44,7 @@ def _wrap(layer,mode,torch,jt,counts):
     old=layer.forward
     weight=layer.weight
     project=operation(torch,lambda x,w:project_rows(x,w,jt)) if mode=="readout" else None
-    grouped=operation(torch,lambda x,w:project_batch(x,w,jt),grouped_counts=counts) if mode=="readout" else None
+    grouped=operation(torch,lambda x,w:project_batch(x,w,jt),grouped_counts=counts,grouped_bmm=jt.nn.bmm) if mode=="readout" else None
     @wraps(old)
     def forward(*args,**kw):
         nonlocal cached

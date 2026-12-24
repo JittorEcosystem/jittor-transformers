@@ -91,15 +91,15 @@ def test_readout_backward_layout(b,n,d,v,grouped):
             return np.broadcast_to(self,shape)
 
     def product(left,right):
-        assert left.shape == ((b,n,v) if grouped else (1,b*n,v))
-        assert right.shape == ((b,v,d) if grouped else (1,v,d))
+        assert left.shape == ((1,b,n,v) if grouped else (1,b*n,v))
+        assert right.shape == ((1,b,v,d) if grouped else (1,v,d))
         assert np.shares_memory(right,weight)
         if grouped:
-            assert right.strides[0]==0
+            assert right.strides[1]==0
         return left@right
 
     rng=np.random.default_rng(4)
     g=rng.integers(-3,4,(b,n,2*v)).astype("f")[:,:,::2].view(Tensor)
     weight=rng.integers(-3,4,(v,d)).astype("f").view(Tensor)
-    out=readout_gradient(g,weight,NS(bmm=product),grouped=grouped)
+    out=readout_gradient(g,weight,NS(bmm=product),grouped_bmm=product if grouped else None)
     np.testing.assert_array_equal(out,g@weight)
