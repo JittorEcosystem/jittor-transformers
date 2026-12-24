@@ -138,7 +138,7 @@ def _install(m, torch, jt, stats, *, packed=False):
 
 
 @contextmanager
-def frozen_gates(model, *, packed=False):
+def _gates(model, *, packed=False, claimed=None):
     """For immutable, uninstrumented module trees, without autocast or global hooks."""
     import torch
     import jittor as jt
@@ -154,6 +154,8 @@ def frozen_gates(model, *, packed=False):
             if fn is not None:
                 m.forward=fn
                 installed.append((m,fn))
+                if claimed is not None:
+                    claimed.update((id(m.gate_proj), id(m.up_proj)))
         stats["installed"]=len(installed)
         yield stats
     finally:
@@ -165,3 +167,24 @@ def frozen_gates(model, *, packed=False):
                 conflict=True
         if conflict:
             raise RuntimeError("Gate owner changed")
+
+@contextmanager
+def frozen_gates(model, *, packed=False):
+    """Frozen gate optimization for immutable uninstrumented module trees."""
+    with _gates(model, packed=packed) as counts:
+        yield counts
+
+
+@contextmanager
+def packed_expansions(model, *, readout=False):
+    """Pack recognized gates, then cover other eligible projections once.
+
+    Only the gate and up maps of a successfully installed gate are reserved.
+    Keep ordinary fallback for any aliased use of these two linear modules.
+    Requires an immutable, single-owner tree without autocast or global hooks.
+    """
+    from ._linear import _projections
+    claimed = set()
+    with _gates(model, packed=True, claimed=claimed) as gates:
+        with _projections(model, expansions=True, readout=readout, claimed=claimed) as projections:
+            yield gates, projections

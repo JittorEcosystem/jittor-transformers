@@ -97,7 +97,7 @@ def _wrap(layer,mode,torch,jt,counts):
 
 
 @contextmanager
-def linear_projections(model, *, expansions=False, readout=False):
+def _projections(model, *, expansions=False, readout=False, claimed=()):
     """Single-owner, first-order FP32 opt-in. Frozen weights only."""
     import torch
     import jittor as jt
@@ -127,6 +127,8 @@ def linear_projections(model, *, expansions=False, readout=False):
     installed=[]
     try:
         for layer,mode in plan.values():
+            if id(layer) in claimed:
+                continue
             fn=_wrap(layer,mode,torch,jt,counts)
             layer.forward=fn
             installed.append((layer,fn))
@@ -140,3 +142,9 @@ def linear_projections(model, *, expansions=False, readout=False):
                 changed=True
         if changed:
             raise RuntimeError("Projection owner changed")
+
+@contextmanager
+def linear_projections(model, *, expansions=False, readout=False):
+    """Single-owner, first-order FP32 opt-in. Frozen weights only."""
+    with _projections(model, expansions=expansions, readout=readout) as counts:
+        yield counts
