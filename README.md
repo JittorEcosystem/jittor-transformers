@@ -79,3 +79,5 @@ docs/                 面向使用者与维护者的文档
 frozen_gates(model) 可选合并冻结前馈层的 SiLU 或 tanh GELU 与逐元素门控乘法。只用于静态、无全局钩子、无自动混合精度的 CUDA FP32 模块。要求标准的 gate_proj、up_proj、down_proj 和 act_fn 公式。输入或权重需要梯度时保留原路径。
 
 显式启用 linear_projections 的 readout 后，冻结无偏置 CUDA FP32 输出层将批次和序列合并为行，按一个共享权重做批量矩阵乘法。样本间有间隔的行视图仍走原分组路径。一阶输入梯度算法不变。实际数值与耗时须按设备与布局验证。
+
+对已匹配的冻结门控层，frozen_gates(model, packed=True) 让两个同形投影共享一个连续的输入视图，再融合激活与逐元素乘法。packed_pairs 记录投影对数。仅限权重冻结、无偏置、结构不变的 CUDA FP32 模块，禁用自动混合精度与全局钩子。不要同时安装其他投影改写。
