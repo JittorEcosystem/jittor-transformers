@@ -85,3 +85,5 @@ frozen_gates(model) 可选合并冻结前馈层的 SiLU 或 tanh GELU 与逐元�
 对已匹配的冻结门控层，frozen_gates(model, packed=True) 让两个同形投影共享一个连续的输入视图，再融合激活与逐元素乘法。packed_pairs 记录投影对数。仅限权重冻结、无偏置、结构不变的 CUDA FP32 模块，禁用自动混合精度与全局钩子。不要同时安装其他投影改写。
 
 packed=True 的权重视图仅在当前上下文中使用。权重对象替换或任一逻辑写入版本变化后，调用原始前向，重新进入上下文时再创建视图。
+
+对以 FP32 图块和 int64 二维坐标为输入、按图像顺序沿第零维拼接有效词元的编码器，可使用 `paired_vision(encoder, packed_positions=True)`。仍须满足上述冻结和独立性约束。像素与坐标均须前后两半相等，含补齐位置。输出必须只有二维 last_hidden_state。不会跨批缓存。

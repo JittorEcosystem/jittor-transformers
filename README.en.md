@@ -85,3 +85,5 @@ Frozen expansions reuse a weight view within one scope while the version, shape 
 For matched frozen gates, frozen_gates(model, packed=True) shares one contiguous input view between equal-shaped projections before fusing activation and multiplication. The packed_pairs counter records projection pairs. Use only for immutable bias-free frozen CUDA FP32 modules without autocast or global hooks. Do not install another expansion rewrite concurrently.
 
 Packed weight views live only inside the current context. Replacing a weight or changing its logical write version invokes the original forward. Re-enter the context to prepare new views.
+
+Use `paired_vision(encoder, packed_positions=True)` only for independent frozen encoders taking FP32 patches and int64 coordinate pairs and concatenating valid tokens in image order along axis zero. Both pixels and coordinates, including padding, must match across halves. The only output must be a two-dimensional last_hidden_state. There is no cross-batch cache.

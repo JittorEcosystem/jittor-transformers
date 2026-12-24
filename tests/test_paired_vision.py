@@ -48,3 +48,33 @@ def test_group_order_and_fallback(pairs,change):
     assert encoder.batch==(pairs if change=="none" else len(x))
     assert stats["images_saved"]==(pairs if change=="none" else 0)
     np.testing.assert_array_equal(y.last_hidden_state,x+1)
+
+
+@pytest.mark.parametrize("pairs",[1,3,5])
+@pytest.mark.parametrize("change",["none","coordinate","pixel","param","dtype","odd","extra","dropout","hook"])
+def test_packed_coordinate_reuse(pairs,change):
+    class Packed(Encoder):
+        def forward(self,pixel_values,pixel_position_ids,**kwargs):
+            self.batch=len(pixel_values)
+            return Output(pixel_values[pixel_position_ids[:,:,0]>=0])
+    t=NS(Tensor=X,float32=np.float32,int64=np.int64,no_grad=nullcontext,
+         cat=lambda xs,dim:np.concatenate(xs,axis=dim))
+    e=Packed()
+    e.param=NS(requires_grad=change=="param")
+    x=np.arange(pairs*24,dtype='f').reshape(pairs,6,4)
+    xy=np.zeros((pairs,6,2),dtype=np.int64)
+    for i in range(pairs):xy[i,i+1:]=-1
+    x,xy=[np.concatenate((v,v)).view(X) for v in (x,xy)]
+    if change=="odd":x,xy=x[:-1],xy[:-1]
+    if change=="coordinate":xy[-1,0,1]+=1
+    if change=="pixel":x[-1,0,0]+=1
+    if change=="dtype":xy=xy.astype(np.int32)
+    if change=="dropout":e.p=.1
+    if change=="hook":e._forward_hooks={1:object()}
+    stats=dict(calls=0,images_saved=0,fallback=0)
+    y=_wrap(e,t,stats,packed_positions=True)(pixel_values=x,pixel_position_ids=xy,
+        return_dict=True,output_hidden_states=change=="extra")
+    assert e.batch==(pairs if change=="none" else len(x))
+    assert stats["images_saved"]==(pairs if change=="none" else 0)
+    np.testing.assert_array_equal(y.last_hidden_state,x[xy[:,:,0]>=0])
+    assert y["last_hidden_state"] is y.last_hidden_state
