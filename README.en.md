@@ -81,3 +81,5 @@ frozen_gates(model) optionally fuses SiLU or tanh GELU with pointwise multiplica
 With readout enabled in linear_projections, a frozen bias-free CUDA FP32 output layer packs batch and sequence rows into one batched product with a shared weight. Row views with gaps between examples retain the grouped path. The first-order input gradient is unchanged. Validate performance and numerics for each device and layout.
 
 For matched frozen gates, frozen_gates(model, packed=True) shares one contiguous input view between equal-shaped projections before fusing activation and multiplication. The packed_pairs counter records projection pairs. Use only for immutable bias-free frozen CUDA FP32 modules without autocast or global hooks. Do not install another expansion rewrite concurrently.
+
+Packed weight views live only inside the current context. Replacing a weight or changing its logical write version invokes the original forward. Re-enter the context to prepare new views.

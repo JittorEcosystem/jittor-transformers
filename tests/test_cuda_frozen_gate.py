@@ -84,6 +84,7 @@ def test_gate_semantics_and_fallback():
 def test_packed_pair_reuses_rows_and_preserves_observers():
     import numpy as np
     class X(np.ndarray):
+        _version=0
         requires_grad=False
         device=NS(type="cuda")
         def contiguous(self):return self
@@ -101,7 +102,7 @@ def test_packed_pair_reuses_rows_and_preserves_observers():
     def mul(x,w):
         seen.append(x)
         return x@w.swapaxes(-1,-2)
-    jt=NS(Var=X,nn=NS(bmm_transpose=mul),code=lambda shape,dtype,args,**kw:args[0]*args[1])
+    jt=NS(Var=X,nn=NS(bmm_transpose=mul),code=lambda shape,dtype,args,**kw:(args[0]*args[1]).reshape(shape))
     stats=dict(silu=0,fallback=0,packed_pairs=0)
     run=_install(m,t,jt,stats,packed=True)
     x=data((2,5,3))
@@ -112,4 +113,10 @@ def test_packed_pair_reuses_rows_and_preserves_observers():
     m.up_proj._forward_hooks={}
     x.requires_grad=True
     np.testing.assert_array_equal(run(x),x*x)
-    assert stats==dict(silu=1,fallback=2,packed_pairs=1)
+    x.requires_grad=False
+    m.gate_proj.weight._version+=1
+    np.testing.assert_array_equal(run(x),x*x)
+    m.gate_proj.weight=data((7,3))
+    np.testing.assert_array_equal(run(x),x*x)
+    assert stats==dict(silu=1,fallback=4,packed_pairs=1)
+    assert len(seen)==2
