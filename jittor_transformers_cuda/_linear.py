@@ -158,3 +158,55 @@ def linear_projections(model, *, expansions=False, nonexpanding=False, readout=F
     """Single-owner, first-order FP32 opt-in. Frozen weights only."""
     with _projections(model, expansions=expansions, nonexpanding=nonexpanding, readout=readout) as counts:
         yield counts
+
+
+@contextmanager
+def projection_microbatches(backbone, rows, *, independent=False):
+    """Keep plain frozen linear calls at their original leading batch size.
+
+    Opt in only for a pure, batch-independent text backbone. A caller must
+    still check the combined forward against the original microbatch.
+    """
+    import torch
+    if independent is not True or type(rows) is not int or rows < 1:
+        raise ValueError("Declare independent rows and a positive microbatch size")
+    if torch.is_grad_enabled():
+        raise ValueError("Projection microbatches require no_grad")
+    installed = []
+    stats = dict(split=0, ordinary=0)
+
+    def wrap(layer, fn):
+        weight = layer.weight
+        @wraps(fn)
+        def run(x, *args, **kw):
+            if (args or kw or torch.is_grad_enabled() or not isinstance(x, torch.Tensor)
+                    or x.ndim != 3 or x.shape[0] <= rows or x.shape[0] % rows
+                    or x.requires_grad or layer.weight is not weight
+                    or weight.requires_grad or layer.bias is not None):
+                stats["ordinary"] += 1
+                return fn(x, *args, **kw)
+            stats["split"] += 1
+            return torch.cat([fn(x[i:i+rows].contiguous())
+                              for i in range(0, x.shape[0], rows)], dim=0)
+        return run
+
+    try:
+        for layer in backbone.modules():
+            if (type(layer) is torch.nn.Linear and layer.bias is None
+                    and not layer.weight.requires_grad):
+                old = vars(layer).get("forward")
+                fn = wrap(layer, layer.forward)
+                installed.append((layer, old, fn))
+                layer.forward = fn
+        yield stats
+    finally:
+        changed = False
+        for layer, old, fn in reversed(installed):
+            if vars(layer).get("forward") is not fn:
+                changed = True
+            elif old is None:
+                delattr(layer, "forward")
+            else:
+                layer.forward = old
+        if changed:
+            raise RuntimeError("Microbatch projection owner changed")

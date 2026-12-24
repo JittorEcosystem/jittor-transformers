@@ -234,3 +234,4 @@ from ._grid import fractional_grids
 from ._vision import paired_vision
 
 from ._gate import frozen_gates, packed_expansions
+from ._linear import projection_microbatches
