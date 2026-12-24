@@ -99,3 +99,26 @@ def test_coordinate_default_result_type(config,options,hit):
     x=np.ones((2,3,7),np.float32).view(X)
     xy=np.zeros((2,3,2),np.int64).view(X)
     assert _eligible(e,x,xy,options,t,packed_positions=True) is hit
+
+
+@pytest.mark.parametrize("side,shapes",[(3,[(6,9),(9,6),(3,3)]),(2,[(4,4),(8,4)]),(4,[(4,8)])])
+def test_valid_grid_prefix(side,shapes):
+    from jittor_transformers_cuda._vision import _grid_prefix
+    length=side*side*10
+    rows=np.full((len(shapes),length,2),-1,dtype=np.int64)
+    for row,(h,w) in zip(rows,shapes):
+        row[:h*w]=[(x,y) for y in range(h) for x in range(w)]
+    assert _grid_prefix(rows,side)==max(h*w for h,w in shapes)
+    for change in ("axis","gap","partial","extra","negative","duplicate","empty"):
+        bad=rows.copy()
+        if change=="axis":bad=bad[:,:,::-1]
+        if change=="gap":bad[0,1]=-1
+        if change=="partial":bad[0,1,1]=-1
+        if change=="extra":bad[0,-1]=[1,3]
+        if change=="negative":bad[0,-1]=-2
+        if change=="duplicate":bad[0,1]=bad[0,0]
+        if change=="empty":bad[0]=-1
+        assert _grid_prefix(bad,side) is None
+    assert _grid_prefix(rows[:,:-1],side) is None
+    assert _grid_prefix(rows,None) is None
+    assert _grid_prefix(rows.astype(np.float32),side) is None
