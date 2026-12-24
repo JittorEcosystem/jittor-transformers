@@ -97,7 +97,7 @@ def _wrap(layer,mode,torch,jt,counts):
 
 
 @contextmanager
-def _projections(model, *, expansions=False, readout=False, claimed=()):
+def _projections(model, *, expansions=False, nonexpanding=False, readout=False, claimed=()):
     """Single-owner, first-order FP32 opt-in. Frozen weights only."""
     import torch
     import jittor as jt
@@ -106,7 +106,9 @@ def _projections(model, *, expansions=False, readout=False, claimed=()):
         raise RuntimeError("Requires the Jittor torch namespace")
     counts=dict(wide=0,single=0,expansion=0,readout=0,fallback=0)
     plan={}
-    if expansions or readout:
+    if type(nonexpanding) is not bool:
+        raise TypeError("nonexpanding must be boolean")
+    if expansions or readout or nonexpanding:
         get_head=getattr(model,"get_output_embeddings",None)
         head=get_head() if callable(get_head) else None
     if expansions:
@@ -121,6 +123,14 @@ def _projections(model, *, expansions=False, readout=False, claimed=()):
         for m in model.modules():
             if id(m) not in plan and _wide(m,torch,head):
                 plan[id(m)]=(m,"wide")
+    if nonexpanding:
+        counts.update(square=0, contract=0)
+        for m in model.modules():
+            if m is head or not _plain(m,torch):
+                continue
+            n,d = m.weight.shape
+            if 0 < n <= d:
+                plan[id(m)] = (m,"square" if n == d else "contract")
     if readout:
         if _plain(head,torch):
             plan[id(head)]=(head,"readout")
@@ -144,7 +154,7 @@ def _projections(model, *, expansions=False, readout=False, claimed=()):
             raise RuntimeError("Projection owner changed")
 
 @contextmanager
-def linear_projections(model, *, expansions=False, readout=False):
+def linear_projections(model, *, expansions=False, nonexpanding=False, readout=False):
     """Single-owner, first-order FP32 opt-in. Frozen weights only."""
-    with _projections(model, expansions=expansions, readout=readout) as counts:
+    with _projections(model, expansions=expansions, nonexpanding=nonexpanding, readout=readout) as counts:
         yield counts

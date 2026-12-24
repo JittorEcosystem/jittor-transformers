@@ -129,3 +129,24 @@ def test_view_refresh_without_caching_inputs():
     fn(x)
     assert seen[3][1] is not seen[4][1]
     assert stats["view_reuse"]==1 and stats["view_builds"]==2
+
+
+def test_nonexpanding_scope(monkeypatch):
+    import sys
+    from jittor_transformers_cuda._linear import linear_projections
+    jt=NS(Var=T)
+    for name,module in [("torch",torch),("jittor",jt),("jittor.compat.torch.publication",NS(namespace_owner=lambda _:jt))]:
+        monkeypatch.setitem(sys.modules,name,module)
+    layers=[Linear(n,37) for n in (37,23,41,31,13,17)]
+    layers[3].bias=object()
+    layers[4].weight.requires_grad=True
+    model=NS(modules=lambda:iter(layers),get_output_embeddings=lambda:layers[-1])
+    with linear_projections(model):
+        assert not any("forward" in vars(m) for m in layers)
+    with linear_projections(model,nonexpanding=True) as counts:
+        assert ["forward" in vars(m) for m in layers]==[True,True,False,False,False,False]
+        x=T((3,31,37))
+        x.requires_grad=True
+        assert layers[1].forward(x)=="original"
+        assert counts["fallback"]==1
+    assert not any("forward" in vars(m) for m in layers)
