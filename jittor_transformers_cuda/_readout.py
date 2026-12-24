@@ -19,6 +19,14 @@ def batch_view(x, weight):
     return stride[0]>n*d and stride[1]==d and stride[2]==1
 
 
+def project_rows(x, weight, jt):
+    """One shared frozen projection over the packed batch and token axes."""
+    batch, length, width = x.shape
+    rows = x.reshape(1, batch * length, width)
+    matrix = weight.reshape(1, weight.shape[0], width)
+    return jt.nn.bmm_transpose(rows, matrix).reshape(batch, length, weight.shape[0])
+
+
 def project_batch(x,weight,jt):
     b,n,d=x.shape
     v=weight.shape[0]

@@ -1,7 +1,7 @@
 """Explicit transformer projection alternatives. No benchmark tables."""
 from contextlib import contextmanager
 from functools import wraps
-from ._readout import operation, batch_view, project_batch
+from ._readout import operation, batch_view, project_batch, project_rows
 
 
 def _plain(layer,torch):
@@ -28,7 +28,7 @@ def _expansions(parent,torch):
 def _wrap(layer,mode,torch,jt,counts):
     old=layer.forward
     weight=layer.weight
-    project=operation(torch) if mode=="readout" else None
+    project=operation(torch,lambda x,w:project_rows(x,w,jt)) if mode=="readout" else None
     grouped=operation(torch,lambda x,w:project_batch(x,w,jt)) if mode=="readout" else None
     @wraps(old)
     def forward(*args,**kw):
@@ -57,10 +57,11 @@ def _wrap(layer,mode,torch,jt,counts):
             return project_batch(x,weight,jt)
         x=x.contiguous()
         if mode=="readout":
+            counts["packed_rows"]=counts.get("packed_rows",0)+1
             x.sync()
             if x.requires_grad:
                 return project(x,weight)
-            return torch.nn.functional.linear(x.reshape(-1,d),weight).reshape(b,n,-1)
+            return project_rows(x,weight,jt)
         return jt.nn.bmm_transpose(x.reshape(1,b*n,d),weight.unsqueeze(0)).reshape(b,n,-1)
     return forward
 

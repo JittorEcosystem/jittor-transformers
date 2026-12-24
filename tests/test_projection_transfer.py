@@ -55,3 +55,16 @@ def test_batch_view_projection():
         assert y.strides[1]==0 and np.shares_memory(y,w)
         return x@y.swapaxes(-1,-2)
     np.testing.assert_array_equal(project_batch(x,w,NS(nn=NS(bmm_transpose=product))),x@w.T)
+
+
+@pytest.mark.parametrize("b,n,d,v", [(1,31,64,513), (3,63,37,129), (5,257,9,17)])
+def test_packed_readout_preserves_rows(b,n,d,v):
+    from types import SimpleNamespace as NS
+    import numpy as np
+    from jittor_transformers_cuda._readout import project_rows
+    x = np.arange(b*n*d, dtype=np.float32).reshape(b,n,d) % 7
+    w = np.arange(v*d, dtype=np.float32).reshape(v,d) % 5
+    def product(a, weight):
+        assert a.shape == (1,b*n,d) and weight.shape == (1,v,d)
+        return a @ weight.swapaxes(-1,-2)
+    np.testing.assert_array_equal(project_rows(x,w,NS(nn=NS(bmm_transpose=product))), x @ w.T)

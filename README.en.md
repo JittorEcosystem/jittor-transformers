@@ -77,3 +77,5 @@ Frozen power normalization with scaling explicitly disabled uses a single input 
 With readout enabled, row-packed slices with gaps between examples use a batched projection with shared weights. The batch_view counter records these calls. Contiguous inputs keep the flat path. The batched path can cost more while reducing numerical drift.
 
 frozen_gates(model) optionally fuses SiLU or tanh GELU with pointwise multiplication on frozen CUDA FP32 feed-forward layers. Requires an immutable tree, no global hooks or autocast, and the standard gate_proj, up_proj, down_proj and act_fn formula. Live inputs or weights keep the original path.
+
+With readout enabled in linear_projections, a frozen bias-free CUDA FP32 output layer packs batch and sequence rows into one batched product with a shared weight. Row views with gaps between examples retain the grouped path. The first-order input gradient is unchanged. Validate performance and numerics for each device and layout.
