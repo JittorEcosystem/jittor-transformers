@@ -64,3 +64,7 @@ python tools/bench_cuda.py report --reference "$WORK/torch" \
 每项结论绑定实际模型配置、dtype、设备和执行模式。后续解码、KV cache、Trainer、保存/恢复、混合精度、分布式、峰值显存和其它芯片分别验收。训练采用[分层数值验收](training-quality.md)，同时要求同状态完整计算、独立优化器和独立任务质量通过；自由参数轨迹保留用于归因。性能结果写入 issue/PR，原始日志与数据留在仓外。
 
 历史测速表可在[固定提交](https://github.com/JittorEcosystem/jittor-transformers/blob/58a834f1c3590f84a33beb98fe80a480e6640b2d/docs/benchmarks.md)查看，其中包含不同的图策略。选择编译实验时另建输出目录，并记录具体模式：`--torch-compile default --no-cuda-graphs` 可用于原生 PyTorch 编译对照；`--compile` 与 `--torch-compile reduce-overhead` 属于显式重放模式，工具拒绝将其与 `--no-cuda-graphs` 组合。不同执行模式分别报告。
+
+## 冻结输入的归一化缩放梯度
+
+使用 `frozen_norms(..., train_scale=True)` 时，已匹配的 scaled 或 power 公式可在冻结输入上训练缩放权重。仅在 CUDA FP32 且关闭自动混合精度和 TF32 时，反向用全 1 行向量乘逐元素乘积矩阵，计算每列的和。此路径减少广播归约的重复运行差异，不保证跨设备逐位一致。`scale_dot` 记录实际执行次数，反向时精度条件变化则用普通求和并计入 `scale_sum`。输入需要梯度时，沿用模型原实现。

@@ -102,6 +102,7 @@ def test_scope_and_restore(monkeypatch):
     monkeypatch.setattr(torch,"ones_like",lambda w:unit,raising=False)
     monkeypatch.setattr(Tensor,"__mul__",lambda w,y:(w,y),raising=False)
     monkeypatch.setattr(cuda,"frozen_rms",lambda x,w,*a:w)
+    monkeypatch.setattr(torch,"is_grad_enabled",lambda:False,raising=False)
     with cuda.frozen_norms(m,formulas=("scaled",),train_scale=True) as stats:
         m.weight.requires_grad=True
         assert m.forward(x)==(m.weight,unit)
@@ -229,6 +230,7 @@ def test_power_trainable_scale_keeps_weight_outside_kernel(monkeypatch):
     mod.weight = Input()
     mod.weight.shape = (257,)
     mod.weight.requires_grad = True
+    monkeypatch.setattr(torch,"is_grad_enabled",lambda:False,raising=False)
     hits = dict(power=0, fallback=0, scale_gradient=0)
     monkeypatch.setattr(cuda, "frozen_rms", lambda x,w,*a,**kw: (w,kw))
     x = Input()
@@ -285,3 +287,42 @@ def test_scoped_rms_checks_current_size_once_and_never_reuses_inputs():
         with pytest.raises(ValueError, match="compatible"):
             cuda.frozen_rms(x, m.weight, 1e-6, torch, jt)
     assert hits == dict(scaled=3, fallback=3)
+
+
+@pytest.mark.parametrize("shape", [(7,), (3, 31, 17), (1, 128, 63), (5, 33, 64)])
+@pytest.mark.parametrize("first", [False, True])
+def test_trainable_scale_dot(shape, first, monkeypatch):
+    t = pytest.importorskip("torch")
+    monkeypatch.setattr(cuda, "_strict_scale_math", lambda _: True)
+    gen = t.Generator().manual_seed(117)
+    x = t.randn(*shape, generator=gen)
+    dy = t.randn(*shape, generator=gen)
+    w = t.randn(shape[-1], generator=gen, requires_grad=True)
+    calls = dict(scale_dot=0, scale_sum=0)
+    y = cuda._scale(x, w, t, calls, weight_first=first)
+    assert t.equal(y, x * w)
+    y.backward(dy)
+    t.testing.assert_close(w.grad, (x * dy).reshape(-1, shape[-1]).sum(0),
+                           atol=1e-5, rtol=1e-4)
+    assert calls == dict(scale_dot=1, scale_sum=0)
+    w.grad = None
+    result = cuda._scale(x, w, t, calls)
+    monkeypatch.setattr(cuda, "_strict_scale_math", lambda _: False)
+    result.backward(dy)
+    assert calls == dict(scale_dot=1, scale_sum=1)
+    assert t.equal(w.grad, (x * dy).reshape(-1, shape[-1]).sum(0))
+
+
+def test_scale_math_flags_and_unfrozen_input():
+    t = pytest.importorskip("torch")
+    for tf32, amp in [(True, False), (False, True), (True, True), (False, False)]:
+        api = NS(backends=NS(cuda=NS(matmul=NS(allow_tf32=tf32))),
+                 is_autocast_enabled=lambda: amp)
+        assert cuda._strict_scale_math(api) == (not tf32 and not amp)
+    x = t.ones((4, 7), requires_grad=True)
+    weight = t.ones(7, requires_grad=True)
+    calls = dict(scale_dot=0, scale_sum=0)
+    cuda._scale(x, weight, t, calls).sum().backward()
+    assert t.equal(x.grad, t.ones_like(x))
+    assert t.equal(weight.grad, 4 * t.ones_like(weight))
+    assert calls == dict(scale_dot=0, scale_sum=0)

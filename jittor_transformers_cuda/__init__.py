@@ -112,6 +112,44 @@ def _formula(module, torch):
     return None
 
 
+def _strict_scale_math(torch):
+    return (torch.backends.cuda.matmul.allow_tf32 is False
+            and not torch.is_autocast_enabled())
+
+
+def _scale(value, weight, torch, calls, *, weight_first=False):
+    """Reduce the gradient of a trainable scale over frozen FP32 rows."""
+    def multiply(x, w):
+        return w * x if weight_first else x * w
+
+    if (not torch.is_grad_enabled() or value.requires_grad
+            or value.dtype != torch.float32 or not _strict_scale_math(torch)):
+        return multiply(value, weight)
+
+    class FrozenScale(torch.autograd.Function):
+        @staticmethod
+        def forward(ctx, x, w):
+            ctx.save_for_backward(x)
+            return multiply(x, w)
+
+        @staticmethod
+        def backward(ctx, dy):
+            x, = ctx.saved_tensors
+            width = x.shape[-1]
+            rows = (x * dy).reshape(-1, width)
+            if dy.dtype != torch.float32 or not _strict_scale_math(torch):
+                calls["scale_sum"] += 1
+                return None, rows.sum(dim=0)
+            # Avoid the parallel broadcast reduction for the scale parameter.
+            # The column sum is a row of ones times the matrix of products.
+            ones = torch.ones((1, rows.shape[0]), device=rows.device, dtype=rows.dtype)
+            result = (ones @ rows).reshape(width)
+            calls["scale_dot"] += 1
+            return None, result
+
+    return FrozenScale.apply(value, weight)
+
+
 def _wrap(module, kind, calls, torch, jt, train_scale):
     original = module.forward
     helper = getattr(module, "_norm", None)
@@ -184,11 +222,11 @@ def _wrap(module, kind, calls, torch, jt, train_scale):
             if kind == "power":
                 value = frozen_rms(x, None, eps, torch, jt, power=True)
                 calls["scale_gradient"] += 1
-                return value * w
+                return _scale(value, w, torch, calls)
             unit = torch.ones_like(w).detach()
             value = frozen_rms(x, unit, eps, torch, jt)
             calls["scale_gradient"] += 1
-            return w * value
+            return _scale(value, w, torch, calls, weight_first=True)
         calls[kind] += 1
         return _launch_rms(x, w, float(eps), jt, shape, kind == "offset")
     return run
@@ -211,7 +249,7 @@ def frozen_norms(model, *, formulas=("offset",), train_scale=False):
     if train_scale:
         if not formulas.intersection(("scaled", "power")):
             raise ValueError("train_scale requires the scaled or power formula")
-        calls["scale_gradient"] = 0
+        calls.update(scale_gradient=0, scale_dot=0, scale_sum=0)
     installed = []
     try:
         for module in model.modules():
