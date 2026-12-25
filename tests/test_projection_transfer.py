@@ -103,3 +103,39 @@ def test_readout_backward_layout(b,n,d,v,grouped):
     weight=rng.integers(-3,4,(v,d)).astype("f").view(Tensor)
     out=readout_gradient(g,weight,NS(bmm=product),grouped_bmm=product if grouped else None)
     np.testing.assert_array_equal(out,g@weight)
+
+
+def test_packed_readout_uses_product_gradient(monkeypatch):
+    import jittor_transformers_cuda._linear as linear
+    from types import SimpleNamespace as S
+
+    class Tensor:
+        dtype = "float32"
+        device = S(type="cuda")
+        def __init__(self, shape, grad):
+            self.shape = shape
+            self.ndim = len(shape)
+            self.requires_grad = grad
+        def numel(self):
+            return 42
+        def is_contiguous(self):
+            return True
+        def contiguous(self):
+            return self
+        def sync(self):
+            pass
+
+    def unexpected(*a, **kw):
+        raise AssertionError("Unexpected custom backward or fallback")
+
+    monkeypatch.setattr(linear, "operation", lambda *a, **kw: unexpected)
+    weight = Tensor((17, 7), False)
+    owner = S(weight=weight, bias=None, forward=unexpected)
+    calls = []
+    monkeypatch.setattr(linear, "project_rows", lambda x, w, jt: calls.append((x, w)) or x)
+    stats = dict(readout=0, fallback=0)
+    run = linear._wrap(owner, "readout", S(float32="float32"), S(Var=Tensor, nn=S(bmm=None)), stats)
+    for grad in (True, False):
+        x = Tensor((3, 5, 7), grad)
+        assert run(x) is x and calls[-1] == (x, weight)
+    assert stats == dict(readout=2, fallback=0, packed_rows=2, packed_autograd=1)

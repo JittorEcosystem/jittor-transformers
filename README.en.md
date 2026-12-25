@@ -78,7 +78,7 @@ With readout enabled, row-packed slices with gaps between examples use a batched
 
 frozen_gates(model) optionally fuses SiLU or tanh GELU with pointwise multiplication on frozen CUDA FP32 feed-forward layers. Requires an immutable tree, no global hooks or autocast, and the standard gate_proj, up_proj, down_proj and act_fn formula. Live inputs or weights keep the original path.
 
-With readout enabled in linear_projections, a frozen bias-free CUDA FP32 output layer packs batch and sequence rows into one batched product with a shared weight. Row views with gaps between examples retain the grouped path. The first-order input gradient is unchanged. Validate performance and numerics for each device and layout.
+With readout enabled in linear_projections, a frozen bias-free CUDA FP32 output layer packs batch and sequence rows into one batched product with a shared weight. Row views with gaps between examples retain the grouped path. Packed rows use the batched product’s own backward to avoid retaining extra vocabulary tensors across a custom gradient boundary. The packed_autograd counter tracks packed calls with differentiable inputs. Validate performance and numerics for each device and layout.
 
 Frozen expansions reuse a weight view within one scope while the version, shape and device match. Inputs and outputs are never cached. Use version-tracked updates only and avoid raw storage writes.
 

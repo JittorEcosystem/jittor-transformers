@@ -43,7 +43,6 @@ def _wrap(layer,mode,torch,jt,counts):
     cached=None
     old=layer.forward
     weight=layer.weight
-    project=operation(torch,lambda x,w:project_rows(x,w,jt)) if mode=="readout" else None
     grouped=operation(torch,lambda x,w:project_batch(x,w,jt),grouped_counts=counts,grouped_bmm=jt.nn.bmm) if mode=="readout" else None
     @wraps(old)
     def forward(*args,**kw):
@@ -75,8 +74,10 @@ def _wrap(layer,mode,torch,jt,counts):
         if mode=="readout":
             counts["packed_rows"]=counts.get("packed_rows",0)+1
             x.sync()
+            # A packed product already has the required input gradient.
+            # A second autograd boundary keeps full vocabulary buffers live.
             if x.requires_grad:
-                return project(x,weight)
+                counts["packed_autograd"]=counts.get("packed_autograd",0)+1
             return project_rows(x,weight,jt)
         version=getattr(weight,"_version",None)
         if type(version) is int:
