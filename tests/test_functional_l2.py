@@ -133,3 +133,25 @@ def test_mutation_and_aliases():
             m.alias(Value())
     assert m.alias is m.independent is original
 
+
+
+def test_imported_torch_global_and_changed_formula():
+    # Importing the global in the same compilation unit may change how
+    # CPython loads rsqrt. Preserve the attribute, call and keyword checks.
+    import sys
+    m = ModuleType("independent_provider")
+    api = SimpleNamespace(rsqrt=lambda x: x, float32="fp32", is_autocast_enabled=lambda: False)
+    source = """import torch
+def unit(vector, dim=-1, eps=1e-6):
+    scale = torch.rsqrt((vector * vector).sum(dim=dim, keepdim=True) + eps)
+    return vector * scale
+"""
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setitem(sys.modules, "torch", api)
+        exec(compile(source, "<provider>", "exec"), vars(m))
+        assert _matches(m.unit, vars(m), api)
+        for old, new in (("rsqrt", "sqrt"), ("+ eps", "- eps"), ("sum(", "mean("),
+                         ("dim=dim", "dim=0"), ("keepdim=True", "keepdim=False")):
+            exec(compile(source.replace(old, new), "<provider>", "exec"), vars(m))
+            assert not _matches(m.unit, vars(m), api)
+

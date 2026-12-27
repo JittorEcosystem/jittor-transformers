@@ -7,6 +7,8 @@ from math import isfinite
 from threading import Lock, get_ident
 from types import FunctionType, ModuleType
 
+from . import _ops
+
 
 def _formula(x, dim=-1, eps=1e-6):
     inv_norm = torch.rsqrt((x * x).sum(dim=dim, keepdim=True) + eps)
@@ -21,7 +23,8 @@ def _matches(fn, namespace, api):
     a, b = fn.__code__, _formula.__code__
     defaults = fn.__defaults__
     return (a.co_argcount == 3 and a.co_kwonlyargcount == a.co_posonlyargcount == 0
-            and not a.co_flags & 0x0c and a.co_code == b.co_code
+            and not a.co_flags & 0x0c
+            and (a.co_code == b.co_code or tuple(_ops(a)) == tuple(_ops(b)))
             and a.co_names == b.co_names
             and repr(a.co_consts[1:]) == repr(b.co_consts[1:])
             and getattr(a, "co_exceptiontable", b"") == getattr(b, "co_exceptiontable", b"")
