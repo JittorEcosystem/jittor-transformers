@@ -273,3 +273,5 @@ from ._vision import paired_vision
 
 from ._gate import frozen_gates, packed_expansions
 from ._linear import projection_microbatches
+
+from ._functional_l2 import functional_l2_norms

@@ -93,3 +93,9 @@ Opt into trim_padding=True in packed_positions mode only for encoders invariant 
 Frozen-weight normalization checks live inputs, weights and shape once per call before launching the kernel. It does not cache tensors across calls.
 
 Use `frozen_norms(model, formulas=("gated",))` to run matching CUDA FP32 gated RMSNorm under no_grad when input, gate and weight are frozen. It keeps the original arithmetic. See gated and fallback counters.
+
+### Optional layout for functional L2 normalization
+
+In the Jittor torch environment, use `with jittor_transformers_cuda.functional_l2_norms(modeling_module) as counts:` around single-owner computation. Pass the Python module defining the helper. The scope temporarily replaces module bindings that strictly match the template. All calls through those bindings on the owning thread and asyncio task are in scope. Avoid nested scopes and concurrent module edits. Exit restores the bindings. Existing direct references retain the original function.
+
+The formula is `x * rsqrt(sum(x * x, dim=-1, keepdim=True) + eps)`. The helper packs squared values for frozen noncontiguous CUDA FP32 tensors with autocast off, last stride above one, rank at least two, last width 2 through 128 and at most 2147483647 elements. These limits follow the target backend's short row reduction. Other calls use the original implementation. The counters `installed`, `packed` and `fallback` record bindings, selections and fallbacks. Packing may copy data and guarantees neither a speedup nor bitwise agreement.
