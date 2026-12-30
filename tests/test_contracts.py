@@ -9,6 +9,7 @@ import unittest
 from unittest import mock
 
 from _paths import compat_source
+from tools import transformers_456_acl
 from jittor_transformers import adapter as transformers
 from jittor_transformers import transformers_qwen35
 from jittor_transformers._common import UnsupportedAdapterVersion, require_version
@@ -164,6 +165,129 @@ del __version__
                 self.assertTrue(callable(guard.cache_clear))
             finally:
                 sys.path.remove(root)
+
+    def install_acl_probe(self, version="4.56.2", *, profile=transformers_456_acl):
+        frontend = types.ModuleType("torch")
+        frontend.__torch_version__ = "2.11.0"
+        npu = frontend.npu = types.ModuleType("torch.npu")
+        npu.is_available = mock.Mock(return_value=True)
+        npu.device_count = mock.Mock(return_value=1)
+        facade = types.ModuleType("torch_npu")
+        facade.__jittor_acl_facade__ = True
+        facade.__jittor_provider__ = "jittor.backends.acl"
+        facade.npu = npu
+        facade.npu_fusion_attention = mock.Mock()
+        fidelity = types.ModuleType("jittor.compat.torch.fidelity")
+        records = {
+            "torch.npu.is_available": types.SimpleNamespace(
+                implementation=npu.is_available, level="exact"),
+            "torch.npu.device_count": types.SimpleNamespace(
+                implementation=npu.device_count, level="exact"),
+            "torch_npu.npu_fusion_attention": types.SimpleNamespace(
+                implementation=facade.npu_fusion_attention, level="approximate"),
+        }
+        fidelity.fidelity_of = records.__getitem__
+        sys.modules.update({"torch": frontend, "torch.npu": npu, "torch_npu": facade,
+                            fidelity.__name__: fidelity})
+        with tempfile.TemporaryDirectory() as root:
+            self.fake_lazy_transformers(root, version)
+            with mock.patch.object(sys, "path", [root, *sys.path]):
+                module = importlib.import_module("transformers")
+        original = module.is_torch_npu_available
+        profile.register(patcher.register_module_patch)
+        patcher.install_module_patches(load_entry_points=False)
+        self.assertIsNot(module.is_torch_npu_available, original)
+        self.assertIs(module.is_torch_npu_available,
+                      sys.modules["transformers.utils.import_utils"].is_torch_npu_available)
+        return module, original, records
+
+    def test_acl_profile_requires_explicit_opt_in(self):
+        module, _, _ = self.install_acl_probe(profile=transformers)
+        self.assertFalse(module.is_torch_npu_available(check_device=True))
+        sys.modules["torch.npu"].is_available.assert_not_called()
+
+    def test_acl_profile_registers_once_without_stacking_guards(self):
+        module, _, _ = self.install_acl_probe()
+        guard = module.is_torch_npu_available
+        transformers_456_acl.register(patcher.register_module_patch)
+        patcher.install_module_patches(load_entry_points=False)
+        self.assertIs(guard, module.is_torch_npu_available)
+        self.assertEqual(patcher.registered_module_patches()["transformers.utils.import_utils"],
+                         (transformers_456_acl.patch_import_utils,))
+        self.assertTrue(guard())
+
+    def test_acl_profile_refuses_preexisting_registrations(self):
+        transformers.register(patcher.register_module_patch)
+        before = patcher.registered_module_patches()
+        with self.assertRaisesRegex(UnsupportedAdapterVersion, "is registered"):
+            transformers_456_acl.register(patcher.register_module_patch)
+        self.assertEqual(patcher.registered_module_patches(), before)
+
+    def test_acl_profile_preserves_an_external_probe_and_all_other_bindings(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.fake_lazy_transformers(root, "4.56.2")
+            with mock.patch.object(sys, "path", [root, *sys.path]):
+                module = importlib.import_module("transformers")
+        owner = sys.modules["transformers.utils.import_utils"]
+        alias = module.is_torch_npu_available
+        owner.is_torch_npu_available = lambda check_device=False: True
+        before = dict(vars(owner))
+        transformers_456_acl.register(patcher.register_module_patch)
+        with self.assertRaisesRegex(UnsupportedAdapterVersion, "another owner"):
+            patcher.install_module_patches(load_entry_points=False)
+        self.assertEqual(vars(owner), before)
+        self.assertIs(module.is_torch_npu_available, alias)
+
+    def test_transformers_npu_probe_reads_public_frontend_capability(self):
+        module, original, _ = self.install_acl_probe()
+        guard = module.is_torch_npu_available
+        npu = sys.modules["torch.npu"]
+        self.assertTrue(guard())
+        self.assertTrue(guard(check_device=True))
+        npu.device_count.assert_called_once_with()
+        npu.device_count.return_value = 0
+        self.assertFalse(guard(check_device=True))
+        npu.is_available.return_value = False
+        self.assertFalse(guard())
+        npu.is_available.side_effect = RuntimeError("ACL driver failure")
+        with self.assertRaisesRegex(RuntimeError, "ACL driver failure"):
+            guard()
+        self.assertTrue(patcher.uninstall_module_patches())
+        self.assertIs(module.is_torch_npu_available, original)
+        self.assertIs(sys.modules["transformers.utils.import_utils"].is_torch_npu_available, original)
+
+    def test_transformers_npu_probe_rechecks_provider_and_frontend_ownership(self):
+        module, _, records = self.install_acl_probe()
+        guard = module.is_torch_npu_available
+        facade = sys.modules["torch_npu"]
+        self.assertTrue(guard())
+        for target, name, value in (
+            (facade, "__jittor_acl_facade__", False),
+            (facade, "__jittor_provider__", "other"),
+            (facade, "npu", types.ModuleType("torch.npu")),
+            (sys.modules["torch"], "npu", types.ModuleType("torch.npu")),
+            (facade.npu, "is_available", mock.Mock(return_value=True)),
+            (facade.npu, "device_count", mock.Mock(return_value=1)),
+            (facade, "npu_fusion_attention", mock.Mock()),
+            (records["torch_npu.npu_fusion_attention"], "level", "unimplemented"),
+        ):
+            with self.subTest(name=name), mock.patch.object(target, name, value):
+                self.assertFalse(guard())
+        with mock.patch.dict(sys.modules, {"torch_npu": types.ModuleType("torch_npu")}):
+            self.assertFalse(guard())
+        with mock.patch.dict(sys.modules, {"torch.npu": types.ModuleType("torch.npu")}):
+            self.assertFalse(guard())
+        with mock.patch.dict(sys.modules, {"torch_npu": None}):
+            self.assertFalse(guard())
+        self.assertTrue(guard())
+        del records["torch_npu.npu_fusion_attention"]
+        self.assertFalse(guard())
+        facade.npu_fusion_attention.assert_not_called()
+
+    def test_transformers_59_keeps_the_npu_guard_with_an_acl_provider(self):
+        module, _, _ = self.install_acl_probe("5.9.0")
+        self.assertFalse(module.is_torch_npu_available(check_device=True))
+        sys.modules["torch.npu"].is_available.assert_not_called()
 
     def test_transformers_513_probe_contract(self):
         transformers.register(patcher.register_module_patch)
