@@ -19,7 +19,7 @@ if args.artifacts:
         files = archive.namelist()
         assert not any(n.startswith(("tests/", "tools/", "docs/")) or "/tests/" in n for n in files)
         assert "jittor_transformers/__init__.py" in files
-        expected = {p.relative_to(root).as_posix() for p in (root / "jittor_transformers").rglob("*.py")}
+        expected = {p.relative_to(root).as_posix() for package in ("jittor_transformers", "jittor_transformers_cuda") for p in (root / package).rglob("*.py")}
         assert {n for n in files if n.endswith(".py")} == expected
     sdist, = args.artifacts.glob("*.tar.gz")
     with tarfile.open(sdist) as archive:

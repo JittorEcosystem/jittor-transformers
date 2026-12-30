@@ -8,3 +8,4 @@ global-exclude *.py[cod]
 recursive-include upstream *
 recursive-include examples *.py *.md
 recursive-include requirements *.txt
+recursive-include jittor_transformers_cuda *.py
