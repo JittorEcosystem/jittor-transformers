@@ -3,47 +3,15 @@ from functools import lru_cache, wraps
 import importlib.util
 import inspect
 import sys
-from types import ModuleType
 
 from ._common import require_version, required_patch, replace, replace_bound_aliases, UnsupportedAdapterVersion
 
 SUPPORTED_VERSIONS = frozenset(("4.56.2", "5.5.3", "5.9.0", "5.13.0"))
 
 
-def _acl_npu_available(frontend, check_device):
-    """Use only the ACL objects the active Jittor frontend already published."""
-    facade = sys.modules.get("torch_npu")
-    npu = sys.modules.get("torch.npu")
-    fidelity = sys.modules.get("jittor.compat.torch.fidelity")
-    if (frontend is not sys.modules.get("torch")
-            or not all(isinstance(m, ModuleType) for m in (frontend, facade, npu, fidelity))
-            or vars(facade).get("__jittor_acl_facade__") is not True
-            or vars(facade).get("__jittor_provider__") != "jittor.backends.acl"
-            or vars(frontend).get("npu") is not npu or vars(facade).get("npu") is not npu):
-        return False
-
-    # Older ACL builds publish the same facade with a callable refusal for
-    # fusion attention. Transformers 4.56.2 also uses this probe for that path.
-    lookup = vars(fidelity).get("fidelity_of")
-    if not callable(lookup):
-        return False
-    for owner, name in ((npu, "is_available"), (npu, "device_count"),
-                        (facade, "npu_fusion_attention")):
-        function = vars(owner).get(name)
-        try:
-            record = lookup(f"{owner.__name__}.{name}")
-        except KeyError:
-            return False
-        if (not callable(function) or record.implementation is not function
-                or record.level not in ("exact", "approximate")):
-            return False
-
-    return bool(npu.is_available()) and (not check_device or npu.device_count() > 0)
-
-
 @required_patch
 def patch_import_utils(module):
-    version = require_version("transformers", SUPPORTED_VERSIONS)
+    require_version("transformers", SUPPORTED_VERSIONS)
     package_probe = vars(module).get("_is_package_available")
     if (not callable(package_probe) or
             "return_version" not in inspect.signature(package_probe).parameters):
@@ -89,11 +57,9 @@ def patch_import_utils(module):
     if getattr(original, "_jittor_transformers_npu_guard", False):
         return False
 
-    # Preserve cache_clear(), but do not cache a device result across a
-    # frontend replacement or a runtime failure.
-    @lru_cache(maxsize=0 if version == "4.56.2" else 128)
+    @lru_cache()
     def guarded(check_device=False):
-        return version == "4.56.2" and _acl_npu_available(torch_module, check_device)
+        return False
 
     guarded._jittor_transformers_npu_guard = True
     guarded._jittor_original_probe = original

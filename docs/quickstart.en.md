@@ -36,3 +36,25 @@ python examples/generate.py --model "$MODEL_DIR" --backend jittor --device cpu
 The path must already contain complete weights/config/tokenizer. No model is downloaded. Materialized construction uses real CPU storage; it is not meta support. Custom loaders, quantization and hub kernels are outside this policy.
 
 See [official tutorials](upstream-guide.en.md) for API usage and [support](support.en.md) for the current boundary. Use a completely separate native-PyTorch environment for reference runs, without candidate shim paths.
+
+## Optional Ascend detection for Transformers 4.56.2
+
+This profile is available in the checkout and source distribution. Use a separate environment with `transformers==4.56.2`, the Jittor Torch frontend and a Core build that implements ACL fusion attention, as in [Core PR #19082](https://github.com/Jittor/jittor/pull/19082). The default wheel remains pinned to Transformers 5.9.0. Leave that wheel and other Transformers import hooks out of this environment.
+
+Start a fresh process from the checkout or unpacked source distribution root. Register the profile before importing Transformers.
+
+~~~bash
+JT_BACKEND=acl JITTOR_TORCH_SHIM=1 JT_BACKEND_FALLBACK=error python - <<'PY'
+import jittor as jt
+import torch
+from jittor.compat import module_patcher
+from tools import transformers_456_acl
+
+transformers_456_acl.register(module_patcher.register_module_patch)
+module_patcher.install_module_patches(load_entry_points=False)
+from transformers.utils import is_torch_npu_available
+print(is_torch_npu_available(check_device=True))
+PY
+~~~
+
+The probe uses only the ACL interfaces already published by Jittor. It returns `False` for mismatched device namespaces, replaced implementations or a fusion attention placeholder. This checks device availability only. See the [support table](support.en.md) for model coverage.
